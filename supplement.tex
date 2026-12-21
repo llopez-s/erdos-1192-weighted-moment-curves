@@ -1,0 +1,1392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Sums of independently transformed cubic moment curves},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\DeclareMathOperator{\disc}{disc}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\shapeof}{\operatorname{shape}}
+\newcommand{\LC}{\operatorname{lc}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\KK}{\bk(P)}
+\newcommand{\V}{\mathcal V}
+\title{\textcolor{ink}{Sums of independently transformed\\cubic moment curves}}
+\author{Lidia L\'opez Sanz\thanks{OpenAI Codex (GPT-6) developed this argument and
+prepared the text and computations. See the statement of scope at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $C$ be the cubic moment curve over a finite field of
+characteristic greater than $101$. We study common gaps of threefold
+sums in which \emph{each summand} is an arbitrary invertible affine
+image of $C$. A union of $m\le(\log q)/400$ such sums misses at least
+$q^3/(2\cdot4^m)$ points. This removes the common linear-part restriction
+from the covering obstruction in our companion paper. The main new
+ingredients are a separation of ramification surfaces using their
+tangent planes and an analysis of low degrees when the curves have
+the same flag at infinity. This restricts a family of candidate
+constructions for Erd\H os problem 1192. The unrestricted existence
+problem remains open.
+\end{abstract}
+
+\section{Main result}
+
+Let $k=\F_q$ with $p=\operatorname{char} k>101$ and
+$V(x)=(x,x^2,x^3)$. Set $C=V(k)$. This supplement to \cite{base}
+allows the linear maps on the three inputs in a single test to be
+unrelated. All logarithms are natural.
+
+\begin{theorem}\label{th:affine}
+For $1\le i\le m$ take any $b_i\in k^3$ and
+$M_{ij}\in\mathrm{GL}_3(k)$, $1\le j\le 3$. Set
+$\T_i=b_i+M_{i1}C+M_{i2}C+M_{i3}C$.
+If $1\le m\le(\log q)/400$, then
+\[
+ \left|k^3\setminus\bigcup_{i=1}^{m}\T_i\right|
+ \ \ge\ \frac{q^3}{2\cdot4^m}.
+\]
+\end{theorem}
+
+For $B\subseteq k^3$ let $E_3(B)$ count the pairs of ordered
+triples from $B$ with the same sum, repetitions allowed.
+\begin{corollary}\label{cor:finite}
+Among unions $B$ of invertible affine images of $C$ satisfying
+$B+B+B=k^3$, the least possible number of pieces, cardinality
+and third additive energy $E_3(B)$ have orders respectively
+\[
+ (\log q)^{1/3},\qquad q(\log q)^{1/3},\qquad q^3(\log q)^2.
+\]
+\end{corollary}
+\begin{proof}
+Indeed $\ell$ pieces give at most $\ell^3$ tests.
+Distinct image curves meet in at most six points. In coordinates
+adapted to one of them the defining equations $Y=X^2,Z=X^3$
+may be replaced with $Y=X^2,Z=XY$, and restriction of either
+to a parametrization of the other has degree at most six.
+If both vanish identically the two irreducible curves coincide,
+including their rational points. Thus subtracting pairwise
+intersections gives the size bound for a subfamily of the required
+order. Cauchy--Schwarz gives the energy bound, and the matching
+upper bounds already hold using translations alone \cite{base,Davis}.
+
+\end{proof}
+
+\begin{corollary}\label{cor:integer}
+Let $A$ be any asymptotic basis of order three in the nonnegative
+integers. For all sufficiently large primes $p$ depending on $A$,
+encode $A\cap[0,p^3)$ by its three base-$p$ digits, least
+significant first, in $\F_p^3$. For $\ell\ge1$ with
+$m=9\binom{\ell+2}{3}\le(\log p)/400$, the fraction of these
+encodings outside any union of $\ell$ invertible affine images
+of $C$ is at least $1/(96\ell^3\,4^m)$.
+\end{corollary}
+\begin{proof}
+As in \cite[Corollary~3]{base} and \cite[Section~2]{Dot}, the two
+internal carries each lie in $\{0,1,2\}$ and give an additive
+translation in digit space. There are thus at most $m$ tests for
+the unordered triples of curves with repetition. Write $N$ for the
+number of elements in the prefix and $e$ for the number outside the
+curves. If $N>2\ell p$, then $e>N/2$ by size. Otherwise Theorem~1
+leaves at least $p^3/(2\cdot4^m)$ targets uncovered by the tests.
+Discarding the bounded initial exceptions still leaves at least
+$p^3/(4\cdot4^m)$, since the latter quantity tends to infinity
+uniformly in the allowed range. Each such integer must be covered
+by a triple from the prefix using one of the $e$ elements.
+There are at most $3eN^2$ such triples. Dividing by $3N^3$ gives
+the stated bound.
+\end{proof}
+
+\paragraph{Strategy.}
+We keep the homothetic tests of \cite{base}, and show how to include
+all the others in the simultaneous derangement argument.
+The general degrees can be much larger, but their large alternating
+groups pose few difficulties. Degrees two through four, and
+in particular the compatibility of their discriminants, require more
+care. We give the geometric details so that the reductions can be
+checked independently of experiments.
+
+\section{Tangent planes and critical surfaces}\label{sec:contacts}
+
+Throughout, the target $P$ has three independent coordinates. All
+affine coordinate changes and translations used in a test are over
+$k$. A curve will be written
+\[
+ B(t)=a t+b t^2+c t^3,\qquad \det(a,b,c)\ne0.
+\]
+Constant terms are put in the translation of the test. Its
+\emph{flag} consists of the line $\langle c\rangle$ and the plane
+$\langle b,c\rangle$. These are unchanged by affine reparametrization.
+Call two curves of the same \emph{shape} if one can be obtained from
+the other by a scalar dilation, a translation and an affine
+reparametrization. Thus the tests with only one shape are precisely
+the homothetic tests of \cite{base}.
+
+For a variable row vector $n$ put $X=na,Y=nb,Z=nc$ and
+\[
+ \Delta_B=Y^2-3XZ,\qquad
+ R_B=\frac{2Y^3}{27 Z^2}-\frac{XY}{3 Z},\qquad
+ T_B=\frac{2\Delta_B^{3/2}}{27 Z^2}.
+\]
+At the two roots of $nB'(t)=0$ the linear form $nB(t)$ takes the
+two values $R_B\pm T_B$. The sign choice for a square root here is
+immaterial.
+
+\begin{lemma}\label{lem:shape}
+The conic $\Delta_B=0$ in the dual plane, together with the line
+$Z=0$, determines the shape. For a finite set of distinct shapes
+the functions $T_B$ of representative curves are linearly independent
+over $\bk$ modulo rational functions of $n$.
+\end{lemma}
+\begin{proof}
+The dual of the displayed smooth conic is the projective image of
+$t\mapsto[B'(t)]$, a conic parametrized isomorphically by $\PP^1$.
+The point at infinity of this parametrization is $[c]$.
+Equal data therefore identify the parametrizations by an
+automorphism of $\PP^1$ fixing infinity, defined over $k$ for
+curves over $k$. After that affine change the derivatives are
+constant multiples, since each is a primitive triple of quadratics.
+Integration gives the assertion on shapes. Distinct smooth conic
+equations give independent square classes by valuations. In their
+joint multiquadratic field we can thus separate the contributions
+from different conics by changing signs. For a fixed conic the
+different $Z^{-2}$ have different pole lines and are linearly
+independent over the constants.
+\end{proof}
+
+We use the following description of the rational part. As a function
+of $n$ modulo linear forms it has a double pole at the line $Z=0$,
+with leading numerator proportional to $Y^3$ there. Thus proportional
+rational parts modulo linear forms imply equal flags. In coordinates
+adapted to one common flag a curve can be written, up to translation,
+\begin{equation}\label{eq:shape-form}
+ B_{\lambda,\rho,\sigma,\tau}(t)
+   =\lambda(t,t^2+\sigma t,\rho t^3+\tau t),\qquad \lambda\rho\ne0 .
+\end{equation}
+Use a shift of the parameter to remove the quadratic term in the last
+coordinate, then scale the parameter to equate the first two leading
+coefficients. In fixed coordinates the three parameters
+$(\rho,\sigma,\tau)$ identify the shape and $\lambda$ is the scalar.
+Writing $n=(X,Y,Z)$ in these coordinates,
+\begin{equation}\label{eq:R}
+ R_B\equiv \lambda\left(\frac{2Y^3}{27\rho^2 Z^2}
+                   -\frac{Y(X+\sigma Y)}{3\rho Z}\right)
+              \pmod{\text{linear forms}}.
+\end{equation}
+Consequently two rational parts are proportional modulo linear forms
+exactly when the flag and the pair $(\rho,\sigma)$ agree. We use
+$R_B$ with its actual linear term when recording translations.
+
+\subsection{How to recognize a shared branch surface}
+
+Consider the sum map on $\A^3$ with parameters $x_i$ on three curves
+$B_i$, and target translation $b_0$. Its Jacobian is
+$\det(B_1'(x_1),B_2'(x_2),B_3'(x_3))$. This is not identically zero
+since each tangent family spans three-space. At a general point of any
+critical component the rank is two. Indeed rank at most one has
+dimension at most one, by injectivity of each projective tangent
+parametrization. The common normal $[n]$ to the three derivatives
+varies dominantly over the dual projective plane on every critical
+component. For fixed $[n]$ each of the three positions has at most
+two choices. For generic $[n]$ all three derivative equations
+have simple roots, and the Jacobian vanishes simply. Differentiate
+in a variable whose two complementary columns are independent to
+see this.
+
+If the image of such a component is a surface, its normal at a
+generic point is $[n]$. Indeed the map onto that surface is
+generically separable. Its degree is at most $6\cdot3^2$ by
+intersecting with two general affine planes on the target and
+using B\'ezout, hence less than $p$. We will call such surfaces
+\emph{visible} to distinguish them from divisors depending on fewer
+than three independent linear coordinates, whose normals are not
+dominant. We record a visible surface by the possible values
+\begin{equation}\label{eq:contact}
+  n b_0+\sum_i R_{B_i}+\sum_i \eps_i T_{B_i},\qquad \eps_i\in\{1,-1\}.
+\end{equation}
+If two surfaces coincide then at a common generic point their normal
+and its value on that point coincide. In particular the rational
+parts coincide including translations, and Lemma~\ref{lem:shape}
+identifies each nonzero coefficient of a shape in the last sum,
+up to the choices of roots. We call the number of such shapes
+the \emph{number of shapes in the contact value}.
+Equivalently one can recover the point itself by differentiating
+the value with respect to $n$, since $nB_i'(x_i)=0$.
+
+For three distinct shapes the value determines each choice of root
+uniquely once the radicals are fixed. The same holds for
+$aB,bB,D$ of two shapes with $a\ne\pm b$, because
+$\pm a\pm b$ are four different numbers. When $a=-b$ the equal
+positions on $B$ give a contracted image, and the other two choices
+for that pair have different coefficients $\pm2a$. Thus at the
+generic point of any visible surface in these cases there is exactly
+one critical preimage. Its ramification is simple where the map is
+finite, since the divisor of the Jacobian is reduced and the
+ramification is tame.
+
+\paragraph{The equal-pair quotient.}
+For a pair of identical curves, choose coordinates making both $V$.
+We may work with the unordered pair plus the third input.
+An ordered rational solution would give a rational point of this
+quotient. Write $D(z)=(P_1(z),P_2(z),P_3(z))$ for the third curve
+and $(s,t,w)$ for the target after translation. The quotient is
+explicitly
+\begin{equation}\label{eq:quotient}
+  w=P_3(z)+\tfrac32(s-P_1(z))(t-P_2(z))-\tfrac12(s-P_1(z))^3.
+\end{equation}
+This follows by taking the sum and the sum of squares of the pair.
+The Jacobian of passage to these two coordinates is a nonzero
+constant times their difference, so the component with equal
+positions has been removed. The other critical component has contact
+value
+\[
+  2R_V+R_D\pm T_D
+\]
+up to translation. At a generic normal the two distinct positions
+on $V$ are determined as an unordered pair. This again gives simple
+ramification at a visible branch. In the case of a quotient of
+degree one, and in certain odd cubic actions, we will return to
+the ordered solutions.
+
+
+\section{Degrees and transpositions}\label{sec:degrees}
+
+We detail the generic slices used to rule out extra affine branch
+divisors at infinity. We work temporarily over algebraically closed
+constants. In an intermediate slice we also extend the field of
+the fixed generic target coordinates to its algebraic closure.
+
+\begin{lemma}\label{lem:finite}
+Suppose a generically separable cover of an affine space becomes a
+finite dominant map from an integral normal variety onto the
+remaining affine space after fixing some independent linear target
+coordinates generically and extending the constants as above.
+Assume its degree $d$ is less than $p$. If the inertia at each
+affine branch divisor in this slice is a transposition, its
+geometric permutation group is $S_d$.
+\end{lemma}
+\begin{proof}
+The group on the slice is transitive. The normal subgroup generated
+by affine inertia has quotient of order prime to $p$, unramified
+at all affine divisorial valuations. Such a finite Galois extension
+of a rational function field over algebraically closed constants
+is trivial. For one variable, a tame cover ramified only at infinity
+is trivial by Riemann--Hurwitz. In higher dimension extend the
+constants in the last variable to an algebraic closure of the
+other-variable field. The geometric extension is likewise unramified
+at finite places. Indeed for a finite geometric place, take the minimal polynomial
+of its coordinate over the other-variable field before extending
+constants. Clearing denominators and taking its primitive part gives
+an affine prime divisor. A finite unramified extension at that
+divisor stays unramified on base change, by base change of the
+finite \'etale algebra over its valuation ring. The one-variable case now shows that the extension comes
+from a finite separable constant extension of the other-variable
+field. It too has no affine divisorial ramification, by adjoining a
+free variable to each corresponding valuation. Induction proves the
+claim. Hence the transitive group is generated by transpositions.
+The full geometric group contains this slice group.
+\end{proof}
+
+All our degrees are at most $27$ by B\'ezout. When using the lemma we
+will have finiteness over a generic slice and smooth source there.
+Finiteness descends from the algebraic closure of the parameter
+field by faithful flatness. It then holds over a nonempty open
+set of parameters, by clearing the finitely many denominators in
+monic equations of integrality for the source coordinates.
+All branch divisors dominating the fixed coordinates are therefore
+accounted for by the affine critical locus. Fixing those coordinates
+does not merge distinct generic points or change simple tame
+ramification in the cases used here. More explicitly, on a visible
+surface the generic normal is unrestricted, so projection onto any
+one or two fixed coordinates is dominant and separable there.
+After the base change the reduced local equation remains a
+uniformizer. The same tame indices result, as one also sees from
+the block Jacobian in coordinates containing the fixed ones.
+An image of dimension at most one cannot give a divisorial branch
+component after this generic slicing. Any remaining affine branch
+divisor in the original target lies over a proper subvariety of
+the fixed coordinate space, hence has nondominant normal map.
+
+Except for the previously treated homothetic tests we use the
+ordered cover when there is no identical pair, and otherwise
+\eqref{eq:quotient}. Section~\ref{sec:contacts} gives the required
+simple transpositions. The case of a one-sheeted quotient is handled
+separately. For reference, we prove the following dichotomy.
+
+\begin{proposition}\label{prop:flags}
+For a test with at least two shapes, if the three flags are not
+all equal, the indicated cover has group $S_d$ with $6\le d\le27$,
+except possibly the equal-pair quotient of degree four.
+In that exceptional case the two curves have different leading
+lines. If the flags are all equal, the indicated cover has group
+$S_d$ for $d>1$. The degree and the possible small exceptions are
+described below.
+\end{proposition}
+
+\subsection{Three different leading lines}
+
+If the three vectors $c_i$ are independent the map is finite
+of degree $27$. The homogeneous terms at infinity have no common
+projective zero. Apply Lemma~\ref{lem:finite} without a slice.
+If the three lines span a plane, fix the target coordinate $s$
+normal to the plane. Its equation has degree $h=1$ or $2$ and
+has the form $\sum f_i(x_i)=s$ with each $f_i$ nonconstant.
+The generic affine surface is smooth and geometrically integral.
+With a linear summand one can solve for it, and otherwise the
+quadratic part has rank three.
+
+In projective three-space the other two equations have leading
+forms equivalent, after scaling the parameters, to
+$x_1^3-x_3^3,x_2^3-x_3^3$. Their common points at infinity have
+$x_3=1$ and $x_1^3=x_2^3=1$. The top part of the $s$ equation
+vanishes on at most three of these nine points. Indeed a nonzero
+coefficient of $x_1^h$ or $x_2^h$ determines that root of unity
+from the other, and if both vanish there are no such points.
+With $z$ the homogenizing variable, the two cubic equations solve
+for $x_1,x_2$ as formal series in $z$ at each point, by their
+invertible Jacobian. The free target coordinates enter only at
+order three. Thus the remaining equation has order at most $h$,
+since the coefficient at order $h$ involves the generic $s$ with
+nonzero coefficient, independently of those target coordinates.
+This also proves finiteness on the slice. Locally at infinity
+the equations have, after the two eliminations, the form $z^j$
+times a unit, $j\le h$, uniformly at every finite target on the
+slice. No point at infinity lies in the closure of the affine
+graph. Equivalently one can rule out every escaping arc by the
+same expansion. The projective graph closure is proper over the
+target, and the affine map is then finite. B\'ezout gives
+$d\ge9h-3h=6h$ on subtracting the intersections at infinity.
+Apply Lemma~\ref{lem:finite}.
+
+\subsection{A repeated leading line}
+
+Suppose the first two leading lines agree, and arrange that this
+line is the last coordinate direction. Project the first two curves
+to the first two coordinates. They are nondegenerate parabolas.
+For now suppose either that the third leading line differs or that
+the third projected parabola has a different quadratic direction
+from the common direction of the first two, if they have one.
+This covers precisely the outstanding cases of unequal flags.
+Fix the first two target coordinates $s,t$ generically.
+The remaining map is to the $w$-line.
+
+If there is an identical pair take it as the first two, using the
+leading line of that pair for the projection. In \eqref{eq:quotient}
+put $d_1=\deg P_1$ and $d_2=\deg P_2$. For $d_1=3$ or $2$ the
+degree is $3d_1$. For $d_1=1$ a different flag requires $d_2=3$,
+so the degree is four. These are polynomials of constant nonzero
+leading coefficient, with geometrically integral generic source
+line. In the degree-four case $P_1$ is linear, $P_2$ cubic, and
+the third leading line differs from that of the pair.
+
+Assume henceforth in this subsection that there is no identical
+pair. We show that the curve of fixed $s,t$ is geometrically
+integral and $w$ has a pole at every point at infinity of its smooth
+completion. The curve is smooth in the affine chart for generic
+$s,t$. The first two projected derivatives are nonzero and depend
+on their parameters with degree one in projective direction.
+For their rank together with the third derivative to drop to one,
+all three must be parallel, or the third must vanish and the first
+two be parallel. This locus has dimension at most one, since the
+third projected curve is not a line. Its image cannot contain the
+generic pair $s,t$.
+
+\paragraph{First two quadratic directions different.}
+By translations of the parameters and changes of coordinates the
+equations take the form
+\begin{equation}\label{eq:split}
+  x^2+\alpha y=s-P(z),\qquad y^2+\beta x=t-Q(z),
+  \qquad \alpha\beta\ne0 .
+\end{equation}
+Here $P,Q$ are nonconstant of degrees at most three and at least one
+has degree two or three. Over the field with $z$ an indeterminate
+the four solutions have group $S_4$ before extension of $s,t$ to
+geometric constants. Indeed translating the two independent target
+variables gives the quartic
+\[
+  (U-x^2)^2+\alpha^2\beta x=\alpha^2 W .
+\]
+Over the algebraic closure of the $U$ field this polynomial map
+has three simple critical points with different values. The derivative
+has simple roots generically, and equality of two critical values
+would make a fibre polynomial a square of a monic quadratic with
+zero cubic term, contradicting the nonzero linear term. Thus
+Lemma~\ref{lem:finite} applies.
+
+To see that the group is still $S_4$ over the geometric constants
+for $s,t$, consider the branch curve in $(U,W)$. It is irreducible,
+being parametrized by the image of $4xy=\alpha\beta$ under
+$(x^2+\alpha y,y^2+\beta x)$. It is not a line, as the orders of
+the terms at $x=0,\infty$ show. A generic translate of
+$z\mapsto(-P(z),-Q(z))$ meets this curve transversely at a smooth
+affine point. Indeed the addition map from the branch curve times
+the parametrized curve $(P,Q)$ to the plane has independent
+derivatives at a general pair. The two directions vary independently.
+It is dominant and generically separable, and its exceptional pairs
+have image of dimension at most one. Thus there is transposition
+inertia over the geometric $z$-line. The geometric group is normal
+in the preceding $S_4$ and contains this transposition, so is $S_4$.
+This proves geometric integrality.
+
+If $\max(\deg P,\deg Q)=2$, all three leading lines agree.
+The third projection is a parabola. If one of its quadratic
+directions agrees with one of the first two, reorder to use the
+parallel case below. Otherwise both $P,Q$ have degree two. With
+$z$ tending to infinity both $x,y$ have order $z$, with all four
+independent choices of leading signs in \eqref{eq:split}. At most
+one choice cancels the leading term of $w=c_1x^3+c_2y^3+c_3z^3+
+\text{lower terms}$, where the $c_i$ here are nonzero scalars.
+Indeed two cancellations would make one of the three leading
+contributions zero. Even with cancellation, the coefficient of $z$
+in $w$ involves the independent $s,t$ nontrivially. In fact solving
+the first equation gives a coefficient of $s$ equal to $1/(2x_0)$
+in the $z^{-1}$ term of $x$, where $x_0$ is its leading coefficient.
+The $z^{-1}$ term of $y$ involves $t$ and not $s$. Thus the
+coefficient of $s$ in the $z$ term of $w$ is $3c_1 x_0/2$.
+There are at least ten poles counted with multiplicity.
+
+If the maximum is three, use $z=u^2$ at infinity, with $u$ tending
+to infinity. After interchanging the first two curves if necessary
+assume $\deg P=3$. The third curve contributes at most $O(u^6)$
+to $w$. When $\deg Q=3$, both $x$ and $y$ have order $u^3$,
+with independent signs after this base change. Of the four
+branches at least two have a pole of order nine in $w$.
+In a cancellation, the coefficient of $u^3$ in $w$ involves
+$s$ with nonzero coefficient $3c_1 x_0/2$ by the same calculation
+in degree $-3$. If $\deg Q<3$, $x$ has order $u^3$ and $y$
+has smaller order, by comparing the highest orders in the two
+equations. Thus $w$ has order nine on every such branch in the
+$u$ scale. Orders here can be rational valuations. In particular
+if $\deg Q=1$, the equation for $y^2$ gives order $3/2$ for $y$
+on this scale, or order three after $u=v^2$. In either case the sum of orders on the original curve
+is at least nine. Here computations after a ramified change of
+variable count the total pole order with the degree of the change.
+The first two equations are finite over the $z$-line, so this
+accounts for all points at infinity.
+
+\paragraph{First two quadratic directions parallel.}
+Use coordinates in which the first two equations become
+\begin{equation}\label{eq:parallel}
+ x+y=R=s-P(z),\qquad b_1x^2+b_2y^2=U=t-Q(z),\qquad b_1b_2\ne0 .
+\end{equation}
+The last coordinate is
+\[
+ w=c_1x^3+c_2y^3+d_1x^2+d_2y^2+e_1x+e_2y+W(z),
+ \qquad c_1c_2\ne0,\quad\deg W\le3.
+\]
+Write $i=\deg P$, $j=\deg Q$. For a different third leading
+line either $i\ge2$ or $(i,j)=(1,3)$. For a common leading line
+and a different third quadratic direction we have $i=2$.
+We may use $j\le3$ throughout.
+
+If $b_1+b_2\ne0$ this is a double cover of the $z$-line given by
+a square root of $(b_1+b_2)U-b_1b_2 R^2$.
+The polynomial has positive degree and simple roots for generic $s,t$
+since $2i\ne j$ and $t$ is independent. For $i\ge2$ there are two
+branches at infinity. Along either one $x,y$ have order $z^i$, with
+leading ratio $x/y$ equal to one of the opposite roots of
+$b_1 X^2+b_2=0$. Both are finite and nonzero and neither equals
+$-1$. Thus at most one branch cancels in $c_1x^3+c_2y^3$.
+If there is a cancellation, $w$ still has a pole. In scaled
+variables $x/z^i,y/z^i$ the first dependence on $t$ enters at
+order $z^{-2i}$ along the tangent to the line of fixed sum,
+and the derivative of the leading cubic in this direction is
+nonzero. Indeed the leading binary cubic has simple projective
+roots and the leading sum is nonzero. Thus the $z^i$ coefficient
+in $w$ depends nontrivially on $t$. In particular the degree is
+at least $3i$. For $(i,j)=(1,3)$, put $z=u^2$. We have
+$x,y$ of order $u^3$ with opposite leading terms. If $c_1\ne c_2$
+the pole order is nine. Otherwise $x^3+y^3=R^3-3xyR$ has order
+eight, exceeding the orders of the other terms.
+
+If $b_1=-b_2$ the curve is rational with
+$x-y=U/(b_1 R)$. The $i$ roots of $R$ are simple and $U$ is nonzero
+there. There are poles of $w$ at all of them. When $c_1\ne c_2$
+this is immediate from the cubic difference. For $c_1=c_2$
+the term $(d_1+d_2)(x-y)^2/4$ gives order two if $d_1+d_2\ne0$.
+Otherwise the coefficient of $1/R$ contains
+$3c_1U^2/(4b_1^2)$ plus a term linear in $U$, nonzero for generic
+$t$. At infinity with $i\ge2$, $x,y\sim R/2$ since $2i>j$.
+If $c_1+c_2\ne0$ the pole has order $3i$. If $c_1=-c_2$ the
+coefficient of $z^i$ contains a nonzero multiple of $t$ from
+$3c_1 R U/(4b_1)$. Terms from $(x-y)^3$ have $t$-dependent
+degree at most $2j-3i<i$ at infinity, and the lower-degree terms
+do not contribute $t$ at degree $i$. There are also $i$ finite
+poles of order three in this case. For $(i,j)=(1,3)$,
+$x-y$ has degree two at infinity. The cubic contribution has
+order six if $c_1\ne c_2$, five otherwise, and lower terms do
+not cancel it. In all cases $d\ge6$.
+This finishes the unequal-flag cases by Lemma~\ref{lem:finite}.
+
+
+\subsection{A common flag}\label{sec:common}
+
+First consider a repeated pair. In \eqref{eq:quotient} take
+$D(z)=(z,\beta z^2,\gamma z^3+\delta z^2+\epsilon z)$, absorbing
+translations, with $\beta\gamma\ne0$. Then
+\begin{align}
+  w&=A z^3+B z^2+Ez+J,\label{eq:ABC}\\
+  A&=\gamma+\tfrac32\beta+\tfrac12,\qquad
+  B=\delta-\tfrac32(\beta+1)s,\notag\\
+  E&=\tfrac32(s^2-t)+\epsilon,\qquad J=(3st-s^3)/2 .\notag
+\end{align}
+Thus the degree is three, two or one, and in the last case
+$(\beta,\gamma,\delta)=(-1,1,0)$. Lemma~\ref{lem:finite}
+applies over the generic $s,t$ field for degree greater than one.
+
+For the ordered map use the following common coordinates, obtainable
+by translating and scaling each input. We keep the original ordered
+map also in the degree-one case of the quotient.
+\begin{equation}\label{eq:conic}
+ s=\sum x_i,\quad t=\sum b_i x_i^2,\quad
+ w=\sum (c_i x_i^3+d_i x_i^2+e_i x_i),\quad b_ic_i\ne0 .
+\end{equation}
+Let $\lambda_i=1/b_i$, $L=\sum\lambda_i$ and $Q(x)=\sum b_i x_i^2$.
+On $\sum x_i=0$ the form $Q$ is nondegenerate for $L\ne0$, and
+has radical $\langle\lambda\rangle$ for $L=0$.
+
+For $L\ne0$ the affine slice of fixed generic $s,t$ is a smooth
+conic with two points at infinity. If $u,v$ are representatives of
+the corresponding two isotropic directions, parametrize it by
+\[
+ x_i=s\lambda_i/L+r u_i+(t-s^2/L)v_i/(2r\sum b_j u_jv_j).
+\]
+The pole at $r=\infty$ has order three when $\sum c_i u_i^3\ne0$,
+otherwise two when
+\begin{equation}\label{eq:pole2}
+ \sum (3s c_i\lambda_i/L+d_i)u_i^2\ne0 ,
+\end{equation}
+and otherwise one. To justify the last assertion, the coefficient
+at order one contains $t$ with coefficient proportional to
+$\sum c_i u_i^2 v_i$. If this vanished, the vector
+$(c_i u_i^2)_i$ would be constant, by also pairing with $u$.
+The vanishing in \eqref{eq:pole2} would force that constant to be
+zero by pairing with $\lambda$, an impossibility. The same
+calculation applies at $r=0$ with $u,v$ exchanged.
+
+For $L=0$, take $\sum a_i=s$ and a vector $v$ on the zero-sum
+plane independent of $\lambda$. Set
+\[
+ x=a+rv+\lambda H(r),\qquad H(r)=(t-Q(a+rv))/(2s).
+\]
+The slice is an affine line and $H$ has nonzero quadratic
+coefficient $H_2=-Q(v)/(2s)$. The degree of $w$ in $r$ is six if
+$\sum c_i\lambda_i^3\ne0$, and otherwise five if
+$\sum c_i\lambda_i^2 v_i\ne0$. When both vanish
+$c_i=\kappa b_i^2$ for some $\kappa\ne0$. The coefficient of $r^4$
+then equals $H_2^2(\sum d_i\lambda_i^2-3\kappa s)$, which does not
+vanish. This proves finiteness on the slice and the degree
+assertions. Together with Section~\ref{sec:contacts} and
+Lemma~\ref{lem:finite} this finishes Proposition~\ref{prop:flags}
+for the indicated covers. In the case of a one-sheeted quotient
+the ordered degree is two, directly treated below.
+
+\section{Comparing small covers}\label{sec:small}
+
+Write $K=k(P)$. Two actions will be called equivalent if they are
+isomorphic as permutation representations over $K$. We use the
+\emph{support} of a sign character in the geometric group, meaning
+the affine prime divisors over $\bk$ with odd valuation in the
+corresponding square class. The supports determine these characters
+by factoriality. At simple branch divisors the transposition puts
+the divisor in the support. We will first compare the visible parts
+of the supports and keep track of other factors when needed.
+
+With a common flag, distinct shapes have different conics by
+Lemma~\ref{lem:shape}, so all choices of their square roots are
+independent over the rational function field in $n$. In particular
+for three different shapes there is just one irreducible critical
+component. Indeed the points over generic $[n]$ form a single orbit,
+and every component dominates the normal plane. For opposite
+multiples and a different shape there is just one component apart
+from the contracted equal-position one. For a repeated-pair
+quotient there is again just one. In all these statements if
+$d>1$ there is a visible branch, by Lemma~\ref{lem:finite} on the
+$w$-line. For the two ordered cases just listed (three different shapes,
+or opposite multiples and one different shape), the single
+visible branch has irreducible equation of degree $d$ in $w$
+for $L\ne0$, and $d-1$ for $L=0$.
+This counts the simple finite branch values by Riemann--Hurwitz
+with two or one poles, respectively. For \eqref{eq:ABC} of
+degree $d>1$ there are $d-1$ such values.
+
+For a pair $aV,bV$ with $a\ne\pm b$ and a different third shape
+$D$ in this flag, both critical components are visible. We include
+details. Put $M=a+b$ and normalize $D$ as in \eqref{eq:ABC}.
+With $R=s-z,U=t-\beta z^2$,
+\begin{align}
+ (x-y)^2&=(M U-R^2)/(ab),\notag\\
+ w&=D_3(z)+3RU/M-2R^3/M^2+
+             ab(b-a)(x-y)^3/M^2.\label{eq:two-mult}
+\end{align}
+For $L\ne0$ the two opposite leading terms of the last summand
+at the two points over $z=\infty$ preclude cancellation of both
+order-three poles. The other point is at least a simple pole, so
+$d\ge4$. For $L=0$ we already know $d\ge4$. The component
+$x=y$ gives the sum of two nondegenerate curves $M V$ and $D$,
+hence a surface. It supplies at most two finite critical points
+on the generic slice by \eqref{eq:two-mult}. There are at least
+three finite critical points in all. Thus the other component
+is also visible. Their contact values are distinguished by the
+two amplitudes $\{\pm(a+b)\}$ and $\{\pm(a-b)\}$ on the repeated
+shape. Both shapes occur on each surface.
+
+We recall the following data for one-shape tests
+\cite[Sections~2--3]{base}. In adapted affine coordinates use
+\[
+ H_a=4sw-3t^2-s^4/a^2,\quad
+ D_a=(w-3st+2s^3)^2-\frac{(1-2a)^2}{a(1-a)}(t-s^2)^3 .
+\]
+Here $a\ne0$ and for $D_a$ also $a\ne1$, with $a=1/2$ omitted
+when listing prime divisors. These are visible. Indeed $H_a$ is
+the image of $aV(x)-aV(y)$ and $D_a$ that of
+$aV(x)+(1-a)V(y)$, with generic $x\ne y$. In their contact
+values the rational part modulo translations is respectively zero
+or $R_V$, and the nonrational part is $\pm2aT_V$ or
+$\pm(1-2a)T_V$.
+After normalizing a nonzero total to one the cases are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Weights & Action or necessary square & Visible sign support\\
+\midrule
+$a,a,-2a$ & $-3H_a$ & $H_a$\\
+$a+b+c=0$, distinct & $S_4$ & $H_a,H_b,H_c$\\
+$1,1,-1$ & $D_{-1}$ & $D_{-1}$\\
+$a,-a,1$, $a^2\ne1$ & $S_4$ & $D_a,D_{-a}$, omit $D_{1/2}$\\
+$a,a,1-2a$, $a\ne1$ & $S_3$ on the singleton & $D_a$\\
+distinct, total one, no cancellation & $S_6$ & unused\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the quartics a common support implies equivalence within each
+row \cite[Section~3]{base}. The single-label quartic in the fourth
+row has sign class $-3D_{-1/2}$.
+
+\subsection{Quadratic conditions}\label{sec:quadratic}
+
+We must be able to give every necessary square a negative sign.
+For \eqref{eq:ABC} of degree two the necessary square is
+\begin{equation}\label{eq:quadratic}
+ E^2+4B(w-J).
+\end{equation}
+It is absolutely irreducible since $B\in k[s]\setminus\{0\}$
+is coprime to $E$ and the degree in $w$ is one. It has a visible
+contact value with the one shape $D$. This includes the case
+of the first row of the table, up to a square factor.
+Indeed with the pair normalized to $V,V$ and $D=-2V$,
+\eqref{eq:quadratic} equals $-3H_1/4$.
+When two such divisors coincide the shape in the contact value
+fixes the flag. In coordinates preserving a common flag,
+$s'=h s+s_0,t'=g t+j s+t_0,w'=l w+j_1s+j_2t+w_0$ with
+$hgl\ne0$. Comparing coefficients of $t^2$ in
+\eqref{eq:quadratic}, both normalized to $9/4$, gives a square
+multiplier over $k$.
+
+For ordered degree two in \eqref{eq:conic}, both poles are simple.
+By \eqref{eq:pole2}, the diagonal quadratic forms with coefficients
+$c_i\lambda_i$ and $d_i$ each vanish on the two isotropic lines in
+the zero-sum plane. On that plane each is proportional to $Q$.
+Restriction is injective on diagonal quadratic forms, as one sees
+by putting $x_3=-x_1-x_2$. Thus
+$c_i=\kappa b_i^2,\ d_i=\nu b_i$.
+After subtracting $\nu t$ from $w$, rescaling and putting
+$x_i=\lambda_i r_i$, the three highest terms are the moments with
+weights $\lambda_i$. Each of the two pole directions now gives a
+nonzero triple with three vanishing homogeneous moments.
+By grouping equal nonzero positions and using a Vandermonde
+matrix, each such group has total weight zero. Since $L\ne0$ the
+two directions give different cancelling pairs. Rescaling reduces to
+\[
+ V_{e_1}(x)+V_{e_2}(y)-V_{e_3}(z),\qquad
+ V_e(r)=(r,r^2,r^3+er).
+\]
+This covers the degree-one quotient of \eqref{eq:ABC} as well.
+Set $x=s+u,y=s+v,z=s+u+v$ and $h=uv=(s^2-t)/2$. Then
+\begin{align*}
+ W&=w-s^3+6sh-(e_1+e_2-e_3)s\\
+  &=(e_1-e_3-3h)u+(e_2-e_3-3h)v .
+\end{align*}
+The necessary square is the absolutely irreducible polynomial
+\begin{equation}\label{eq:ordered2}
+ W^2-4h(e_1-e_3-3h)(e_2-e_3-3h).
+\end{equation}
+Indeed the subtracted term is a cubic in $h$. In the homothetic
+case this gives $D_{-1}$ in the corresponding chart.
+For mixed shapes the visible contact involves at least two shapes,
+since any opposite equal positions contract. In the case
+$e_1=e_2\ne e_3$ the critical pair here has equal positions and
+coefficient $2$ on the pair shape.
+Thus an equality of divisors fixes a common flag in all cases.
+Comparison of the leading coefficients in $w$ gives a square
+multiplier between two equations \eqref{eq:ordered2}. The
+$w$-degree separates them from \eqref{eq:quadratic}.
+
+
+\subsection{Three distinct shapes with one common flag}\label{sec:flip}
+
+Here we compare tests sharing their visible branch. Use
+\eqref{eq:shape-form} in a single chart for all of them, including
+the translations arising from its normalization in $b_0$.
+Lemma~\ref{lem:shape} fixes the three different shapes and their
+amplitudes $\lambda_i$ up to individual signs. Once the signs have
+been chosen the translation is fixed by \eqref{eq:contact}.
+By \eqref{eq:R} the only possible change flips a subset of the
+signs for which the rational parts sum to zero modulo linear forms.
+It can change $b_0$ only in the second coordinate, since the omitted
+linear term in \eqref{eq:R} is $-\lambda\tau Y/(3\rho)$.
+
+A single flip is impossible. A two-element flip requires equal
+$\rho,\sigma$ and opposite $\lambda$ on that pair. Two different
+possibilities for such a pair would force, up to scale and
+reordering, the weights $1,1,-1$ with all $\rho,\sigma$ common.
+This is the degree-two case above, by subtracting $\sigma s$ from
+$t$ and dividing $w$ by $\rho$. A triple flip excludes any pair
+flip since the complement would give a single flip.
+Thus for $d\ge3$ there are at most two tests up to equivalence.
+The degrees agree. For a triple flip the new map is a reflection
+and translation of the original map. For a pair flip the two
+amplitudes merely exchange positions with the same $\rho,\sigma$.
+The terms involving $\tau$ never affect the degree by the pole
+calculations. Also the condition $L=0$ is invariant under either
+possibility, where $L=\sum\lambda_i$.
+
+We need one extra arithmetic detail for $d=3$. The two poles have
+different orders, two and one. They are defined over $k(s,t)$
+and their directions may be taken over $k$, since the pole
+orders distinguish the two constant directions. In a parameter
+with the double pole at infinity and the simple pole at zero write
+\begin{equation}\label{eq:laurent}
+ w=A r^2+E r+J+B/r,\qquad AB\ne0 .
+\end{equation}
+Use the generic $s,t$ field for the coefficients.
+The discriminant in $r$ after clearing denominators has leading
+term $4Aw^3$ in $w$. Therefore its square class is $4A H$,
+where $H$ is the monic equation over $k(s,t)$ of the visible branch.
+Indeed all three finite critical values are simple and distinct.
+The square class of $A$ does not depend on scaling $r$.
+
+For a pair flip we can use the same $A$ in both tests. To see the
+coefficient explicitly for both kinds of flip, let $s$ denote
+the first target coordinate after subtracting the first component
+of $b_0$. Shift the parameters of \eqref{eq:shape-form} by writing
+$y_i=x_i+\sigma_i/2$, so $\sum\lambda_i y_i=s'=
+s+\sum\lambda_i\sigma_i/2$. For the double pole direction
+$\zeta$ in the $y_i$ coordinates the expression in
+\eqref{eq:pole2} becomes
+\begin{equation}\label{eq:A}
+ A=3\sum\lambda_i\rho_i(s'/L-\sigma_i/2)\zeta_i^2 .
+\end{equation}
+Here $\sum\lambda_i\zeta_i=\sum\lambda_i\zeta_i^2=0$.
+The expression and the double pole direction agree after exchanging
+the pair in a pair flip.
+
+For a triple flip set $\eta_i=1/\rho_i$. Then \eqref{eq:R} gives
+\[
+ \sum\lambda_i\eta_i=\sum\lambda_i\eta_i^2
+  =\sum\lambda_i\sigma_i\eta_i=0.
+\]
+In the nondegenerate pairing with weights $\lambda_i$, the
+orthogonal complement of $\eta$ is spanned by $(1,1,1),\eta$,
+which are independent since $L\ne0$. Thus $\sigma_i=a+b\eta_i$.
+It follows that $s'=s+aL/2$, and \eqref{eq:A} equals
+$3(s/L)\sum\lambda_i\rho_i\zeta_i^2$. Both the choice of direction
+and this value are unchanged by the simultaneous flip. In
+particular the \emph{arithmetic} signs of these degree-three
+covers agree whenever the visible branches agree, including any
+factors in $s,t$.
+
+\subsection{Two shapes in the ordered small covers}\label{sec:mixed}
+
+For opposite multiples and one singleton the contact value contains
+two shapes. Given their roles, the singleton's signed amplitude is
+fixed by the rational part, since the opposite multiples contribute
+zero to it. The amplitude of the pair is fixed up to interchanging
+the two, and the translation is fixed. Swapping the two roles
+could occur only for proportional rational parts modulo linear forms.
+Using \eqref{eq:R}, in that case we can write the triple as
+$aV,-aV,bV_e$ in adapted coordinates. Taking $z$ to be the
+singleton's contribution to $s$ gives
+\[
+ w=z^3/b^2+ez+\frac{3(t-z^2/b)^2}{4(s-z)}
+            +\frac{(s-z)^3}{4a^2}.
+\]
+It has degree four unless $a^2=b^2$, which gives degree two.
+In particular for degree three no ambiguity occurs.
+The visible branch has $w$-degree equal to the degree of the map,
+since here $L$ is the singleton weight and is nonzero.
+The common flag is forced by the shapes in the contact value.
+
+For nonopposite unequal multiples and a different singleton,
+\eqref{eq:two-mult} gives at least degree four. A common support
+specifies the two visible divisors. Their contact values identify
+the repeated shape by its varying amplitude. For either choice of
+the signed amplitude of the singleton, the rational part then
+determines the signed sum $a+b$ of the two remaining amplitudes.
+The other coefficient determines $a-b$ up to sign. This determines
+the pair up to order and fixes the translation. There are at most
+two tests for this support.
+
+\subsection{A quartic quotient with different flags}
+
+In the degree-four case of \eqref{eq:quotient} with different
+flags the sole visible branch has contact value with one shape $D$
+and rational part $2R_V+R_D$ modulo linear forms. It is the only
+branch component from the quotient, since the critical component
+with distinct positions on $V$ is irreducible by the description
+over generic normals, and the leading coefficient is constant.
+There are two distinct pole lines in the rational part, so this
+branch cannot coincide with that of a common-flag test of one
+contact shape. If two such quotients have a common branch, first
+identify the singleton shape $D$ by Lemma~\ref{lem:shape}.
+Its signed amplitude is fixed by the pole at its own line. We then
+have equality of rational parts for the repeated curves modulo
+linear forms. In a chart making the first repeated curve $V$, the
+other must be $V_e$ up to translation and reparametrization by
+\eqref{eq:R}. The surface parametrizing the unordered pair is
+\[
+ w=\tfrac32 st-\tfrac12s^3+es.
+\]
+It is the $e=0$ surface translated by $(0,-2e/3,0)$, with the
+unordered coordinates recovered from $s,t$. Absorb this translation
+into the target. Equality of contact values fixes the resulting
+translation, since the normals are dominant. Thus the quotient
+covers are equivalent over $K$.
+
+\subsection{Polynomial cubic quotients and their pair flips}\label{sec:poly}
+
+Suppose $A\ne0$ in \eqref{eq:ABC}. After shifting $z$, write
+\[
+ w=\alpha z^3+\beta_0 z+\gamma_0,\qquad
+ D=(w-\gamma_0)^2+4\beta_0^3/(27\alpha).
+\]
+Here $\alpha\in k^\times$ and $\beta_0$ is affine linear in
+$t$ with nonzero constant slope, over $k[s]$. Thus $D$ is
+absolutely irreducible and the discriminant has class $-3D$.
+The visible branch has one shape, that of the singleton.
+The common flag is therefore known in any coincidence between
+these branches. Over $k(s,t)$ write their equations monically
+in the same $w$ coordinate, using the triangular affine chart
+changes of Section~\ref{sec:quadratic}. Both the centre $\gamma_0$
+and the ratio $\beta_0^3/\alpha$ in this coordinate are then
+determined. More explicitly if the original last coordinate
+is $l w+Q(s,t)$, first replace $(\alpha,\beta_0,\gamma_0)$
+by $(\alpha/l,\beta_0/l,(\gamma_0-Q)/l)$, with the corresponding
+substitution in $s,t$. Now put $Z=\beta_0 z$ in the depressed
+cubic. The resulting equation only uses these two invariants.
+The cubic actions are equivalent and their arithmetic signs agree.
+
+We would like to take a three-cycle on each such cubic. There
+are two kinds of coincidence for which we allow a transposition
+instead. They occur when $D$ coincides with $D_{-1}$ of a required
+quadratic condition, or with the sole support $D_{-1/2}$ of a
+cancelling quartic. In the first case we must allow for a possible
+negative cubic sign. In the second case we will deliberately set
+both actions odd. The two labels are distinct even between charts
+by \cite[Lemma~6]{base} or the contact comparison below.
+
+Fix the chart of the corresponding homothetic test. Equality of
+contact values identifies the singleton as $bV$ up to translation
+and reparametrization, with $b\in\{\pm3\}$ or $\{\pm2\}$
+respectively. The rational part of the pair must then be proportional
+to $R_V$ modulo linear forms, and by \eqref{eq:R} the repeated
+curve is $aV_e$ with $2a+b=1$. Hence, including the translation
+determined by the contact value, these exceptional tests have
+\begin{equation}\label{eq:exception}
+ (0,2ae/3,0)+aV_e(x)+aV_e(y)+bV(z),\qquad
+ a\in\{-1,2,-1/2,3/2\},\quad b=1-2a.
+\end{equation}
+There is at most one test for given $a,e$ up to equivalence.
+The action on six solutions lies in $\F_2^3\rtimes S_3$, the three
+bits recording flips within the three pairs indexed by cubic roots.
+
+\begin{lemma}\label{lem:private}
+For \eqref{eq:exception} the geometric group is the full wreath
+product. Within a fixed exceptional sign support, each distinct
+member has a prime divisor where inertia flips only one pair of
+that member and acts trivially on every other member and on any
+actual quartic with the same geometric sign character.
+\end{lemma}
+\begin{proof}
+In the common chart the translation is $(0,2ae/3,0)$ by
+\eqref{eq:contact}, since $R_{V_e}=R_V-eY/3$.
+Put $u=t-s^2,\ v=w-3st+2s^3$ and $Z=z-s$. The translation exactly
+cancels the extra linear term in the quotient equation, giving
+\begin{align*}
+ v&=\alpha Z^3-\beta u Z,\qquad
+ \alpha=\frac{b(1-a)}{2a^2},\qquad \beta=\frac{3b}{2a},\\
+ (x-y)^2&=W(Z)=-\frac b{a^2}(Z^2-\chi),\qquad
+ \chi=\frac{2au-4a^2 e/3}{b}.
+\end{align*}
+Indeed these identities follow by substituting the known sum and
+sum of squares of $x,y$. Evaluating the cubic at the two roots
+of $Z^2-\chi$ shows that the product over its three roots $Z_i$
+is
+\[
+  \prod_i W(Z_i)=\frac{(-b/a^2)^3}{\alpha^2}\, B_{a,e},
+   \qquad B_{a,e}=v^2-\chi(\alpha\chi-\beta u)^2.
+\]
+The term subtracted from $v^2$ is cubic in $u$ with leading
+coefficient $(4a-1)^2/(2ab)=(1-2b)^2/(b(1-b))$.
+Thus $B_{a,e}$ is absolutely irreducible. This leading coefficient
+is different for the two choices of $a$ in each class and differs
+from that of the shared cubic branch label, by substitution of
+\eqref{eq:exception}. For fixed $a$ the unique root of odd
+multiplicity of the subtracted cubic is $u=2ae/3$. It recovers
+$e$, also when the root is triple. Hence these divisors are private within their own sign class.
+
+The cubic is unramified at $B_{a,e}=0$. In a strict local field
+its three roots are integral and distinct modulo the uniformizer.
+The product has valuation one, so exactly one of the $W(Z_i)$
+has valuation one, and the other two are units. Inertia flips just
+that pair. For every other member of the class the corresponding
+cubic is unramified and all three values are units. The sole
+possible actual quartic of the same sign support, with cancelling
+weights $1/2,-1/2,1$, is also unramified there. After clearing
+the denominator in its normalized quartic
+\cite[Section~2]{base} the leading coefficient is constant and
+nonzero, and its only discriminant divisors are $v=0$ and
+$D_{-1/2}=0$.
+Finally conjugation by lifts of $S_3$ gives all three single flips,
+which generate the full kernel.
+\end{proof}
+
+
+\section{Joint choices of permutations}\label{sec:joint}
+
+For each test take the full ordered generic solutions over a
+separable closure of $K$. Write $\Gamma$ for the image on all
+these sets together of the geometric group over $\bk(P)$.
+The elements induced by extensions of $q$-power Frobenius on
+$\bk$ fixing $P$ form one arithmetic coset of $\Gamma$.
+
+\begin{proposition}\label{prop:avoid}
+At least a fraction $4^{-m}$ of this coset have no fixed point
+on any of the ordered solution sets.
+\end{proposition}
+
+\begin{proof}
+We detail how the sign and permutation restrictions interact.
+An action on the unordered-pair quotient with no fixed point
+suffices to exclude a fixed ordered solution. Call an action
+used on four letters an \emph{actual quartic} when it comes
+directly from the ordered test or the unordered-pair quotient,
+to distinguish it from the auxiliary $S_4$ of
+Lemma~\ref{lem:private}. Its resolvent is the action of
+$S_4/V_4=S_3$ on the three partitions into pairs and has the
+same sign. An action used directly on three letters will be
+called a cubic. The comparisons in Section~\ref{sec:small}
+give the following list.
+\begin{enumerate}[label=(\roman*)]
+\item All necessary quadratic conditions in
+Section~\ref{sec:quadratic} have one visible prime each, with
+square ratios over $K$ when shared.
+\item Polynomial cubics have one visible prime, with one contact
+shape and $w$-degree two. All such cubics sharing that prime are
+equivalent. A necessary quadratic condition can meet them in this
+prime only for $D_{-1}$. In fact \eqref{eq:quadratic} has degree
+one there, and \eqref{eq:ordered2} has multiple contact shapes
+except for its homothetic case. An actual quartic can have the
+same sign support only for $D_{-1/2}$. Indeed the different-flag
+quotient has two pole lines in the rational part, and all mixed
+ordered quartics have at least two contact shapes. The homothetic
+table gives only the indicated possibility.
+\item All other cubics are ordered covers of degree three with
+two different pole orders. Each has one visible prime, with two
+or three contact shapes and $w$-degree three in the common flag.
+A shared visible prime gives at most two inequivalent actions,
+with equal arithmetic signs, by Sections~\ref{sec:flip}
+and~\ref{sec:mixed}. These primes cannot equal the quadratic ones
+by degree or shape count. No actual quartic has the same visible
+support. For three different shapes this follows from invariance
+of the degree in Section~\ref{sec:flip}. For two shapes an opposite
+pair gives $w$-degree four in degree four and nonopposite unequal
+multiples give two visible primes.
+\item For each geometric sign at most two inequivalent actual
+quartics occur. The one-shape tests are separated by their
+$H$ and $D$ labels, and are equivalent within the row for common
+support. The different-flag quotients are separated by their two
+rational pole lines. Among mixed ordered tests the number of
+contact shapes distinguishes triples of different shapes from
+those with a proportional pair. The number of visible primes
+distinguishes opposite from nonopposite multiples. The preceding
+comparisons within each case prove the bound.
+\end{enumerate}
+
+For clarity we summarize the mixed cases used in this comparison.
+The columns count visible primes of odd sign valuation, shapes per
+contact value, and degree in the common $w$ direction when used.
+The homothetic cases were tabulated in Section~\ref{sec:small}.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Action & Primes & Shapes & $w$-degree\\
+\midrule
+Quadratic quotient & 1 & 1 & 1\\
+Ordered quadratic & 1 & 2 or 3 & 2\\
+Polynomial cubic quotient & 1 & 1 & 2\\
+Ordered cubic & 1 & 2 or 3 & 3\\
+Quartic quotient, different flags & 1 & 1 & ---\\
+Quartic, three different shapes & 1 & 3 & 3 or 4\\
+Quartic, opposite multiples & 1 & 2 & 4\\
+Quartic, unequal nonopposite multiples & 2 & 2 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We may work with the geometric image $G$ on just the necessary
+quadratic conditions, the cubics, the actual quartics and the
+exceptional wreath products. This image is solvable. Every
+geometric correction in it lifts to the full group.
+Taking a uniform coset element, we may impose conditions on a
+quotient and then multiply uniformly by elements of a subgroup
+preserving those conditions. A conditional lower bound uniform
+on each resulting subcoset gives the same lower bound on their
+union.
+
+\paragraph{Signs.}
+Give all necessary squares negative sign. Give the cubics even
+sign, with the following exceptions for polynomial cubics.
+When the prime is that of a required $D_{-1}$, use the sign
+resulting from that condition. When it coincides with the single
+label of an actual cancelling quartic, prescribe odd sign for
+the cubic. The quartic is then odd too, since its sign class is
+$-3D_{-1/2}$ and its multiplier against the cubic sign class is
+a square. Indeed the common flag equates the $w$ directions,
+and comparison of monic quadratic equations gives this as in
+Section~\ref{sec:poly}.
+In the two exceptions the same prime cannot play both roles.
+
+These prescriptions cost a factor of at most two per necessary
+quadratic condition and per cubic. In detail, for each different
+visible prime used there is just one prescription by (i)--(iii).
+Each square class has odd valuation at its own visible prime
+and zero valuation at the others, even if it includes nonvisible
+factors. They are therefore independent over $\bk(P)$ modulo
+squares. Correcting an arbitrary extension of Frobenius by geometric
+elements realizes all sign patterns on them equally often. All
+other signs may now be fixed in any compatible pattern.
+
+\paragraph{Cubics and resolvents.}
+The image of $G'$ on the cubic and resolvent coordinates is a
+subspace of a product of copies of $A_3=\F_3$ projecting onto
+each coordinate. The conjugation action of $G$ is by the sign
+in each coordinate, so this subspace splits across its different
+geometric sign characters. For two distinct characters, choose
+$g$ distinguishing them and apply $(1\pm g)/2$ on the subspace.
+Repeating separates all the characters.
+
+We use a simple observation about a subdirect image of two
+$S_j$ actions, $j=3,4$. If it is not the graph of an isomorphism,
+it contains $A_3\times A_3$ for $j=3$ or $V_4\times V_4$ for
+$j=4$. Indeed the kernels of projection to the two factors have
+the same order and project to nontrivial normal subgroups of
+the opposite factors. In the first case taking the commutator
+subgroup retains both $A_3$ factors since inversion acts on them.
+In the second case taking two successive commutator subgroups
+retains both $V_4$ factors since a three-cycle acts without
+nonzero fixed vectors on $V_4$. If the geometric image is a
+graph, the actions are equivalent even arithmetically. All
+automorphisms of $S_3,S_4$ are inner. For $S_4$ one can recover
+the four letters from the four subgroups of order six, the
+point stabilizers, since any such subgroup fixes a letter by
+orbit sizes. Conjugation on these subgroups is faithful.
+After relabelling, the arithmetic image normalizes the diagonal,
+whose normalizer is itself because the centre is trivial.
+
+In each geometric sign class consider just the coordinates
+selected to act evenly, allowing for different arithmetic
+signs in the same class. Among these coordinates there are
+either cubics or actual quartic resolvents, never both, by
+(ii)--(iii) and the sign prescriptions.
+There are at most two inequivalent such actions by (ii)--(iv).
+The observation with $j=3$ thus gives independent choices of
+their $A_3$ components after identifying repetitions. Choose a
+three-cycle for each such cubic and the identity in each such
+resolvent. The conditional fractions are respectively $2/3$
+and $1/3$. All odd permutations on three letters are already
+transpositions and remain so under these corrections. The only cubics left to
+treat are the exceptional ones of \eqref{eq:exception} acting
+oddly.
+
+\paragraph{Quartics and pair flips.}
+Keep the actual quartics and, for each remaining cubic with its
+wreath product, the auxiliary $S_4$ obtained by quotienting by the
+simultaneous flip. Indeed the permutation module $\F_2^3$ splits
+as the constants plus the plane of even flips, and the plane with
+its $S_3$ action yields $\F_2^2\rtimes\mathrm{GL}_2(\F_2)=S_4$.
+The image of $G''$ lies in the product of their $V_4$ groups and
+projects onto each. Its actions in the wreath products are even
+flips since total flip parity is a character. The even flips
+map isomorphically to $V_4$.
+
+Here is the independence argument, including the case of two
+inequivalent quartics with equal support. This $\F_2$-subspace
+is stable under conjugation by $G$. Each $V_4$ is simple as a
+$G$-module since the resolvent image is $S_3$. A submodule of a
+direct sum of simple modules is semisimple, and each simple
+summand projects nontrivially only to modules of its own
+isomorphism type. Thus the choices can be made independently
+for the different types. Isomorphic modules have the same
+geometric sign character, by the equivalent actions on the three
+nonzero vectors.
+
+Within one type identify equivalent tests, retaining distinct
+exceptional members as in Lemma~\ref{lem:private}.
+Each remaining exceptional coordinate can be varied independently.
+Inertia at its private divisor provides $g\in G$ projecting on this
+type to an element supported on that coordinate with nonzero
+$V_4$ image. Inertia here is taken from the same absolute inertia
+group for all the projections. For $h\in G'$ acting by a
+three-cycle in that resolvent, $[[g,h],h]\in G''$ is still
+supported within the type on the indicated coordinate and
+nonzero there. Indeed the difference of a three-cycle and the
+identity is invertible on $V_4$. Conjugation gives the whole
+coordinate. After these coordinates are separated there are
+at most two inequivalent actual quartics by (iv). For two, the
+observation with $j=4$ gives the full product on them. This proves
+independence on the retained factors.
+
+Above an identity resolvent, choose a double transposition, with
+fraction $3/4$. Above a transposition choose a four-cycle, with
+fraction $1/2$. For the exceptional odd cubic there is just one
+fixed pair. Choose the even flip correction to interchange its
+members, with fraction $1/2$. This suffices regardless of total
+flip parity.
+
+\paragraph{The higher symmetric groups.}
+Return to the full geometric group $\Gamma$ and its stable derived
+subgroup $N$. It is trivial on all the solvable data used so far,
+and projects to $A_d$ in each remaining symmetric action of
+degree $d\ge5$, including the higher unordered-pair quotients.
+Its image on these coordinates is a product of diagonal blocks
+of the simple groups $A_d$, with automorphisms allowed within
+each block. In fact when adding a last simple factor the kernel
+of projection away from it is either that whole factor or trivial.
+In the latter case the surjection from the preceding product
+to the new simple factor is an isomorphism on a single block
+and trivial elsewhere, since the images are commuting normal
+subgroups. The degrees match by the group orders.
+
+The linked arithmetic actions are related by automorphisms of
+$S_d$. Indeed $N$ is normal in the arithmetic image, so any
+arithmetic element trivial on one coordinate centralizes $A_d$
+on each linked coordinate and is therefore trivial there as
+well. Both projections are full. For $d\ne6$ the transpositions
+are characterized among involutions by their class size. For
+a product of $j\ge2$ disjoint transpositions the ratio of
+class sizes to the transposition class is
+$(d-2)!/(2^{j-1}j!(d-2j)!)$. For $d\ge5$ equality occurs only
+at $(d,j)=(6,3)$, as is seen first at $d=2j$ and then by
+monotonicity. For $d=6$ take inertia at a visible branch giving
+a transposition in the first action. In the other action at that
+divisor no triple transposition occurs. For mixed tests this
+follows from the simple visible ramification of Sections~2--3
+and the nondominant normals of all remaining affine branch
+divisors. For homothetic tests the inertia statement follows
+from \cite[Section~2]{base}. Such a visible transposition exists
+also for the latter since at least two of the $D$ labels there
+are nondegenerate. Thus in every case transpositions are
+preserved. The automorphism is inner, since the largest families
+of pairwise noncommuting transpositions are the stars at the
+$d$ letters, with size $d-1>3$. Each transposition belongs to
+a unique pair of stars.
+
+Multiplying uniformly by $N$ now allows independent choices in
+each block in the prescribed parity. The fraction of derangements
+within either parity is at least $1/4$ for $d\ge5$. Indeed the
+total fraction is $\sum_{j=0}^d(-1)^j/j!\ge1/3$, and the
+difference between the two numbers of derangements is in absolute
+value $d-1$, by the determinant of the matrix with zeros on the
+diagonal and ones elsewhere.
+
+Finally the fractions multiply using successive uniform corrections
+as above. Per necessary quadratic condition the cost in fraction
+is at worst $1/2$. Per cubic it is at worst
+$(1/2)\min(2/3,1/2)=1/4$ including signs. For an actual quartic
+it is at worst $\min((1/3)(3/4),1/2)=1/4$ and for a higher
+action at least $1/4$ suffices. Counting any shared restriction
+as often as it occurs can only decrease this lower bound. It
+holds uniformly in the sign patterns allowed at the first step,
+so the total fraction is at least $4^{-m}$.
+\end{proof}
+
+
+\section{Counting targets}
+
+\begin{proof}[Proof of Theorem~\ref{th:affine}]
+We use ordered lists as in \cite{Davis} and the twist of
+\cite[Section~6]{Dot}, with the multiplicity argument of
+\cite[Section~5]{base}. The degrees here are larger, so we give
+the bounds explicitly. Include every \emph{ordered} generic
+solution in each list even when we worked with a quotient.
+Write $n_i\le27$ for the lengths. Adjoin the lists to the target
+and take the closure $Y$ of this generic point over $\bk$.
+It is an irreducible component of dimension three in the incidence
+equations for the individual list entries, since the generic
+fibres are zero-dimensional and reduced. There are three
+equations of degrees at most three per entry. Hence by B\'ezout
+\[
+  \deg Y\le D=27^{27m}.
+\]
+The Jacobian determinant for any one entry has degree at most six.
+
+For each successful coset permutation $\pi$ in
+Proposition~\ref{prop:avoid}, write $L_j$ for the individual
+entries, so an extension of Frobenius sends $L_j$ to
+$L_{\pi(j)}$. Conjugating the polynomial relations shows that
+$Y$ is stable under
+\[
+ (P,(L_j)_j)\longmapsto(P^q,(L_{\pi^{-1}(j)}^q)_j).
+\]
+For a cycle of length $e$, in each scalar coordinate replace its
+values at positions $h=0,\ldots,e-1$ in cycle order by
+$\sum_{\nu=1}^e\theta_\nu^{q^h}X_\nu$ for a $k$-basis
+$(\theta_\nu)$ of $\F_{q^e}$. This invertible linear change
+turns the semilinear operation into ordinary Frobenius. The
+resulting absolutely irreducible variety is defined over $k$
+with the same degree. Its rational points give $L_j^q=L_{\pi(j)}$.
+
+Exclude zero Jacobians and equality in one generically distinct
+coordinate for each pair within a list. These proper sections
+have total defining degree at most
+$(6\cdot27+\binom{27}{2})m=513m$. A section after the linear
+change may have coefficients in a finite extension. Expand its
+polynomial in a basis over $k$ and choose a component not identically
+zero on the variety. Its degree does not increase and it vanishes
+on all rational points of the section. B\'ezout and the affine
+degree bound give a total loss of at most $513mDq^2$ points.
+Using the effective Lang--Weil estimate of
+\cite[Theorem~7.1]{CM}, see also \cite[Section~4]{GJVZ},
+each twist gives at least
+\[
+ q^3-D^2q^{5/2}-5D^{13/3}q^2-513mDq^2\ \ge\ 3q^3/4
+\]
+retained points. Indeed $q\ge e^{400m}>8D^2$, and the relative
+errors are at most $(27^{54}e^{-200})^m$,
+$5(27^{117}e^{-400})^m$ and $513m(27^{27}e^{-400})^m$.
+Their sum is less than $1/4$ at $m=1$ and decreases.
+
+The lists at a retained point exhaust the distinct simple
+solutions. In fact each simple solution lifts uniquely to a
+formal solution over three independent formal target increments,
+so there cannot be more than $n_i$. Hence there is no simple
+rational solution at this target. The lists determine the
+permutation uniquely, and any two retained lists over the same
+target, in the original coordinates, differ by a permutation
+stabilizing $Y$. To see this, the permutation translate of $Y$
+meets $Y$ at a smooth point of the full incidence equations by
+the block Jacobian. Only one component passes through this point.
+The stabilizer inside $\prod_i S_{n_i}$, preserving each list
+setwise, has order $|\Gamma|$, since preserving all the
+generic relations over $\bk(P)$ is equivalent to inducing an
+automorphism of the splitting field. Thus the retained points
+count at most $|\Gamma|$ times per target over all twists.
+Finally a nonzero polynomial of degree at most six in three
+inputs has at most $6q^2$ rational zeros. Discarding all targets
+from singular rational solutions of any test therefore leaves
+at least
+\[
+ \frac{3q^3}{4\cdot4^m}-6mq^2\ \ge\ \frac{q^3}{2\cdot4^m}
+\]
+common gaps, as required.
+\end{proof}
+
+\section{Scope and reproducibility}
+
+These affine images are one family of sets of small third energy
+in a finite group. The theorem prevents a bounded number of
+images, even with arbitrary changes of direction, from being
+a basis of order three in this model. It leaves unrestricted
+sets and the original question of Erd\H os \cite{Erdos,Bloom}
+open. It does not imply nonexistence of a low-energy basis
+in the integers.
+
+The accompanying script \emph{check\_affine.py} tests selected
+identities over $\F_p$ for $p=103,107,109,113$.
+This includes all $e$ for the four weights in \eqref{eq:exception}
+on the $s=0$ slice, direct norm determinants, and two explicit
+degree-three examples with distinct pole orders. One example
+implements a pair flip, the other a triple flip.
+The primes are
+below the range where the theorem admits $m\ge1$. The computations
+are independent checks of formulas and do not enter the proof.
+OpenAI Codex (GPT-6) was used for research, writing, tests and
+separate adversarial checks. No human peer review or formal proof
+assistant verification is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{base}
+L. L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/2992b1c6752fec452d409e2536590e1c87fd0e74/paper.pdf}{Common gaps in weighted sums of the cubic moment curve},
+companion paper, December 2026.
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Davis}
+OpenAI Codex and C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group},
+online research note, December 2026. See Theorems~1 and 2, and
+the additive moment-curve example.
+
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of
+unrelated varieties in finite tori and a restriction on additive bases}, online submission, 18 December 2026.
+See especially Sections~2, 6 and 7.
+
+\bibitem{CM}
+A. Cafure and G. Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit estimates
+on the number of solutions of equations over a finite field},
+\emph{Finite Fields Appl.} \textbf{12} (2006), 155--185.
+
+\bibitem{GJVZ}
+Z. Guo, A. Jalan, B. L. Volk and D. Zuckerman,
+\href{https://eccc.weizmann.ac.il/report/2022/169/download\#page=26}{Extractors
+for images of varieties}, ECCC TR22-169 (2022), Section~4.
+\end{thebibliography}
+\end{document}

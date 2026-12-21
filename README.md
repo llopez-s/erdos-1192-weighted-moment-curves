@@ -6,7 +6,23 @@
 
 Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. This note gives a quantitative obstruction to one construction in order three.
 
-## What the proof establishes
+## Extension to independent transformations
+
+[Read the supplement](supplement.pdf) · [LaTeX source](supplement.tex) · [Finite checks](check_affine.py) · [Expected output](affine-checks.json)
+
+The supplement allows **each of the three summands** to use an independent invertible affine map. Write $C=\{(x,x^2,x^3):x\in\mathbb F_q\}$ with characteristic greater than 101. For any vectors $b_i$ and any invertible $3\times3$ matrices $M_{ij}$ over the field, if $1\le m\le(\log q)/400$, the proposed bound is
+
+$$
+\left|\mathbb F_q^3\setminus\bigcup_{i=1}^{m}
+  (b_i+M_{i1}C+M_{i2}C+M_{i3}C)\right|
+\ge\frac{q^3}{2\cdot4^m}.
+$$
+
+Consequently the optimal orders below hold among unions of arbitrary invertible affine images of the curve. The digit restriction also allows all these images, with a bound of $1/(96\ell^3 4^m)$ outside any $\ell$ curves when $m=9\binom{\ell+2}{3}\le(\log p)/400$.
+
+The proof distinguishes critical surfaces by their tangent planes, then compares permutation actions even when some of the discriminants agree. Sections 2–3 give the geometric argument. Sections 4–5 treat the low-degree exceptions and simultaneous avoidance. Section 6 counts common gaps. The supplement uses the first paper for the case in which the three curves are homothetic.
+
+## Original paper with scalar weights
 
 Let $C$ be the set of points $(x,x^2,x^3)$ over a finite field $\mathbb F_q$ of characteristic greater than 101. For each $i$, take three arbitrary nonzero scalar weights and an invertible affine map $\Phi_i$ of the ambient three-space. If $1\le m\le (\log q)/50$, then
 
@@ -20,7 +36,7 @@ Within one sum the three linear parts must be proportional. Different sums can u
 * Among unions $B$ of translated scalar dilates of $C$ with $B+B+B=\mathbb F_q^3$, the least possible number of curves has order $(\log q)^{1/3}$. The least size and the least third additive energy have orders $q(\log q)^{1/3}$ and $q^3(\log q)^2$.
 * For **any** integer asymptotic basis of order three and any fixed number of curves, a positive proportion of the elements below $p^3$ must lie outside their union in base-$p$ digit coordinates, for all sufficiently large primes $p$. Here the curves are translates of scalar dilates of one common linear image of $C$. Corollary 3 gives an explicit bound allowing the number of curves to grow.
 
-## Where to check the argument
+## Where to check the first paper
 
 1. Section 2 computes the generic fibres for all weight triples. Cancellations, repeated weights and zero total weight change the equations.
 2. Section 3 describes the possible shared discriminant divisors under changes of coordinates.
@@ -56,12 +72,33 @@ The exhaustive option checks every normalized weight in the zero-total, repeated
 
 The program also checks exceptional labels, permutation counts and the numerical inequalities in the point estimate. It reports histograms for three six-sheet examples per prime. The examples at 109 and 113 include regression checks for one and two simultaneous simple ramifications. The histograms are samples. All four primes are below the range where the theorem allows even one test. These checks audit formulas and finite group calculations. The general proof is mathematical.
 
-Compile the manuscript with Tectonic.
+### Checks for the supplement
+
+Run the following command to reproduce [affine-checks.json](affine-checks.json).
+
+```sh
+python check_affine.py --all-shears
+```
+
+For the four exceptional repeated weights, this command compares every $e$ and every remaining target on the $s=0$ slice with direct enumeration. It also checks quadratic and higher-degree quotients, two explicit cubic examples with poles of orders two and one, the contact identities, and discriminant and permutation formulas. For the norm determinants it uses every $v$ at $u\in\{0,1,2,2ae/3,-1\}$, counting coincident $u$ only once. The shorter default run uses five values of $e$ per exceptional weight.
+
+| Prime | Target counts compared | Pair norm determinants | Matched cubic discriminants |
+| ---: | ---: | ---: | ---: |
+| 103 | 4,794,444 | 210,532 | 42,436 |
+| 107 | 5,357,276 | 227,268 | 45,796 |
+| 109 | 5,654,484 | 235,876 | 47,524 |
+| 113 | 6,281,444 | 253,572 | 51,076 |
+| **Total** | **22,087,648** | **927,248** | **186,832** |
+
+The separate three-direction histograms enumerate all triples for a single example at each prime. They are diagnostic only. The same limitation on field sizes applies here.
+
+Compile both manuscripts with Tectonic.
 
 ```sh
 tectonic -X compile paper.tex
+tectonic -X compile supplement.tex
 ```
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the paper and code, and ran the checks. Separate GPT-6 agents reviewed the argument adversarially in two rounds with fresh contexts. This is a research submission for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared both manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement is a later extension for external review. No human peer review, formal proof verification or certification of priority is claimed.
