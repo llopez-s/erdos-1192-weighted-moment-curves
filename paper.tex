@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Common gaps in weighted sums of the cubic moment curve},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\DeclareMathOperator{\disc}{disc}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Common gaps in weighted sums\\of the cubic moment curve}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the argument and prepared the text and code. The scope of the checks
+is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C=\{(x,x^2,x^3):x\in\F_q\}$ in characteristic greater than $101$.
+A union of $m\le(\log q)/50$ invertible affine images of
+$aC+bC+cC$, with arbitrary nonzero weights varying from image to image,
+misses at least $q^3/(2\cdot4^m)$ points.
+Thus the least number of translated scalar multiples of $C$ whose union is
+a basis of order three has order $(\log q)^{1/3}$.
+For every asymptotic basis $A$ of order three, a positive proportion
+of the elements of $A\cap[0,p^3)$ for all sufficiently large primes
+$p$ escapes any fixed number of translated scalar multiples of
+a common invertible linear image of $C$ in base-$p$ coordinates.
+The main issue is simultaneous avoidance when the discriminants or even
+the cubic resolvents of different covers coincide. This is a partial
+result on Erd\H os problem 1192. The unrestricted existence question
+remains open.
+\end{abstract}
+
+\section{Statement and motivation}
+
+For $A\subseteq\mathbb N$, write $f_{r,A}(n)$ for the number of ordered
+$r$-tuples in $A^r$ with sum $n$, allowing repetition. Erd\H os
+\cite[p.~99, (10) and the following paragraph]{Erdos} asks whether, for each $r\ge2$,
+one can ensure
+\begin{equation}\label{eq:problem}
+ f_{r,A}(n)>0\quad(n\text{ sufficiently large}),\qquad
+ \sum_{n\le x} f_{r,A}(n)^2=O_r(x).
+\end{equation}
+We use the asymptotic formulation in \cite{Bloom}. Ruzsa settled
+$r=2$ affirmatively \cite{Ruzsa}. The finite problem of achieving
+both coverage and low energy is one route to the higher orders.
+
+Let $k=\F_q$ and let $V(x)=(x,x^2,x^3)$. We write $C=V(k)$.
+A \emph{test} is a set
+\[
+  \T=\Phi(aC+bC+cC),\qquad a,b,c\in k^\times,
+\]
+where $\Phi$ is an invertible affine map of $k^3$ over $k$.
+Each test may have its own weights and its own map.
+Within a single test the three curves share the linear part of $\Phi$,
+up to the scalar weights. Throughout, $\log$ denotes the natural logarithm.
+
+\begin{theorem}\label{th:main}
+Suppose $\operatorname{char} k>101$. For every family of $m$ tests,
+$1\le m\le(\log q)/50$,
+\[
+ \left| k^3\setminus\bigcup_{i=1}^{m}\T_i\right|
+ \ \ge\ \frac{q^3}{2\cdot4^m}.
+\]
+\end{theorem}
+
+The constants leave room for elementary degree bounds.
+For weights restricted to signs and a fixed curve, OpenAI Codex and
+Cinna Davis \cite{Davis} give a sharp threshold and a finer joint
+density statement, also in other orders. Their additive example
+arises from the truncated logarithm. DotCSV \cite{Dot} treats
+products of varieties in tori. We use the ordered lists of \cite{Davis} and DotCSV's
+Frobenius twist of a component of the list space. Our main
+contribution is the simultaneous permutation argument for arbitrary
+scalar weights in order three. Even the degrees of the covers can
+change with the weights. Independence of all the splitting fields
+would be false.
+
+For a finite set $B$ in an abelian group, let $E_3(B)$ count pairs of
+ordered triples in $B^3$ having equal sums. Write $3B=B+B+B$.
+We use $\lambda C$ only for a scalar dilation.
+
+\begin{corollary}\label{cor:threshold}
+Among sets $B\subseteq k^3$ which are unions of translates of nonzero
+scalar dilates of $C$ and satisfy $3B=k^3$, the least possible number of
+curves, the least possible size and the least possible energy have
+orders
+\[
+ (\log q)^{1/3},\qquad q(\log q)^{1/3},\qquad q^3(\log q)^2
+\]
+respectively, uniformly as $q\to\infty$ in the stated characteristics.
+\end{corollary}
+
+\begin{proof}
+A union of $l$ curves gives at most $l^3$ tests.
+Distinct curves of this form meet in at most two points. Indeed, in
+the first coordinate $X$ their second coordinates are the quadratics
+$e+(X-d)^2/\lambda$. Equal quadratics fix $d,e,\lambda$, and then
+the third coordinates differ by a constant. Taking
+$\lfloor((\log q)/50)^{1/3}\rfloor$ distinct curves gives the size
+lower bound. Cauchy--Schwarz gives $E_3(B)\ge |B|^6/q^3$.
+
+For completeness, the matching construction uses just translations,
+as in \cite{Davis}. We give the successive averaging argument
+used in \cite[Section~7]{Dot}. Newton's identities give at most six ordered
+representations by $C$ of any target. Thus $|3C|\ge q^3/6$.
+If a set misses proportion $\rho$, the union of $h$ independent
+uniform translates misses proportion $\rho^h$ in expectation.
+Beginning with $3C$, do this three times, choosing a set of at most
+$h$ shifts at each step meeting the averaging bound. With
+$h=\lceil(20\log q)^{1/3}\rceil$, we have
+$q^3(5/6)^{h^3}<1$. Taking $B$ to be the union of the translates
+of $C$ by the three sets of shifts gives $3B=k^3$, $|B|\le3hq$,
+and representation counts at most $6(3h)^3$. Thus
+$E_3(B)\le q^3[6(3h)^3]^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:integers}
+Let $A$ be any asymptotic basis of order three in the nonnegative
+integers.
+For prime $p$, put $A_p=A\cap[0,p^3)$ and encode each element by
+its three base-$p$ digits, least significant first, in $\F_p^3$.
+For all sufficiently large $p$ depending on $A$ and all $l\ge1$
+with $m=9\binom{l+2}{3}\le(\log p)/50$, the proportion of encodings outside
+any union of $l$ curves $b_i+\lambda_i M C$, with
+$b_i\in\F_p^3$, $\lambda_i\in\F_p^\times$ and a common
+$M\in\mathrm{GL}_3(\F_p)$, is at least
+\[
+  \frac{1}{96\,l^3\,4^m} .
+\]
+All the curves and $M$ may vary with $p$. This conclusion uses
+only the covering property.
+\end{corollary}
+
+\begin{proof}
+We adapt the prefix argument of \cite[Section~2]{Dot}. If
+$|A_p|>2lp$, the union contains fewer than half the encodings
+by size. We may thus suppose $|A_p|\le 2lp$. For sums below $p^3$ the two internal carries take
+values in $\{0,1,2\}$. In digit space the target is the componentwise
+sum plus $(0,d_1,d_2)$, where $d_1,d_2$ are the carries. Hence triples
+lying on the curves reach only a union of at most $m$ tests by
+using unordered triples of the $l$ curves with repetition.
+By Theorem~\ref{th:main} at least $p^3/(2\cdot4^m)$ integers
+in the prefix are missed by these triples. Apart from $O_A(1)$
+initial exceptions, each must use an element outside the curves,
+since all summands are nonnegative. With $e$ such outside elements
+there are at most $3e|A_p|^2$ triples using one or more of them.
+Uniformly in the stated range of $m$, the initial exceptions
+account for less than half the bound on missed targets for all
+sufficiently large $p$. Hence $3e|A_p|^2\ge p^3/(4\cdot4^m)$.
+Dividing by $3|A_p|^3$ proves the assertion.
+\end{proof}
+
+The rest of the paper proves Theorem~\ref{th:main}. First we describe
+the generic fibres and their branch surfaces. Next we bound the
+proportion of Frobenius coset elements with no fixed point in any fibre.
+Finally an effective point count produces common gaps.
+
+\section{The generic covers}
+
+Use a common target $P$ of three independent indeterminates. Put
+$K=k(P)$ and $\overline K_0=\bk(P)$. By \emph{geometric group}
+we mean the image of the absolute Galois group of $\overline K_0$
+on the indicated generic solutions. The arithmetic group is the
+image over $K$. We use $q$-power Frobenius on constants.
+An element over this Frobenius may be multiplied by geometric
+elements at any step.
+
+For one test set $(s,t,w)=\Phi^{-1}(P)$. We study the ordered solutions
+\begin{equation}\label{eq:map}
+ a V(x)+b V(y)+c V(z)=(s,t,w).
+\end{equation}
+The determinant of the Jacobian is, up to sign,
+$6abc(x-y)(y-z)(z-x)$. Thus this map is dominant, generically finite
+and separable. The generic solutions are simple. Reordering weights
+permutes input coordinates and will be used freely.
+The following basic facts about rational maps will be useful.
+
+\begin{lemma}\label{lem:tame}
+A separable map of degree $n\le6$ from a geometrically irreducible
+smooth projective curve to the line in our characteristics has
+transitive geometric monodromy, generated by inertia groups over the
+finite branch values, allowing all conjugates. If all ramified points over a value have index two,
+one such point gives a transposition and exactly two give a
+double transposition.
+\end{lemma}
+\begin{proof}
+Over algebraically closed constants the extension has degree $n$ and
+is a field, giving transitivity. All inertia is tame since the group
+order divides $n!$. Quotienting the Galois closure group by the
+normal subgroup generated by finite inertia leaves a tame cover
+ramified at most at infinity. A degree $d>1$ such cover would have
+$2g-2\le-2d+(d-1)<-2$ by Riemann--Hurwitz. Finally the orbits of
+cyclic inertia have sizes equal to the ramification indices.
+\end{proof}
+
+We will often work over an algebraic closure of $k(s,t)$, with $w$
+variable. The resulting permutation group is a subgroup of the
+geometric group. Thus attaining the full possible group there suffices.
+
+\subsection{Weights of total zero}
+
+Write $c=-a-b$ and suppose $s\ne0$. Scale the inputs by $1/s$ and
+translate them all by the same amount to make the last input zero.
+The resulting inputs are $h/a,(1-h)/b,0$. The normalized first moment
+is one. A common translation by $d$ adds $2d$ to the second moment
+and adds $3d$ times the old second moment plus $3d^2$ to the third.
+Consequently the generic solutions correspond bijectively to the
+roots of
+\begin{align}
+  H&=(4sw-3t^2)/s^4=F_{a,b}(h),\label{eq:quartic}\\
+  F_{a,b}(h)&=4\left(\frac{h^3}{a^2}+\frac{(1-h)^3}{b^2}\right)
+   -3\left(\frac{h^2}a+\frac{(1-h)^2}b\right)^2.\notag
+\end{align}
+Indeed the second moment determines the translation uniquely.
+The leading coefficient is $-3(1/a+1/b)^2\ne0$.
+With $X=h/a$ and $Y=(1-h)/b$ the derivative is
+\[
+ 12(X-Y)\,h(1-h)(1/a+1/b).
+\]
+Its three simple zeros $0,1,a/(a+b)$ have values
+$1/b^2,1/a^2,1/c^2$. Introduce
+\[
+  H_d=4sw-3t^2-s^4/d^2\qquad (d\ne0).
+\]
+If the three weights are distinct then so are their squares, since
+opposite weights would force the third weight to vanish.
+Lemma~\ref{lem:tame} gives $S_4$, since a transitive group generated
+by transpositions is symmetric. The sign of this action is the
+quadratic character associated to the square class
+\begin{equation}\label{eq:signzero}
+  3H_a H_b H_c.
+\end{equation}
+Indeed the quartic discriminant, as a polynomial in $H$, is a
+constant times the product of the three critical differences.
+The leading coefficient in $H$ is $-256[-3(1/a+1/b)^2]^3$,
+of square class $3$. The denominator $s^{12}$ is a square.
+
+With repeated weights write them as $a,a,-2a$. In that case
+\[
+ F_{a,a}(h)=\frac{1-12h^2(1-h)^2}{a^2}.
+\]
+It suffices for avoidance that an element act by sign $-1$ on a
+square root of $(1-a^2H)/12$, whose square class is $-3H_a$.
+Here and below, a necessary square for representability produces a
+necessary fixed square root for a fixed geometric solution, by the
+displayed formulas over the target field.
+
+\subsection{Weights of nonzero total}
+
+Divide the weights and the three coordinates by the total, absorbing
+this change into $\Phi$. Thus $a+b+c=1$. Subtract $s$ from all three
+inputs and continue to denote the centred inputs by $x,y,z$. Write
+\[
+  u=t-s^2,\qquad v=w-3st+2s^3.
+\]
+The three moments are now $0,u,v$. For $d\notin\{0,1\}$ set
+\begin{equation}\label{eq:label}
+  c_d=\frac{(1-2d)^2}{d(1-d)}=\frac1{d(1-d)}-4,\qquad
+  D_d=v^2-c_d u^3 .
+\end{equation}
+Thus $c_d=c_e$ exactly when $e=d$ or $e=1-d$.
+For $d=1/2$ we have $D_d=v^2$, which contributes no square class.
+We reserve the term $D$ label for $c_d\ne0$.
+If two centred inputs coalesce, leaving the input of weight $d$
+separate, the two distinct positions $X,Y$ have weights $1-d,d$.
+Putting $Z=Y-X$ gives
+\[
+ X=-dZ,\qquad Y=(1-d)Z,\qquad
+ u=d(1-d)Z^2,\qquad v=d(1-d)(1-2d)Z^3.
+\]
+In particular $D_d=0$.
+
+\paragraph{No cancellations and three distinct weights.}
+Suppose no two weights sum to zero. On $ax+by+cz=0$ the binary
+quadratic form $ax^2+by^2+cz^2$ is nondegenerate, since the total
+is one. Over an algebraic closure of $k(s,t)$ the equation of second
+moment $u$ defines a smooth affine conic with two distinct points at
+infinity. The third moment has a pole of order three at each.
+Indeed the three homogeneous moments cannot vanish at a nonzero
+triple. As in \cite[Proposition~4.2]{HW}, group together equal nonzero
+positions. For $d$ such groups use the first $d$ moment equations. The matrix of their
+powers is a Vandermonde matrix times an invertible diagonal matrix.
+Every group would have weight zero, impossible under the hypotheses.
+
+The map from the conic to the $v$-line therefore has degree six.
+Its finite ramification consists of the six pair coincidences, two
+for each surviving weight. They are simple, since each equality
+line cuts the conic transversely when $u\ne0$ and the Jacobian has
+a single corresponding linear factor there. The three $c_d$ are
+distinct since no weight vanishes. At most one is zero. Thus finite
+inertia gives transpositions and at most one branch value with a
+double transposition. In the group generated by these inertia
+groups, take the normal subgroup generated by the transpositions.
+The quotient of the monodromy group by this normal subgroup gives a tame
+Galois cover ramified only at infinity and possibly the one finite
+value with double-transposition inertia. If nontrivial, it must be
+totally ramified at both, by Riemann--Hurwitz. Its order would
+then divide both three (at infinity) and two (at the finite value).
+This is impossible, so the transpositions generate a transitive
+group. The geometric group is $S_6$.
+
+We record the inertia statement on the entire affine target, for
+later use with different affine maps. The morphism \eqref{eq:map}
+is finite in this case. Its homogeneous coordinate forms have only
+the origin as a common zero. Their ideal thus contains all monomials
+of sufficiently large degree, and homogeneous reduction gives a
+finite module over the subring they generate. Away from the images
+of the three equality planes it is finite \'etale. Each plane maps
+onto the surface $D_d=0$ if $c_d\ne0$, or the plane in centred
+coordinates $v=0$ otherwise. These reduced divisors are separable in $v$ over $k(s,t)$.
+Their generic inertia is computed on the preceding $v$-line with
+$s,t$ generic. Indeed the simple branch coordinates are local
+parameters after extension of the residue constants, and the tame
+ramification indices there are unchanged. More explicitly, on the
+strict henselization of the discrete valuation ring of a divisor the tame extensions
+are obtained by taking prime-to-characteristic roots of a
+uniformizer. A reduced equation separable in $v$ still has order
+one at each geometric root after extension of the parameter field.
+The same roots of this uniformizer therefore have the same indices.
+All groups involved have order prime to the characteristic, even
+jointly, as subgroups of products of symmetric groups on at most
+six letters.
+Thus some affine prime divisor has transposition inertia, and
+\emph{none} has triple-transposition inertia.
+
+\paragraph{A cancelling pair.}
+Write the weights as $a,-a,1$. For generic $u,v$, the last input
+$z\ne0$ determines the others from
+$x-y=-z/a$ and $x+y=z-u/z$. The third equation becomes
+\begin{equation}\label{eq:cancel}
+ v=\frac{1-1/a^2}{4}z^3+\frac{3u}{2}z-\frac{3u^2}{4z}.
+\end{equation}
+If $a^2=1$ the quadratic in $z$ has discriminant
+$v^2+(9/2)u^3=D_{-1}$. We will require its sign to be negative.
+For $a^2\ne1$ the rational map has degree four and pole orders
+three and one. Its finite critical points come from the pairs with
+$z$, since $x=y$ would imply $u=0$. There are four simple ones,
+two for each remaining weight $a,-a$. This also follows by
+differentiating \eqref{eq:cancel}, giving
+$(1-1/a^2)z^4+2uz^2+u^2=0$.
+The two labels $c_a,c_{-a}$ are distinct, with at most one zero.
+There is a transposition and the pole gives a three-cycle. A
+transitive subgroup of $S_4$ containing both is $S_4$.
+Clearing $z$ and taking the discriminant gives square class
+\begin{equation}\label{eq:signcancel}
+  -3D_aD_{-a}.
+\end{equation}
+In fact the four critical values, with multiplicity, give the two
+factors, and the leading coefficient in $v$ is $-27$ for the
+monic quartic up to a fourth power. This follows directly from
+the discriminant of $Z^4+pZ^2+qZ+r$, whose highest term in $q$
+is $-27q^4$.
+
+\paragraph{A repeated pair with no cancellation.}
+Write the weights as $a,a,b$, with $b=1-2a$ and $a\ne1$.
+This includes the case of three equal weights. The last centred
+input satisfies
+\begin{align}
+   v&=\alpha z^3-\beta u z,\qquad
+   \alpha=\frac{b(1-a)}{2a^2},\quad
+   \beta=\frac{3b}{2a},\label{eq:cubic}\\
+   x+y&=-bz/a,\qquad (x-y)^2=W(z)=\frac{2au-bz^2}{a^2}.
+   \label{eq:pair}
+\end{align}
+The cubic is a degree-three map with two simple critical values
+and group $S_3$. Its discriminant square class is $-3D_a$ by
+$4\beta^3/(27\alpha)=c_a$. The ordered fibre consists of three
+pairs indexed by its roots $z_i$. If we can choose a three-cycle
+on the roots, the action on the six solutions has no fixed point.
+
+For four particular values it will be useful to have more information.
+\begin{lemma}\label{lem:wreath}
+If $a\in\E=\{-1,2,-1/2,3/2\}$, the geometric group on the six
+solutions, partitioned into three pairs, is the full wreath product $\F_2^3\rtimes S_3$. Its action on the
+three pairs is $S_3$. In the quotient
+by the simultaneous flip of all pairs it is $S_4$, with normal Klein four
+group $V_4$ given by even flips. At the divisor $D_b=0$ inertia
+flips one pair, with nonzero image in $V_4$.
+\end{lemma}
+\begin{proof}
+For these four choices, $b$ equals $3,-3,2,-2$, respectively.
+In particular $c_b\ne0$ and $c_b\ne c_a$. At a generic point of
+$D_b=0$ the cubic has simple roots. The two zeros of $W(z)$
+are opposite, simple and have opposite nonzero images in $v$.
+Their images are exactly the two values with $v^2=c_bu^3$,
+by merging the equal-weight positions. Thus in a geometric
+local field at either value precisely one $W(z_i)$ vanishes,
+to order one. Alternatively, the product over the three roots is
+$\prod_i W(z_i)=(-b/a^2)^3 D_b/\alpha^2$, by evaluation of the
+cubic at the two zeros of $W$. Inertia flips just that pair, and conjugation by
+lifts of $S_3$ gives all flips. The permutation module splits as
+the constant vectors plus the plane of even flips. The latter is
+$\F_2^2$ with its full $\mathrm{GL}_2(\F_2)$ action. Its affine
+group acts faithfully on four points and has order $24$.
+\end{proof}
+
+\section{Matching the branch divisors}
+
+All polynomial labels are considered in the coordinates of the
+common target $P$. Distinct labels will mean distinct prime
+divisors on $\A^3_{\bk}$. We first explain exactly when a label
+can be shared across tests. The distinction between a scaling by
+a square and an arbitrary nonzero constant matters over $k$.
+
+\begin{lemma}\label{lem:labels}
+The polynomials $D_d$ with $c_d\ne0$ and all $H_d$ in use are
+absolutely irreducible. Two labels defining the same divisor differ
+by a square constant in $k^\times$. The following statements specify the coincidences.
+\begin{enumerate}[label=(\roman*)]
+\item No $D$ label equals an $H$ label as a divisor.
+If two charts share a $D$ label, they have the same parametrized
+moment curve as a set in the target. In common normalized coordinates the
+labels agree exactly for $d'=d$ or $1-d$. The two charts for any
+given normalized list of weights of total one then give equivalent
+covers over $K$.
+\item If two charts share an $H$ label, all the labels in the second
+chart have the form $H'_{d'}=g^2 H_{d'g/h^2}$ in the first chart
+for fixed $g,h\in k^\times$.
+Two distinct-weight zero-total tests with identical sets of three
+$H$ labels have equivalent covers over $K$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The change $(s,t,w)\mapsto(s,u,v)$ is a polynomial automorphism.
+Thus $D_d$ for $c_d\ne0$ is an irreducible cusp equation, with
+singular locus exactly the curve $(s,s^2,s^3)$. Its degree in the
+original coordinates is six, as $4+c_d\ne0$. The polynomial $H_d$
+is primitive and linear in $w$ over $\bk[s,t]$, of total degree four.
+Its singular locus is the origin.
+
+For a common $D$ divisor the change of chart must carry the
+parametrized affine curve to itself. It induces an automorphism
+$r\mapsto hr+j$ of the affine line over $k$. Since the curve spans
+affine three-space, the change must be
+\begin{align*}
+ s'&=hs+j,\quad t'=h^2t+2hjs+j^2,\\
+ w'&=h^3w+3h^2jt+3hj^2s+j^3 .
+\end{align*}
+Hence $u'=h^2u$, $v'=h^3v$, and $D'_{d'}=h^6D_{d'}$.
+Applying $r\mapsto hr+j$ to each input respects the weights of
+total one. This proves (i).
+
+For a common $H$ divisor the chart change fixes the origin and is
+linear. Comparing the leading homogeneous terms gives $s'=hs$.
+Reduction of the quadratic terms modulo $s$ gives $t'=gt+js$.
+The multiplier between the polynomials must be $g^2$, and comparing
+the quadratic terms gives $4s'w'-3(t')^2=g^2(4sw-3t^2)$.
+This proves the formula in (ii). The constant in the transformed
+equation \eqref{eq:quartic} changes by $H'=(g^2/h^4)H$.
+Rescaling all second-chart weights by $g/h^2$ gives the same
+equation expressed with $H$ in the first chart, by
+$F_{\lambda a,\lambda b}=\lambda^{-2}F_{a,b}$.
+An unordered list of three squared nonzero weights of total
+weight zero determines the weights up to order and simultaneous
+negation. Indeed another choice of signs would give a proper
+nonempty vanishing subsum. Reorder the inputs and use
+$F_{-a,-b}=F_{a,b}$ to conclude.
+\end{proof}
+
+A quadratic character in the geometric group will be identified by
+its \emph{support}, the prime factors with odd valuation in a
+representative of the square class. All supports below are taken on
+the affine target. The polynomial ring over $\bk$ is factorial,
+so two of our geometric characters agree precisely when the supports
+agree. The individual distinct labels of Lemma~\ref{lem:labels}
+are independent modulo squares, by valuation at each of their
+prime divisors. We may prescribe independently the signs on their
+square roots when choosing an element over Frobenius. Indeed we first
+extend Frobenius on the constants fixing $P$, and then correct its
+signs by the full geometric multiquadratic group. Such corrections
+extend to a separable closure. The square multipliers in the lemma
+make each prescription unambiguous over $k$.
+
+Here is a summary of the groups we use. For $S_4$ we call the map
+$S_4\to S_4/V_4\simeq S_3$ on the three pair partitions the
+\emph{resolvent}. Its sign is the original sign.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Weights & Action used & Geometric sign support\\
+\midrule
+$a,a,-2a$ & necessary square & $H_a$\\
+$a+b+c=0$, distinct & $S_4$ & $H_a,H_b,H_c$\\
+$1,1,-1$ & $S_2$ & $D_{-1}$\\
+$a,-a,1$, $a^2\ne1$ & $S_4$ & $D_a,D_{-a}$, omit $v^2$\\
+$a,a,1-2a$, $a\ne1$ & cubic $S_3$ & $D_a$\\
+$a\in\E$ in preceding row & also $S_4$ from Lemma~\ref{lem:wreath} & $D_a$\\
+Distinct, total one, no cancellation & $S_6$ & unused\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two observations about the table will be needed. They hold for the
+geometric characters, irrespective of constant nonsquares.
+First, a two-label support $\{D_a,D_{-a}\}$ determines the cancelling
+test up to equivalence. After interchanging the signs if necessary,
+$D_{a'}=D_a$ and $D_{-a'}=D_{-a}$. Then
+$a'\in\{a,1-a\}\cap\{a,-1-a\}$, so $a'=a$.
+The single-label cancelling quartic has $a=\pm1/2$ and label
+$D_{-1/2}$. Second, among the cubic maps in \eqref{eq:cubic},
+a common sign support gives the same permutation representation
+on three roots up to relabelling. After using the same chart,
+put $Z=\beta z$. Equation \eqref{eq:cubic} becomes
+\[
+  v=\frac4{27c_a}Z^3-uZ.
+\]
+Only the label enters this expression.
+
+\section{Choosing a simultaneous derangement}
+
+\begin{proposition}\label{prop:derangement}
+Let $\Gamma$ be the geometric image on all the generic ordered
+solutions of $m$ tests, viewed as a subgroup of the product of the
+permutation groups of their fibres. In the coset of lifts of
+$q$-power Frobenius on the constants, at least a proportion $4^{-m}$
+of the elements fix no solution in any of the fibres.
+\end{proposition}
+
+\begin{proof}
+We count in successive finite groups. We may include extra square
+roots or auxiliary permutations in our data, since a uniform element
+of a finite coset projects uniformly onto the corresponding quotient
+coset. An operation described as a correction by a subgroup can be
+performed by uniform multiplication in that subgroup. If earlier
+conditions are invariant under the subgroup, they partition the
+allowed set into whole cosets. A lower bound for the fraction of
+successful choices in each such coset is therefore a conditional
+lower bound. Later corrections will preserve all earlier conditions.
+
+Write $\eta=1$ if $-3$ is a square in $k$, and $\eta=-1$ otherwise.
+We prescribe \emph{only} the following signs. The middle column gives
+the square root on which the sign is prescribed.
+\begin{equation}\label{eq:rules}
+\begin{array}{c|c|c}
+\text{test requiring a sign}&\text{label}&\text{sign}\\ \hline
+ (a,a,-2a) & H_a & -\eta\\
+ (1,1,-1) & D_{-1} & -1\\
+ (a,a,1-2a),\ a\ne1 & D_a &
+ \begin{cases}
+ -1 & D_a=D_{-1},\\
+ -\eta & D_a=D_{-1/2},\\
+ \eta & \text{otherwise}.
+ \end{cases}
+\end{array}
+\end{equation}
+Equalities in the table are of divisors. Both special $D$ labels are
+computed in the normalized chart of each row, whether or not a
+separate test with that label is present. The special $D$ types
+are distinct in our characteristics. Lemma~\ref{lem:labels} and
+the valuation argument justify this consistent rule. It costs a
+factor of at most two per test listed, with no sign cost for the
+other tests.
+
+This deals with $a,a,-2a$ and $1,1,-1$ by their necessary squares.
+The cubic projection of a repeated pair has even sign except possibly
+for $a\in\E$. If a cancelling quartic shares the sign support of a
+cubic projection in the family, that support is $D_{-1/2}$ and
+\emph{both} actions are odd by \eqref{eq:signcancel} and
+\eqref{eq:rules}. We next condition on all signs, with no further
+restriction on those left free. Throughout we use only positive-mass
+sign patterns compatible with \eqref{eq:rules}.
+
+\paragraph{Step 1. Cubic permutations.}
+Work initially with the finite geometric image $G$ on all the
+quadratic conditions, the cubic projections, and the solvable
+groups in the table, including the wreath products for
+$a\in\E$. The extra label square roots may also be included.
+In particular we do not need the pair flips of \eqref{eq:pair}
+for $a\notin\E$. Every element of this finite geometric image
+lifts to the geometric absolute group.
+
+The image of $G'$ on the $A_3$ coordinates is a vector subspace
+over $\F_3$ which projects onto each coordinate, since every geometric
+$S_3$ image is full. Conjugation by $G$ acts there by the geometric
+sign in each coordinate. It follows that we may correct the
+coordinates separately for distinct geometric signs. Explicitly,
+if two signs differ, take an element $g$ on which they differ.
+The operators $(1+g)/2$ and $(1-g)/2$ on the subspace project to
+the two eigenspaces. Repeating separates every distinct character.
+For coincident geometric signs we have the following exhaustive
+possibilities.
+\begin{itemize}
+\item Cubic projections with the same label are already equivalent
+over $K$. Their resolvents from Lemma~\ref{lem:wreath}, when present,
+are those same projections.
+\item Distinct-weight zero-total quartics with the same support are
+equivalent by Lemma~\ref{lem:labels}. Cancelling quartics with the
+same support are equivalent by the observation following the table.
+\item Coincidence between a cancelling quartic resolvent and a
+cubic projection is possible only for $D_{-1/2}$. Every one of these
+permutations is odd by \eqref{eq:rules} and
+\eqref{eq:signcancel}, hence already a transposition.
+\end{itemize}
+Hence, on each even sign class the actions are equivalent and $G'$
+surjects onto the corresponding diagonal copy of $A_3$.
+We may set its representative permutation to any element of $A_3$,
+transporting it across equivalent actions and keeping odd
+permutations untouched. Here the $A_3$ coordinates mean the images
+in the cubic projections and the quartic resolvents.
+
+For every even cubic projection choose a three-cycle. This eliminates
+every repeated-pair test with even cubic sign, including three equal
+weights. For the resolvents of the actual four-sheeted tests choose
+the identity when the sign is even. These instructions are compatible
+by the preceding list. Any odd cubic projection still requiring
+attention has $a\in\E$. In each even sign class used, the
+conditional fraction is $2/3$ for a cubic three-cycle or $1/3$
+for the identity in a quartic resolvent. The choices in distinct
+classes are independent.
+
+\paragraph{Step 2. Klein four groups.}
+Keep the actual four-sheeted $S_4$ tests and the $S_4$ quotients of
+Lemma~\ref{lem:wreath} for the remaining odd cubic projections.
+Identify exact repetitions up to the equivalences above, including
+the same $a$ in equivalent charts. The second derived group
+$G''=[G',G']$ fixes all the $S_3$ actions and quadratic conditions,
+and maps onto the normal $V_4$ in each retained $S_4$. In the wreath
+product its image consists of even flips, since the total flip
+parity is a homomorphism, and these map isomorphically to $V_4$.
+
+We claim that the image of $G''$ is the \emph{whole product} of
+these $V_4$ groups. It is an $\F_2$-subspace stable under conjugation
+by $G$, and each coordinate is a simple two-dimensional $G$-module,
+with action through the full $S_3\simeq\mathrm{GL}_2(\F_2)$.
+Group the coordinates by isomorphism type as $G$-modules.
+A submodule of a direct sum of simple modules is semisimple, and
+its simple summands map only to coordinates of their own type,
+by Schur's lemma. Therefore projections onto different types can
+be chosen independently. Isomorphic modules have the same sign
+character, since their actions on the three nonzero vectors are
+equivalent. The possibilities with the same sign have just been
+listed. With duplicates removed, a type contains at most one actual
+four-sheeted test. The only possible other members arise from
+\eqref{eq:pair} for $a=-1,2$ with common label $D_{-1}$ or
+$a=-1/2,3/2$ with common label $D_{-1/2}$.
+
+For any one such repeated-pair member, take inertia at its divisor
+$D_b=0$, $b=1-2a$. In its fixed sign class this divisor is private
+to that member. Indeed in the first class the two $b$ values are
+$3,-3$, in the second $2,-2$. In each class $D_b$ differs from
+the common label and from the other $D_b$, by \eqref{eq:label}.
+Privacy here is within one type. Across types there can be
+coincidences, for instance $D_2=D_{-1}$ and $D_{-2}=D_3$.
+They explain the need to project to module types first.
+At a generic point of this divisor, $u\ne0$, and the other members
+of this class are unramified. For another repeated-pair member
+this follows from \eqref{eq:cubic}--\eqref{eq:pair}. For the
+cancelling quartic with $a^2=1/4$ it follows by
+\eqref{eq:cancel}, since $v\ne0$ and $D_{-1/2}\ne0$ there.
+Inertia in the joint extension maps onto inertia in each quotient.
+This follows by passing to the local field with separably closed
+residue field and restricting the same absolute inertia group.
+Lemma~\ref{lem:wreath} therefore supplies $g\in G$ with
+nonzero image in the selected $V_4$ and identity on the other
+members of this type. Choose $h\in G'$ acting by a three-cycle in
+the selected resolvent. Then $[[g,h],h]\in G''$ is still supported
+on just this member within the type, and is nonzero there, since
+a three-cycle minus the identity is invertible on $\F_2^2$.
+Conjugation supplies the entire coordinate. Removing these coordinates
+leaves at most one member of the type and the projection onto it
+is surjective. This proves the claimed independence.
+
+A coset of $V_4$ in $S_4$ above the identity contains a double
+transposition, and one above a transposition contains a four-cycle.
+Choose such a derangement for each actual quartic. In each remaining
+wreath product the odd cubic permutation fixes just one pair.
+An even flip can adjust its flip bit at will by changing a second
+bit as well. Choose the bit so that the fixed pair is interchanged.
+No solution is fixed. These corrections preserve all decisions
+made in Step~1. In a retained quartic the fractions are $3/4$
+above the identity and $1/2$ above a transposition. An odd cubic
+projection costs a further factor of two for the chosen bit. These
+bounds apply independently, once per retained coordinate.
+
+\paragraph{Step 3. The $S_6$ factors.}
+Lift the element chosen so far to the full group. Take the finite
+geometric image on all test fibres and auxiliary square roots, and
+let $N$ be the stable term of its derived series. It acts trivially
+on the solvable data and projects onto $A_6$ in each remaining
+$S_6$ action. All omitted repeated-pair actions are solvable too,
+as subgroups of $\F_2^3\rtimes S_3$.
+
+A subdirect product of copies of the nonabelian simple group $A_6$
+is a product of diagonal blocks, allowing automorphisms within a
+block. For a proof, induct on the number of copies. Upon adding a
+last copy the kernel of projection away from it is either that whole
+copy or trivial by simplicity and surjectivity. In the latter case
+a surjection from the preceding product of blocks to $A_6$ must be
+an isomorphism on a single block and trivial on the others, since
+the images are commuting normal subgroups.
+
+In a diagonal block the \emph{arithmetic} permutations are related by
+automorphisms of $S_6$. Indeed $N$ is normal in the arithmetic image.
+If an arithmetic element is trivial in one coordinate, conjugating the
+diagonal subgroup shows that it centralizes $A_6$ in every linked
+coordinate. The centralizer is trivial, as is seen using three-cycles.
+Thus the kernels agree and the projections are surjective.
+The automorphism relating two of these coordinates preserves
+transpositions. Inertia at a finite prime divisor acting by a
+transposition in the first coordinate acts at that same divisor
+in the second. Its image cannot be a triple transposition by the
+affine inertia statement of Section~2. It also cannot be a double
+transposition, which is even, since $A_6$ is characteristic in
+$S_6$. Every automorphism of $S_6$ preserving transpositions is
+inner. Indeed the largest sets of pairwise noncommuting
+transpositions are the six stars of size five, recovered by viewing
+transpositions as edges of a complete graph. Any such family
+without a common vertex has at most three edges. The stars recover
+the six letters and their pairwise intersections recover the
+transpositions.
+
+Consequently any derangement chosen in one representative acts
+without fixed points throughout its block. Of the
+$360$ permutations in each parity class in $S_6$, $130$ even
+and $135$ odd permutations are derangements, by cycle types
+$(3,3),(4,2)$ and $(6),(2,2,2)$ respectively.
+Uniform multiplication by $N$ gives independent uniform choices
+in the required parity classes on the blocks.
+
+\paragraph{Combining the fractions.}
+Each necessary-square test costs at worst a factor $1/2$ in
+probability. A repeated pair with cubic projection costs $1/2$
+for a prescribed sign followed by either $2/3$ for a three-cycle
+or $1/2$ for the flip. An actual four-sheeted $S_4$ test has no
+initial sign cost. Its contribution conditional on the signs is at
+least $(1/3)(3/4)=1/4$ if even, or $1/2$ if odd. Each $S_6$ block
+contributes at least $130/360>1/4$. Counting a shared choice more
+than once only decreases the product of the stated lower bounds.
+More explicitly, let $R$ be the event \eqref{eq:rules}. Write $s_0$
+for the number of necessary-square tests, $p_+,p_-$ for the numbers
+of repeated-pair cubic projections of each parity, $t_+,t_-$ for
+those of the $S_4$ tests on four solutions, and $j$ for the number
+of $S_6$ tests. Count tests with multiplicity. For each sign pattern
+$\tau$ occurring in $R$ we have
+\begin{align*}
+ \Pr(R)&\ge 2^{-(s_0+p_++p_-)},\\
+ \Pr(\text{success}\mid\tau)&\ge
+ (2/3)^{p_+}(1/3)^{t_+}(3/4)^{t_+}
+ 2^{-(t_-+p_-)}(130/360)^j .
+\end{align*}
+Their product is at least $4^{-m}$ for every such $\tau$, even
+though $t_+,t_-$ can vary. Averaging with weights $\Pr(\tau\mid R)$
+bounds the probability of success together with $R$ from below by
+$4^{-m}$.
+\end{proof}
+
+\section{Counting simultaneous gaps}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We include details because the number of tests need not be bounded.
+Following the list method of \cite{Davis} and the twist in
+\cite[Section~6]{Dot}, we count separately for every successful
+permutation, and then sum. Each test has generic fibre size $n_i\le6$ by the
+explicit descriptions above. Over the generic target choose a list
+of all $n_i$ solutions for each test. Take the closure $Y$ over $\bk$
+of this joint generic point with the target coordinates included.
+Equivalently the defining prime ideal is the kernel of evaluation at
+the chosen generic lists over $\bk$. This is an irreducible
+three-dimensional component of the equations \eqref{eq:map}
+for all list entries, with their respective affine charts. Indeed
+the generic fibre is zero-dimensional and reduced, so each generic
+point gives a component dominating the target. By affine B\'ezout
+its degree is at most
+\[
+  D=6^{6m},
+\]
+since there are at most $6m$ entries, each with equations of degrees
+$1,2,3$.
+
+For each successful permutation $\pi$ of the generic entries in
+Proposition~\ref{prop:derangement}, choose an absolute lift $\sigma$
+acting by $q$-power Frobenius on the constants. Thus $\sigma(L_j)=L_{\pi(j)}$ for the triples $L_j$.
+For any polynomial relation over $\bk$, applying $\sigma$ conjugates
+its coefficients by $q$-power Frobenius and permutes these entries.
+Consequently the semilinear operation
+\[
+  P\longmapsto P^q,\qquad
+  (L_j)_j\longmapsto (L_{\pi^{-1}(j)}^q)_j
+\]
+preserves $Y$, where powers on vectors are taken coordinatewise.
+We descend it explicitly. For a cycle of length $e$, taken in
+$\pi$-order, and each of the three coordinates choose a $k$-basis
+$\theta_1,\ldots,\theta_e$ of $\F_{q^e}$. At position $h$, $0\le h<e$,
+replace that coordinate by
+$\sum_{\nu=1}^e\theta_\nu^{q^h} X_\nu$, using the same new variables
+around the cycle. This change is invertible by separability. It turns
+the displayed operation into ordinary Frobenius on the new coordinates.
+The transformed variety $Y_0$ is therefore defined over $k$, absolutely
+irreducible, and has the same degree. The change depends on $\pi$. At any $k$-point of $Y_0$ the
+original entries satisfy $L_j^q=L_{\pi(j)}$.
+
+To ensure distinct simple entries, exclude all vanishing Jacobians
+and for each pair in one list exclude equality of one coordinate
+on which the two entries differ generically. These are proper
+hypersurface sections of total defining degree at most
+$(6\cdot3+\binom{6}{2})m=33m$. B\'ezout and the affine point
+bound $d q^j$ for degree $d$ and dimension $j$ cost at most
+$33mDq^2$ points in all. One may take a nonzero scalar component
+over $k$ of each defining polynomial over a finite extension,
+choosing it nonzero on $Y_0$.
+
+By the effective Lang--Weil bound of Cafure and Matera
+\cite[Theorem~7.1]{CM}, see also \cite[Lemma~4.5 and
+Theorem~4.6]{GJVZ}, the number of remaining points is at least
+\[
+ q^3-D^2q^{5/2}-5D^{13/3}q^2-33mDq^2.
+\]
+Indeed $q\ge e^{50m}>8D^2$. Upon division by $q^3$ the
+three error terms sum to at most
+\[
+  (6^{12}e^{-25})^m +5(6^{26}e^{-50})^m
+  +33m(6^6e^{-50})^m < 1/4 ,
+\]
+since all three terms decrease for $m\ge1$ and the sum at one is
+less than $0.20$. Thus each twist gives at least $3q^3/4$ retained
+points.
+
+At any target the number of distinct simple solutions in test $i$
+is at most $n_i$. In fact each such solution lifts uniquely to a
+formal solution upon adding three independent formal variables to
+the target, by the invertible Jacobian. Distinct initial solutions
+give distinct solutions over the fraction field of the power
+series ring, over a generic target. This proves the upper bound.
+Thus the retained lists exhaust the simple solutions. None of their
+entries is rational, since $\pi$ has no fixed points.
+
+We need a bound on the number of retained points over a given target
+\emph{summed over the twists}. Return to the original coordinates
+of $Y$. A list of distinct entries determines $\pi$ uniquely by
+$L_j^q=L_{\pi(j)}$. Any two retained lists above the same target
+differ by a permutation in $\prod_i S_{n_i}$, since they exhaust
+the simple solutions. This permutation stabilizes $Y$. In fact its
+translate of $Y$ meets $Y$ at a point where the full incidence
+equations are smooth, by the invertible block Jacobian in the entry
+variables. Only one irreducible component passes through such a
+point. Finally the stabilizer has order $|\Gamma|$. Permutations
+preserving $Y$ preserve all polynomial relations over $\bk(P)$
+on the generic entries, hence induce automorphisms of the field
+generated by those entries. This is the joint splitting field over
+$\bk(P)$ and the converse follows from its Galois action.
+Consequently at most $|\Gamma|$ retained points in total lie
+above any one target.
+
+There are at least $4^{-m}|\Gamma|$ successful permutations and
+each yields at least $3q^3/4$ retained points. A rational singular
+solution of any test has two inputs equal, so all such solutions
+together affect at most $3mq^2$ targets by counting the rational
+inputs. The number of common gaps is at least
+\[
+  \frac{3q^3}{4\cdot4^m}-3mq^2\ \ge\ \frac{q^3}{2\cdot4^m},
+\]
+using again the bound on $m$.
+\end{proof}
+
+\section{Scope and reproducibility}
+
+The theorem allows a change of affine coordinates between tests.
+In a single test the three linear parts must be proportional.
+The finite result does not address three unrelated linear parts or
+arbitrary low-energy sets. The integer corollary restricts the digit
+structure of any basis of order three. The existence question in
+\eqref{eq:problem} remains open even at $r=3$.
+
+The accompanying Python code checks the displayed reductions and
+exceptional labels modulo $103,107,109,113$ and exercises the
+permutation counts. These primes are below the range $q\ge e^{50}$
+where the theorem first admits $m\ge1$. The computations check
+formulas and are not used in the proof.
+OpenAI Codex (GPT-6) was used for research, writing, tests and
+separate adversarial checks. No human peer review or formal proof
+assistant verification is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{HW}
+J. Hickman and J. Wright,
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1079.pdf\#page=17}{Counting factorisations of monomials over rings of integers modulo $N$},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{31} (2019), 255--282.
+
+\bibitem{Davis}
+OpenAI Codex and C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group},
+online research note, December 2026. See Theorems~1 and 2, and
+the additive moment-curve example.
+
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of
+unrelated varieties in finite tori and a restriction on additive bases}, online submission, 18 December 2026.
+See especially Sections~2, 6 and 7.
+
+\bibitem{CM}
+A. Cafure and G. Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit estimates
+on the number of solutions of equations over a finite field},
+\emph{Finite Fields Appl.} \textbf{12} (2006), 155--185.
+
+\bibitem{GJVZ}
+Z. Guo, A. Jalan, B. L. Volk and D. Zuckerman,
+\href{https://eccc.weizmann.ac.il/report/2022/169/download\#page=26}{Extractors
+for images of varieties}, ECCC TR22-169 (2022), Section~4.
+\end{thebibliography}
+\end{document}
