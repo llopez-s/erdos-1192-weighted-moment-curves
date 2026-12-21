@@ -1,0 +1,1609 @@
+{
+  "fields": [
+    {
+      "base_energy": {
+        "energy": 4034640625,
+        "normalized": 16.525888,
+        "pair_ranks": {
+          "1": 25,
+          "2": 5400,
+          "3": 95400,
+          "4": 304800
+        },
+        "plane_pairs": 90000,
+        "volume": 244140625
+      },
+      "circle_identities": 672,
+      "eta": 2,
+      "extra_chart": [
+        -1,
+        2,
+        3,
+        -1,
+        2
+      ],
+      "extra_direct": {
+        "all_targets": 244140625,
+        "checked_energy": 3582420000,
+        "hits_distinct_independent": 28481280,
+        "missing_all": 214219489
+      },
+      "extra_energy": {
+        "energy": 3582420000,
+        "normalized": 14.67359232,
+        "pair_ranks": {
+          "1": 24,
+          "2": 4968,
+          "3": 78336,
+          "4": 293472
+        },
+        "plane_pairs": 74592,
+        "volume": 244140625
+      },
+      "lines": 806,
+      "orbit": {
+        "cubic": {
+          "T": 462625,
+          "circle": 4608,
+          "energy": 3993585625,
+          "line": 2880,
+          "normalized": 16.35772672,
+          "scaled_difference": -3.2113664
+        },
+        "p": 5,
+        "quadratic": {
+          "T": 405625,
+          "circle": 7200,
+          "energy": 4034640625,
+          "line": 5400,
+          "normalized": 16.525888,
+          "scaled_difference": -7.37056
+        },
+        "unit_circle_energy": 2220
+      },
+      "p": 5,
+      "planes": 156,
+      "sharp": {
+        "cubic": {
+          "by_full_plane_size": {
+            "5": 2880,
+            "6": 4608
+          },
+          "energy": 3993585625,
+          "exact_lower_bound": 3836265625,
+          "label_pairs": 462625,
+          "n": 25,
+          "nonpermutation_plane_pairs": 7488,
+          "normalized": 16.35772672
+        },
+        "quadratic": {
+          "by_full_plane_size": {
+            "5": 5400,
+            "6": 7200
+          },
+          "energy": 4034640625,
+          "exact_lower_bound": 3836265625,
+          "label_pairs": 405625,
+          "n": 25,
+          "nonpermutation_plane_pairs": 12600,
+          "normalized": 16.525888
+        },
+        "shifted_cubic": {
+          "by_full_plane_size": {
+            "5": 864,
+            "6": 4608
+          },
+          "energy": 3582420000,
+          "exact_lower_bound": 3455942976,
+          "label_pairs": 376800,
+          "n": 24,
+          "nonpermutation_plane_pairs": 5472,
+          "normalized": 14.67359232
+        }
+      },
+      "tests": [
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": 4034640625,
+            "hits_distinct_independent": 31404000,
+            "missing_all": 211116600
+          },
+          "fraction": 0.87012407,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 4,
+          "min_planes": 3,
+          "missed": 438325,
+          "target_normal_pairs": 2200,
+          "total": 503750
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              -1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": null,
+            "hits_distinct_independent": 72864000,
+            "missing_all": 168978600
+          },
+          "fraction": 0.69866005,
+          "last_targets_with_no_plane": 25,
+          "max_planes": 12,
+          "min_planes": 0,
+          "missed": 351950,
+          "target_normal_pairs": 5700,
+          "total": 503750
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              2,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              3,
+              2,
+              0,
+              null
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": null,
+            "hits_distinct_independent": 129433440,
+            "missing_all": 112235520
+          },
+          "fraction": 0.46470868,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 29,
+          "min_planes": 6,
+          "missed": 234097,
+          "target_normal_pairs": 11550,
+          "total": 503750
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              2,
+              null
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": null,
+            "hits_distinct_independent": 129720000,
+            "missing_all": 111747600
+          },
+          "fraction": 0.46352357,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 28,
+          "min_planes": 12,
+          "missed": 233500,
+          "target_normal_pairs": 11625,
+          "total": 503750
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              -1,
+              2,
+              0,
+              1
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": null,
+            "hits_distinct_independent": 130427520,
+            "missing_all": 111070704
+          },
+          "fraction": 0.46059752,
+          "last_targets_with_no_plane": 1,
+          "max_planes": 34,
+          "min_planes": 0,
+          "missed": 232026,
+          "target_normal_pairs": 11665,
+          "total": 503750
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              2,
+              3,
+              2,
+              null
+            ],
+            [
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": null,
+            "hits_distinct_independent": 131952960,
+            "missing_all": 109608624
+          },
+          "fraction": 0.45428883,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 30,
+          "min_planes": 10,
+          "missed": 228848,
+          "target_normal_pairs": 12000,
+          "total": 503750
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              -1,
+              3,
+              1,
+              1
+            ],
+            [
+              -1,
+              2,
+              3,
+              -1,
+              2
+            ]
+          ],
+          "direct": {
+            "all_targets": 244140625,
+            "checked_energy": null,
+            "hits_distinct_independent": 130008000,
+            "missing_all": 111538008
+          },
+          "fraction": 0.46233251,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 28,
+          "min_planes": 8,
+          "missed": 232900,
+          "target_normal_pairs": 11739,
+          "total": 503750
+        }
+      ]
+    },
+    {
+      "base_energy": {
+        "energy": 233154082273,
+        "normalized": 16.84482656,
+        "pair_ranks": {
+          "1": 49,
+          "2": 21168,
+          "3": 722064,
+          "4": 5136768
+        },
+        "plane_pairs": 691488,
+        "volume": 13841287201
+      },
+      "circle_identities": 3600,
+      "eta": 3,
+      "extra_chart": [
+        -1,
+        2,
+        3,
+        -1,
+        2
+      ],
+      "extra_direct": null,
+      "extra_energy": {
+        "energy": 219483592608,
+        "normalized": 15.857166275,
+        "pair_ranks": {
+          "1": 48,
+          "2": 20304,
+          "3": 654048,
+          "4": 4968000
+        },
+        "plane_pairs": 639936,
+        "volume": 13841287201
+      },
+      "lines": 2850,
+      "orbit": {
+        "cubic": {
+          "T": 6329281,
+          "circle": 25632,
+          "energy": 232268862385,
+          "line": 16128,
+          "normalized": 16.780871534,
+          "scaled_difference": -1.53389926
+        },
+        "p": 7,
+        "quadratic": {
+          "T": 5880049,
+          "circle": 0,
+          "energy": 233154082273,
+          "line": 58800,
+          "normalized": 16.8448265604,
+          "scaled_difference": -8.08621408
+        },
+        "unit_circle_energy": 6800
+      },
+      "p": 7,
+      "planes": 400,
+      "sharp": {
+        "cubic": {
+          "by_full_plane_size": {
+            "7": 16128,
+            "8": 25632
+          },
+          "energy": 232268862385,
+          "exact_lower_bound": 226100789425,
+          "label_pairs": 6329281,
+          "n": 49,
+          "nonpermutation_plane_pairs": 41760,
+          "normalized": 16.780871534
+        },
+        "quadratic": {
+          "by_full_plane_size": {
+            "7": 58800,
+            "8": 0
+          },
+          "energy": 233154082273,
+          "exact_lower_bound": 226100789425,
+          "label_pairs": 5880049,
+          "n": 49,
+          "nonpermutation_plane_pairs": 58800,
+          "normalized": 16.84482656
+        },
+        "shifted_cubic": {
+          "by_full_plane_size": {
+            "7": 10656,
+            "8": 20736
+          },
+          "energy": 219483592608,
+          "exact_lower_bound": 214548915456,
+          "label_pairs": 5642400,
+          "n": 48,
+          "nonpermutation_plane_pairs": 31392,
+          "normalized": 15.857166275
+        }
+      },
+      "tests": [
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.85809524,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 8,
+          "min_planes": 7,
+          "missed": 5871817,
+          "target_normal_pairs": 18032,
+          "total": 6842850
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              -1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.64442535,
+          "last_targets_with_no_plane": 49,
+          "max_planes": 24,
+          "min_planes": 0,
+          "missed": 4409706,
+          "target_normal_pairs": 51744,
+          "total": 6842850
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              2,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              3,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.4374835,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 67,
+          "min_planes": 28,
+          "missed": 2993634,
+          "target_normal_pairs": 93984,
+          "total": 6842850
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              2,
+              null
+            ]
+          ],
+          "fraction": 0.42040816,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 73,
+          "min_planes": 31,
+          "missed": 2876790,
+          "target_normal_pairs": 98441,
+          "total": 6842850
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              -1,
+              2,
+              0,
+              1
+            ]
+          ],
+          "fraction": 0.4152001,
+          "last_targets_with_no_plane": 1,
+          "max_planes": 61,
+          "min_planes": 0,
+          "missed": 2841152,
+          "target_normal_pairs": 98978,
+          "total": 6842850
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              2,
+              3,
+              2,
+              null
+            ],
+            [
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "fraction": 0.41272964,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 58,
+          "min_planes": 23,
+          "missed": 2824247,
+          "target_normal_pairs": 100486,
+          "total": 6842850
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              -1,
+              3,
+              1,
+              1
+            ],
+            [
+              -1,
+              2,
+              3,
+              -1,
+              2
+            ]
+          ],
+          "fraction": 0.41648056,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 58,
+          "min_planes": 27,
+          "missed": 2849914,
+          "target_normal_pairs": 99509,
+          "total": 6842850
+        }
+      ]
+    },
+    {
+      "base_energy": {
+        "energy": 55512290881201,
+        "normalized": 17.687926636,
+        "pair_ranks": {
+          "1": 121,
+          "2": 130680,
+          "3": 12066120,
+          "4": 203918880
+        },
+        "plane_pairs": 11412720,
+        "volume": 3138428376721
+      },
+      "circle_identities": 29120,
+      "eta": 2,
+      "extra_chart": [
+        -1,
+        2,
+        3,
+        -1,
+        2
+      ],
+      "extra_direct": null,
+      "extra_energy": null,
+      "lines": 16226,
+      "orbit": {
+        "cubic": {
+          "T": 223070881,
+          "circle": 208080,
+          "energy": 53273270276281,
+          "line": 158400,
+          "normalized": 16.9745056702,
+          "scaled_difference": -0.28043763
+        },
+        "p": 11,
+        "quadratic": {
+          "T": 216115801,
+          "circle": 522720,
+          "energy": 55512290881201,
+          "line": 1176120,
+          "normalized": 17.6879266365,
+          "scaled_difference": -3.432807
+        },
+        "unit_circle_energy": 30360
+      },
+      "p": 11,
+      "planes": 1464,
+      "sharp": {
+        "cubic": {
+          "by_full_plane_size": {
+            "11": 158400,
+            "12": 208080
+          },
+          "energy": 53273270276281,
+          "exact_lower_bound": 52501841842681,
+          "label_pairs": 223070881,
+          "n": 121,
+          "nonpermutation_plane_pairs": 366480,
+          "normalized": 16.97450567
+        },
+        "quadratic": {
+          "by_full_plane_size": {
+            "11": 1176120,
+            "12": 522720
+          },
+          "energy": 55512290881201,
+          "exact_lower_bound": 52501841842681,
+          "label_pairs": 216115801,
+          "n": 121,
+          "nonpermutation_plane_pairs": 1698840,
+          "normalized": 17.687926636
+        },
+        "shifted_cubic": {
+          "by_full_plane_size": {
+            "11": 90720,
+            "12": 208080
+          },
+          "energy": 52060051995600,
+          "exact_lower_bound": 51408877780800,
+          "label_pairs": 212566800,
+          "n": 120,
+          "nonpermutation_plane_pairs": 298800,
+          "normalized": 16.587936937
+        }
+      },
+      "tests": [
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.85499194,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 20,
+          "min_planes": 10,
+          "missed": 203116045,
+          "target_normal_pairs": 277090,
+          "total": 237564866
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              -1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.65558796,
+          "last_targets_with_no_plane": 121,
+          "max_planes": 60,
+          "min_planes": 0,
+          "missed": 155744666,
+          "target_normal_pairs": 747780,
+          "total": 237564866
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              2,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              3,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.40184857,
+          "last_targets_with_no_plane": 60,
+          "max_planes": 194,
+          "min_planes": 0,
+          "missed": 95465101,
+          "target_normal_pairs": 1567932,
+          "total": 237564866
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              2,
+              null
+            ]
+          ],
+          "fraction": 0.39696926,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 184,
+          "min_planes": 86,
+          "missed": 94305948,
+          "target_normal_pairs": 1586915,
+          "total": 237564866
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              -1,
+              2,
+              0,
+              1
+            ]
+          ],
+          "fraction": 0.38709439,
+          "last_targets_with_no_plane": 1,
+          "max_planes": 141,
+          "min_planes": 0,
+          "missed": 91960027,
+          "target_normal_pairs": 1622778,
+          "total": 237564866
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              2,
+              3,
+              2,
+              null
+            ],
+            [
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "fraction": 0.38603862,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 139,
+          "min_planes": 74,
+          "missed": 91709213,
+          "target_normal_pairs": 1634070,
+          "total": 237564866
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              -1,
+              3,
+              1,
+              1
+            ],
+            [
+              -1,
+              2,
+              3,
+              -1,
+              2
+            ]
+          ],
+          "fraction": 0.38767693,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 208,
+          "min_planes": 76,
+          "missed": 92098417,
+          "target_normal_pairs": 1627268,
+          "total": 237564866
+        }
+      ]
+    },
+    {
+      "base_energy": {
+        "energy": 408156325373329,
+        "normalized": 17.518878621,
+        "pair_ranks": {
+          "1": 169,
+          "2": 255528,
+          "3": 31884216,
+          "4": 788389056
+        },
+        "plane_pairs": 30493008,
+        "volume": 23298085122481
+      },
+      "circle_identities": 53760,
+      "eta": 2,
+      "extra_chart": [
+        -1,
+        2,
+        3,
+        -1,
+        2
+      ],
+      "extra_direct": null,
+      "extra_energy": null,
+      "lines": 31110,
+      "orbit": {
+        "cubic": {
+          "T": 839580001,
+          "circle": 469728,
+          "energy": 396230793381865,
+          "line": 366912,
+          "normalized": 17.007011147,
+          "scaled_difference": 0.09114491
+        },
+        "p": 13,
+        "quadratic": {
+          "T": 820528969,
+          "circle": 0,
+          "energy": 408156325373329,
+          "line": 3435432,
+          "normalized": 17.5188786215,
+          "scaled_difference": -6.25457792
+        },
+        "unit_circle_energy": 53900
+      },
+      "p": 13,
+      "planes": 2380,
+      "sharp": {
+        "cubic": {
+          "by_full_plane_size": {
+            "13": 366912,
+            "14": 469728
+          },
+          "energy": 396230793381865,
+          "exact_lower_bound": 391535227889065,
+          "label_pairs": 839580001,
+          "n": 169,
+          "nonpermutation_plane_pairs": 836640,
+          "normalized": 17.007011147
+        },
+        "quadratic": {
+          "by_full_plane_size": {
+            "13": 3435432,
+            "14": 0
+          },
+          "energy": 408156325373329,
+          "exact_lower_bound": 391535227889065,
+          "label_pairs": 820528969,
+          "n": 169,
+          "nonpermutation_plane_pairs": 3435432,
+          "normalized": 17.518878621
+        },
+        "shifted_cubic": {
+          "by_full_plane_size": {
+            "13": 257040,
+            "14": 469728
+          },
+          "energy": 389855836262256,
+          "exact_lower_bound": 385692521368896,
+          "label_pairs": 810867120,
+          "n": 168,
+          "nonpermutation_plane_pairs": 726768,
+          "normalized": 16.73338535
+        }
+      },
+      "tests": [
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.85244779,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 28,
+          "min_planes": 14,
+          "missed": 757427749,
+          "target_normal_pairs": 768950,
+          "total": 888532710
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              -1,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.62689141,
+          "last_targets_with_no_plane": 169,
+          "max_planes": 84,
+          "min_planes": 0,
+          "missed": 557013522,
+          "target_normal_pairs": 2242968,
+          "total": 888532710
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              2,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              3,
+              2,
+              0,
+              null
+            ]
+          ],
+          "fraction": 0.39064247,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 295,
+          "min_planes": 132,
+          "missed": 347098614,
+          "target_normal_pairs": 4409832,
+          "total": 888532710
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              2,
+              null
+            ]
+          ],
+          "fraction": 0.38734458,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 289,
+          "min_planes": 133,
+          "missed": 344168331,
+          "target_normal_pairs": 4445883,
+          "total": 888532710
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              -1,
+              2,
+              0,
+              1
+            ]
+          ],
+          "fraction": 0.38145661,
+          "last_targets_with_no_plane": 1,
+          "max_planes": 250,
+          "min_planes": 0,
+          "missed": 338936674,
+          "target_normal_pairs": 4506554,
+          "total": 888532710
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              -1,
+              2,
+              3,
+              2,
+              null
+            ],
+            [
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "fraction": 0.38124096,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 189,
+          "min_planes": 119,
+          "missed": 338745063,
+          "target_normal_pairs": 4524343,
+          "total": 888532710
+        },
+        {
+          "charts": [
+            [
+              1,
+              1,
+              2,
+              0,
+              null
+            ],
+            [
+              1,
+              -1,
+              3,
+              1,
+              1
+            ],
+            [
+              -1,
+              2,
+              3,
+              -1,
+              2
+            ]
+          ],
+          "fraction": 0.38212289,
+          "last_targets_with_no_plane": 0,
+          "max_planes": 188,
+          "min_planes": 115,
+          "missed": 339528683,
+          "target_normal_pairs": 4513747,
+          "total": 888532710
+        }
+      ]
+    }
+  ],
+  "larger_orbits": [
+    {
+      "cubic": {
+        "T": 7095611521,
+        "circle": 1752192,
+        "energy": 9924271633910305,
+        "line": 1410048,
+        "normalized": 17.0338016638,
+        "scaled_difference": 0.57462829
+      },
+      "p": 17,
+      "quadratic": {
+        "T": 6999811489,
+        "circle": 4993920,
+        "energy": 10410794605783873,
+        "line": 18727200,
+        "normalized": 17.8688589974,
+        "scaled_difference": -2.22939704
+      },
+      "unit_circle_energy": 142740
+    },
+    {
+      "cubic": {
+        "T": 17217491041,
+        "circle": 2961360,
+        "energy": 37709329372851241,
+        "line": 2462400,
+        "normalized": 17.037489355,
+        "scaled_difference": 0.71229774
+      },
+      "p": 19,
+      "quadratic": {
+        "T": 17030478601,
+        "circle": 0,
+        "energy": 39192574232278801,
+        "line": 37558440,
+        "normalized": 17.7076356802,
+        "scaled_difference": -5.55492208
+      },
+      "unit_circle_energy": 209000
+    },
+    {
+      "cubic": {
+        "T": 857319325441,
+        "circle": 32284800,
+        "energy": 13421279418747503041,
+        "line": 28569600,
+        "normalized": 17.0393722986,
+        "scaled_difference": 1.22054126
+      },
+      "p": 31,
+      "quadratic": {
+        "T": 853777617601,
+        "circle": 0,
+        "energy": 14051929846509168001,
+        "line": 775872960,
+        "normalized": 17.8400327345,
+        "scaled_difference": -4.95898523
+      },
+      "unit_circle_energy": 1263680
+    },
+    {
+      "cubic": {
+        "T": 191964776429281,
+        "circle": 901058400,
+        "energy": 45193850305142694139081,
+        "line": 844142400,
+        "normalized": 17.0263408251,
+        "scaled_difference": 1.60679033
+      },
+      "p": 61,
+      "quadratic": {
+        "T": 191758819525801,
+        "circle": 0,
+        "energy": 47582921612353761310801,
+        "line": 48184419720,
+        "normalized": 17.9264000601,
+        "scaled_difference": -4.48959633
+      },
+      "unit_circle_energy": 16413260
+    },
+    {
+      "cubic": {
+        "T": 7841597569155841,
+        "circle": 8926912512,
+        "energy": 11807841247079634001070785,
+        "line": 8585515008,
+        "normalized": 17.0180460445,
+        "scaled_difference": 1.75046632
+      },
+      "p": 97,
+      "quadratic": {
+        "T": 7838266477852609,
+        "circle": 0,
+        "energy": 12458344352825588829532033,
+        "line": 798891844800,
+        "normalized": 17.9555833618,
+        "scaled_difference": -4.3084139
+      },
+      "unit_circle_energy": 98549780
+    },
+    {
+      "cubic": {
+        "T": 10833873616480801,
+        "circle": 10924444800,
+        "energy": 19175681473627319946811801,
+        "line": 10508040000,
+        "normalized": 17.0174436677,
+        "scaled_difference": 1.76181044
+      },
+      "p": 101,
+      "quadratic": {
+        "T": 10829628472371001,
+        "circle": 41203879200,
+        "energy": 20278653292318844865702001,
+        "line": 1019796010200,
+        "normalized": 17.9962751537,
+        "scaled_difference": -0.37620948
+      },
+      "unit_circle_energy": 115558860
+    },
+    {
+      "cubic": {
+        "T": 15755211466659252001,
+        "circle": 1011622122000,
+        "energy": 1063475050429483395536322567001,
+        "line": 996219000000,
+        "normalized": 17.0075849104,
+        "scaled_difference": 1.90381252
+      },
+      "p": 251,
+      "quadratic": {
+        "T": 15754211266752315001,
+        "circle": 3953186748000,
+        "energy": 1125492512037104753294760630001,
+        "line": 246085875063000,
+        "normalized": 17.9993968423,
+        "scaled_difference": -0.15139259
+      },
+      "unit_circle_energy": 4142187000
+    },
+    {
+      "cubic": {
+        "T": 19032588640014305281,
+        "circle": 1138604378112,
+        "energy": 1412003842089605024847067943425,
+        "line": 1121120944128,
+        "normalized": 17.0074184992,
+        "scaled_difference": 1.90655428
+      },
+      "p": 257,
+      "quadratic": {
+        "T": 19031436132046146049,
+        "circle": 4449652439040,
+        "energy": 1494362992212303329000751240193,
+        "line": 283665342988800,
+        "normalized": 17.9994246762,
+        "scaled_difference": -0.14785821
+      },
+      "unit_circle_energy": 4550379540
+    },
+    {
+      "cubic": {
+        "T": 4097816085467499877441,
+        "circle": 32450776225056,
+        "energy": 4460298020548897943571557390443729,
+        "line": 32198563176192,
+        "normalized": 17.0038810007,
+        "scaled_difference": 1.95214333
+      },
+      "p": 503,
+      "quadratic": {
+        "T": 4097751302022402680209,
+        "circle": 128282655348288,
+        "energy": 4721551183901338265337677929972513,
+        "line": 16067402582373072,
+        "normalized": 17.9998498082,
+        "scaled_difference": -0.07554649
+      },
+      "unit_circle_energy": 65409850800
+    },
+    {
+      "cubic": {
+        "T": 17021655152881073284801,
+        "circle": 78925306320000,
+        "energy": 37759470011045278296603756834610801,
+        "line": 78409729440000,
+        "normalized": 17.003261181,
+        "scaled_difference": 1.95996979
+      },
+      "p": 601,
+      "quadratic": {
+        "T": 17021466656021965326001,
+        "circle": 0,
+        "energy": 39957982604216038730989820226972001,
+        "line": 46811259936361200,
+        "normalized": 17.9932614067,
+        "scaled_difference": -4.0498946
+      },
+      "unit_circle_energy": 132847921220
+    },
+    {
+      "cubic": {
+        "T": 1074314562729691619790721,
+        "circle": 1049946408967680,
+        "energy": 18931845357476081153580426859436490721,
+        "line": 1045815268377600,
+        "normalized": 17.0019585669,
+        "scaled_difference": 1.97619402
+      },
+      "p": 1009,
+      "quadratic": {
+        "T": 1074310341820304935701601,
+        "circle": 0,
+        "energy": 20038727035979013053090419034309265601,
+        "line": 1051049523050039520,
+        "normalized": 17.9960062195,
+        "scaled_difference": -4.02972454
+      },
+      "unit_circle_energy": 1047786130100
+    },
+    {
+      "cubic": {
+        "T": 1108862455084384470756001,
+        "circle": 1070936130566016,
+        "energy": 19852358230191263807435487049417023289,
+        "line": 1066710034158912,
+        "normalized": 17.0019509529,
+        "scaled_difference": 1.97631529
+      },
+      "p": 1013,
+      "quadratic": {
+        "T": 1108858132776379080634969,
+        "circle": 4258420120345248,
+        "energy": 21017688733636674223690158223001222833,
+        "line": 1076315685417261432,
+        "normalized": 17.9999629691,
+        "scaled_difference": -0.03751231
+      },
+      "unit_circle_energy": 1064487678540
+    },
+    {
+      "cubic": {
+        "T": 273935122948915948001099521,
+        "circle": 33449038490714112,
+        "energy": 77080563286387552863277474640994980950465,
+        "line": 33383300945154048,
+        "normalized": 17.0009856647,
+        "scaled_difference": 1.9880857
+      },
+      "p": 2017,
+      "quadratic": {
+        "T": 273934853612460473469559489,
+        "circle": 0,
+        "energy": 81600957520317043400019924213680881763713,
+        "line": 67200667524628747200,
+        "normalized": 17.9980094836,
+        "scaled_difference": -4.01487161
+      },
+      "unit_circle_energy": 16641056021780
+    },
+    {
+      "cubic": {
+        "T": 284990588432326957500896161,
+        "circle": 34286195127676752,
+        "energy": 81793531955311908866985192006245546028025,
+        "line": 34219095991973568,
+        "normalized": 17.0009808317,
+        "scaled_difference": 1.98814589
+      },
+      "p": 2027,
+      "quadratic": {
+        "T": 284990310983913536229093529,
+        "circle": 136741364082367200,
+        "energy": 86599875224447875329185876409772070517553,
+        "line": 69225315566698395000,
+        "normalized": 17.9999907514,
+        "scaled_difference": -0.01874691
+      },
+      "unit_circle_energy": 16973121074520
+    }
+  ],
+  "sieve": {
+    "block_count_vectors": 93492,
+    "degree_prefix_bounds": 8991,
+    "first_four": "207515812181821352386223/4930327523826143814375000",
+    "geometric_tail": "16384/14348907"
+  }
+}

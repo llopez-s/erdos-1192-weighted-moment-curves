@@ -1,0 +1,1121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Hyperplanes missing a union of curves and a family of additive bases},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\operatorname{N}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Hyperplanes missing a union of curves\\and a family of additive bases}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the argument and prepared the text and code. The scope of the checks
+is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $C_i$ be distinct geometrically integral curves of degrees
+$d_i\ge2$ in projective space over $\F_q$, with full product geometric
+monodromy for their hyperplane sections. If $\prod d_i\le q^{1/64}$,
+the fraction of hyperplanes missing all their rational points is
+within ten percent of the product of the derangement probabilities.
+We count short lists of marked points. Grouping by rank in decreasing
+degree keeps the cost of the required factorial moments polynomial
+in the product of the degrees.
+
+We apply the estimate to a construction for Erd\H os problem 1192.
+For fixed degree bound $D\ge2$ and characteristic greater than
+$36D^2$, each piece of the construction has about $q^4$ points in
+dimension twelve and third additive energy $O_D(q^{12})$. The minimum
+leading energy constant is $18$ for $D=2$ and $17$ for $D\ge3$.
+Cubic labels attain the latter asymptotically.
+Allowing independent fractional linear maps, polynomial labels and
+translations, we find the optimal orders of the number of pieces,
+size and energy needed for complete coverage. This rules out one
+approach to the question in order three. The general existence
+question stays open.
+\end{abstract}
+
+\section{Two questions}
+
+For $A\subseteq\mathbb Z_{\ge0}$ let $f_{r,A}(n)$ count the ordered
+representations of $n$ by $r$ elements of $A$, allowing repetition.
+Erd\H os \cite[p.~99]{Erdos} asks whether, for every $r\ge2$, there
+exists an $A$ for which
+\[
+ f_{r,A}(n)>0\quad(n\text{ sufficiently large}),\qquad
+ \sum_{n\le x} f_{r,A}(n)^2=O_r(x).
+\]
+We use the asymptotic convention in \cite{Bloom}. With zero
+allowed one may cover the initial exceptions by adjoining a finite
+set. For each pattern of positions occupied by new elements and
+each choice of their values, replacing them by a fixed old element
+injects the corresponding representations into old ones at a fixed
+shift. Finitely many such shifts preserve the mean square bound.
+Ruzsa \cite{Ruzsa}
+answered this affirmatively for $r=2$. In a finite group $G$ a
+corresponding objective at $r=3$ is to have $3B=G$ and
+$E_3(B)=O(|G|)$, where $E_3(B)$ counts pairs of ordered triples in
+$B^3$ with equal sums. One idea is to vary two columns freely in
+the same direction and to record two extra labels for that direction.
+This gives a family of the right size and energy. Coverage becomes
+a question about which hyperplanes meet certain curves.
+
+A second question of Erd\H os asks for a set in every finite projective
+plane meeting each line in at least one and at most an absolute
+constant number of points \cite{Blocking}. In a plane over a finite
+field, one can try to put the set on a union of curves.
+Asgarli, Ghioca and Yip \cite{AGY} studied the required number of
+curves. For fixed maximum degree $d$ and characteristic greater
+than $d$, OpenAI Codex and Davis \cite{CD} gave a lower bound of
+order $(\log q)/(d\log(2d))$ by ordering all points of each section.
+We use their starting point, Entin's exact monodromy theorem
+\cite{Entin}. Replacing complete lists by partial ones gives a
+bound in terms of $\sum_i\log d_i$ even as the degrees grow.
+It also gives both sides of a relative estimate for the number of
+missing hyperplanes. We will apply the lower estimate in a higher
+dimensional setting. All logarithms are natural.
+
+\section{A sieve for projective curves}
+
+Write $\rho_d=\sum_{j=0}^d(-1)^j/j!$ for the probability of no fixed
+points in a uniform random permutation of $d$ letters.
+For $d\ge2$ this lies in $[1/3,1/2]$.
+
+\begin{theorem}\label{th:sieve}
+Let $n\ge2$ and let $C_1,\ldots,C_m$ be distinct
+geometrically integral projective curves defined over $\F_q$ in
+$\PP^n$, of degrees $d_i\ge2$. Suppose the geometric monodromy
+of the hyperplane sections of the reduced union is
+$\prod_{i=1}^m S_{d_i}$. It suffices that the characteristic exceed
+$\max d_i$. Put
+\[
+ P=\prod_{i=1}^m d_i,\qquad R=\prod_{i=1}^m \rho_{d_i}.
+\]
+Suppose $m\ge1$ and $P\le q^{1/64}$. Choose a uniform rational
+hyperplane $H$ in any fixed rational affine chart of the dual space.
+Then
+\[
+ 0.9 R\ \le\ \Prob\bigl(H(\F_q)\cap\textstyle\bigcup_i C_i(\F_q)
+                 =\varnothing\bigr)\ \le\ 1.1 R.
+\]
+If in addition $\max_i d_i=q^{o(1)}$ as $q\to\infty$, the probability is $(1+o(1))R$.
+The same assertions hold for a uniform rational hyperplane in the
+whole dual space.
+\end{theorem}
+
+The sufficient condition follows from \cite[Theorem~2 and
+Section~2]{Entin}. Indeed, by the Segre--Wallace criterion and
+the generic order of contact theorem recalled there, a nonreflexive
+nonlinear component would have generic tangent contact order at least
+the characteristic. The order cannot exceed its degree. Reflexivity
+is componentwise in this setting. The assumption on monodromy also
+permits other characteristics, for example whenever the hypotheses
+of \cite[Theorem~2]{Entin} hold.
+
+\begin{corollary}\label{cor:block}
+In $\PP^2(\F_q)$ suppose a blocking set $S$ meets every line in at
+most $a$ points. Let $C_i$ satisfy Theorem~\ref{th:sieve}, and
+let $L_1,\ldots,L_b$ be any lines. Then
+\[
+ \left|S\setminus\left(\bigcup_i C_i(\F_q)\cup
+                         \bigcup_j L_j(\F_q)\right)\right|
+ \ \ge\ 0.9q R-ab .
+\]
+In particular a blocking family of geometrically integral nonlinear
+curves with degrees less than the characteristic must have
+$\sum_i\log d_i> (\log q)/64$.
+\end{corollary}
+\begin{proof}
+In a fixed dual affine chart each point lies on at most $q$ of
+the lines. The $0.9q^2R$ or more lines missing the curves must all
+be hit by $S$ outside the curves. At most $ab$ points can be lost
+on the additional lines. For the last assertion drop any duplicates.
+\end{proof}
+
+\subsection{Mixed factorial moments}
+
+Use a fixed affine chart $\A^n$ of the dual. For each curve separately
+choose a rational hyperplane not containing it, and use the complement
+as affine coordinates on that curve. Such a choice is possible
+using just the coordinate hyperplanes. At most $d_i$ geometric points
+of $C_i$ are left out. Let $U\subset\A^n$ consist of hyperplanes
+avoiding all the left-out points. It is defined over $\F_q$ and we
+lose at most $\sum_i d_i\le P$ affine hyperplanes in the parameter
+space, some possibly defined over extensions. In particular
+\[
+ \Prob(H\notin U)\le P/q .
+\]
+On $U$ no $H$ contains any $C_i$, since each left-out set is nonempty.
+Write $X_i=\#(H\cap C_i)(\F_q)$ there.
+
+\begin{lemma}\label{lem:mom}
+Let $0\le k_i\le d_i$ and put $E=\prod_i(2d_i)^{k_i}$. Interpreting the integrand as zero off $U$, we have
+\[
+ \left|\Ex\,\mathrm{1}_U\prod_i\binom{X_i}{k_i}
+       -\frac{1}{\prod_i k_i!}\right|
+ \le\frac{1}{\prod_i k_i!}
+   \left(\frac{E^2}{\sqrt q}+\frac{5E^{13/3}}q+\frac{2P^2 E}q\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Mark $k_i$ ordered points on $C_i$ in its chosen affine coordinates.
+Take the product of these affine curves with the parameter space
+$\A^n$ and impose one incidence equation for each point to lie on
+the hyperplane. Each has degree at most two. Restrict over $U$ and
+require the points on each individual curve to be pairwise distinct.
+No condition across different curves is needed.
+
+This open incidence has finite fibres. Each geometric component
+has dimension at least $n$, since we imposed $\sum k_i$ equations
+on a product of dimension $n+\sum k_i$. Thus every component
+dominates the base. The geometric monodromy is transitive on the
+generic lists of marked points, so there is just one component.
+More explicitly, on the dense open of transverse sections disjoint
+from the pairwise intersections, the lists form a finite \'etale
+cover with a single geometric orbit. Every component meets this open.
+This proves geometric irreducibility without removing tangencies
+or singular points from $U$.
+
+The affine closure $V$ of the open incidence is therefore absolutely
+irreducible over $\F_q$, of dimension $n$. It is a component of the
+closed incidence. Affine B\'ezout gives $\deg V\le E$ by intersecting
+first with the curve cylinders of degrees $d_i$, then with the
+incidence equations. We use the affine degree rules and point bound
+in \cite[Section~4]{GJVZ}. The part of $V$ to discard is contained
+in the union of the excluded base hyperplanes and the diagonals
+for pairs within the same list. Each is linear and none contains $V$, so each intersection
+has dimension at most $n-1$. Their number is bounded by
+$P+\sum_i\binom{d_i}2\le2P^2$. Thus they cost at most
+$2P^2 E q^{n-1}$ rational points altogether. This bound works for
+geometric linear spaces too, by the affine degree bound, or by
+cutting with a containing hyperplane which does not contain $V$.
+
+The effective Lang--Weil estimate of Cafure and Matera
+\cite[Theorem~7.1]{CM}, in the version of \cite[Theorem~4.6 and
+Appendix~A]{GJVZ} without a restriction on the dimension,
+bounds the absolute difference
+between $\#V(\F_q)$ and $q^n$ by
+$E^2q^{n-1/2}+5E^{13/3}q^{n-1}$. On the retained open, every
+ordered list of distinct rational points is counted once. Dividing
+by $q^n\prod_i k_i!$ proves the assertion. This argument also covers
+the empty list.
+\end{proof}
+
+\subsection{Choosing how many points to mark}
+
+We compare the section counts to independent variables $Y_i$
+counting fixed points of uniform permutations in $S_{d_i}$. They
+satisfy $\Ex\binom{Y_i}{k}=1/k!$ for $k\le d_i$ by first choosing
+the fixed letters. For either model higher binomial moments vanish
+on its domain.
+
+Order the indices so that $d_1\ge\cdots\ge d_m$. For powers of two
+$h\le m$, form blocks
+\[
+ I_h=\{h,\ldots,\min(2h-1,m)\}.
+\]
+For a vector of counts $x$, put $z_h=\sum_{i\in I_h}x_i$ and set
+\[
+ U_h=\sum_{j=0}^{4h}(-1)^j\binom{z_h}j,\qquad
+ D_h=\binom{z_h}{4h+1},\qquad
+ F=\prod_h U_h,\qquad F_-=F-\sum_h D_h\prod_{a\ne h} U_a.
+\]
+Bonferroni gives $0\le\mathrm{1}_{z_h=0}\le U_h$ and
+$U_h-\mathrm{1}_{z_h=0}\le D_h$. By telescoping the products,
+\begin{equation}\label{eq:sandwich}
+ F_-\le\mathrm{1}_{x_1=\cdots=x_m=0}\le F.
+\end{equation}
+In the permutation model, write $R_h=\prod_{i\in I_h}\rho_{d_i}$.
+By binomial convolution,
+\[
+ \frac{\Ex D_h}{R_h}\le t_h=\frac{3^h h^{4h+1}}{(4h+1)!}.
+\]
+The four terms for $h=1,2,4,8$ sum to less than $0.0421$ by
+substitution. For $h\ge16$ we use
+$t_h\le \frac14[3(e/4)^4]^h\le\frac14(2/3)^h$, so their sum
+is at most $\frac34(2/3)^{16}$. Thus $\sum_h t_h<0.044$.
+Since $R_h\le\Ex U_h\le(1+t_h)R_h$, independence gives
+\[
+ \Ex F(Y)\le e^{0.044}R,\qquad
+ \Ex F_-(Y)=\Ex F(Y)\left(1-\sum_h\frac{\Ex D_h}{\Ex U_h}\right)
+        \ge 0.956 R .
+\]
+
+Expand $F$ and $F_-$ into products of $\binom{x_i}{k_i}$,
+discarding $k_i>d_i$. The sum of the absolute coefficients
+weighted by $1/\prod k_i!$ is at most
+$(m+1)e^m\le P^3$ for either polynomial. Indeed each product
+in the definitions has coefficients of absolute value at most
+one by binomial convolution, and $m+1\le 2^m\le P$.
+
+Here is the bound on the degrees needed in the moment estimate.
+For each prefix of length $t$, if $h\le t<2h$ with $h$ a power of
+two, then
+\[
+ \sum_{i\le t} k_i\le 4(2h-1)+1\le8t .
+\]
+This follows by summing the truncations, since at most one block
+uses one extra mark. On the prefix where $d_i\ge8$ we have
+$\log(2d_i)\le\frac43\log d_i$. Summation by parts with the
+decreasing weights $\log d_i$ gives
+\[
+ \sum_{d_i\ge8} k_i\log(2d_i)\le
+ \frac{32}3\sum_{d_i\ge8}\log d_i.
+\]
+For $2\le d_i\le5$ we can use $k_i\le5$ and
+$\log(2d_i)\le2\log d_i$. For $6\le d_i\le7$ use $k_i\le7$ and
+$\log(2d_i)\le\frac32\log d_i$. Thus every term uses
+$E\le P^{32/3}$.
+
+\begin{proof}[Proof of Theorem~\ref{th:sieve}]
+For either polynomial the absolute difference between the section
+expectation restricted by $\mathrm{1}_U$ and the permutation
+expectation, divided by $R$, is at most
+\[
+ P^5\left(\frac{P^{64/3}}{\sqrt q}+
+          \frac{5P^{416/9}}{q}+\frac{2P^{38/3}}{q}\right)
+ \le P^{-17/3}+5P^{-115/9}+2P^{-139/3}<0.022.
+\]
+We used Lemma~\ref{lem:mom}, $q\ge P^{64}$ and
+$R\ge3^{-m}\ge P^{-2}$. The relative cost of the omitted base
+points is at most $P^3/q\le2^{-61}$. The bounds now follow from
+\eqref{eq:sandwich}. For the uniform distribution on the full
+dual space, average over the choices of rational affine chart.
+Each hyperplane occurs equally often.
+
+If $\max_i d_i=q^{o(1)}$, first fix an integer $H$ and replace
+$4h$ by $lh$ for blocks $h\le H$, where $l>4$ is even and fixed.
+The moment expansion can use at most $2lH+1$ extra marks. Deleting
+the marks in those blocks leaves the prefix estimate intact, so
+$E\le P^{32/3}(2\max_i d_i)^{2lH+1}=P^{32/3} q^{o(1)}$ as an
+upper bound. The weighted coefficient bound is unchanged. The
+first expression in the last display still tends to zero after
+multiplication by $q^{o(1)}$, by $P\le q^{1/64}$. On the permutation
+side, the tail $\sum_{h>H}t_h$ can be made arbitrarily small
+by fixing $H$ large. Then the sum over $h\le H$ of
+$3^h h^{lh+1}/(lh+1)!$ can be made arbitrarily small by choosing
+$l$ large. This proves the relative asymptotic.
+\end{proof}
+
+\section{Two columns in one direction}
+
+Let $K=\F_q$ have odd characteristic $p$, and
+$L=K(\sqrt{\eta})=\F_{q^2}$ with $\eta$ a nonsquare in $K$.
+Denote conjugation by a bar and write $\N(t)=t\bar t$.
+In the additive group $G=K^4\oplus K^4\oplus L^2$ put
+\[
+ d(x+y\sqrt\eta)=(1,x,y,x^2-\eta y^2)\in K^4 .
+\]
+For a fractional linear transformation $\phi\in{\rm PGL}_2(L)$
+and a polynomial $f\in L[T]$ of degree at least two, take the set
+\begin{equation}\label{eq:piece}
+ A_{\phi,f}=\{(v d(\phi(t)),w d(\phi(t)),t,f(t)):
+       t\in L,\ \phi(t)\ne\infty,\ v,w\in K\}.
+\end{equation}
+A \emph{piece} is any translate of such a set. A \emph{test} is a
+sum of three pieces, whose transformations, polynomials and
+translations may all be different. The degree of a test is the
+maximum of the three polynomial degrees.
+
+\begin{theorem}\label{th:dir}
+Let $\T_1,\dots,\T_m$ be tests of degrees $D_1,\dots,D_m$, $m\ge1$.
+Set $B_j=36D_j^2$ and $Q=\prod_{j=1}^m B_j$. If
+\[
+ p>\max_j B_j,\qquad Q\le q^{1/64},
+\]
+then
+\[
+ \left|G\setminus\bigcup_{j=1}^m\T_j\right|
+       \ \ge\ \frac{q^{12}}{2\cdot3^m}.
+\]
+Independently, if $D\ge2$ and $p>\max(3,D)$, each piece of degree
+at most $D$ has size between $q^4-q^2$ and $q^4$ and energy
+at most $32Dq^{12}$.
+\end{theorem}
+
+The construction uses four independent scalar parameters over $K$.
+For three summands, fixing the three directions leaves the two
+column sums free in the same vector subspace of $K^4$. A generic
+triple of directions spans a hyperplane. We first use this to bound
+the energy. For coverage we will keep the two label sums fixed,
+let the hyperplane vary and study its normal in dual projective
+space.
+
+\section{The energy of one piece}\label{sec:energy}
+
+Size follows by reading the first label $t$ in \eqref{eq:piece}.
+For energy we can discard the translation. No three distinct
+directions $[d(t)]$ are collinear. Indeed along an affine line in
+the first two variable coordinates, the norm has nonzero quadratic
+coefficient, the norm of the line direction. Hence a triple with
+$k$ distinct parameters has direction span $H$ of dimension $k$.
+
+For a fixed triple of parameters the two column sums range over
+$H\times H$ with constant multiplicity $q^{6-2k}$. Thus two triples
+with coincident label sums and respective spans $H,H'$ contribute
+\begin{equation}\label{eq:paired}
+ q^{12-2\dim(H+H')}
+\end{equation}
+to the energy, by counting the two columns in $H\cap H'$. We call
+$\dim(H+H')$ the rank of the pair. Let $N$ be the number of admitted
+parameters, either $q^2$ or $q^2-1$. The pairs arising from permuting
+the same parameter multiset have counts
+\begin{equation}\label{eq:perms}
+ P_1(N)=N,\qquad P_2(N)=9N(N-1),\qquad P_3(N)=6N(N-1)(N-2)
+\end{equation}
+according as the rank is one, two or three. These are all the pairs
+of ranks one and two. Indeed at most two directions can lie in a
+two-space, and the sum of three parameters chosen among two distinct
+ones determines their multiplicities since $p>3$. Thus ranks one
+and two cost at most $q^{12}$ and $9q^{12}$ respectively.
+
+Write $d_0=\deg f$. For rank four the cost per pair is $q^4$. There are at most
+$Dq^8$ pairs in all, since for fixed $s,u\in L$ the equation
+\[
+ f(x)+f(y)+f(s-x-y)=u
+\]
+has at most $Dq^2$ solutions over $L$. Its highest part has a nonzero
+mixed coefficient, and there are at most $q^6$ first triples.
+It remains to bound the number of pairs of rank three. Their
+directions all lie in a unique projective plane.
+
+\subsection{Sections by a plane}
+
+For a fixed projective plane in $\PP^3(K)$, membership of
+$[d(\phi(t))]$ pulls back to an equation
+\begin{equation}\label{eq:hermitian}
+ a t\bar t+b t+\bar b\bar t+c=0,\qquad
+ a,c\in K,\quad b\in L .
+\end{equation}
+Before the substitution this parametrizes all plane equations,
+up to common $K^\times$ scaling of the coefficients. Substituting
+$\phi$ and multiplying by the norm of its denominator acts invertibly
+on the space of two by two Hermitian forms, so the same statement
+holds after substitution. Excluding any pole can only decrease the
+counts. Completing the square gives either a circle
+$\N(t-h)=R_0$ with $R_0\in K^\times$, a singleton, an affine
+$K$-line or the empty set. There are $q^2(q-1)$ circles and
+$q(q+1)$ lines.
+
+For a line $h+\alpha K$ with $\alpha\ne0$, fixing the sum of
+three parameters leaves two variables over $K$. Fixing the sum
+of $f$ imposes an equation with a nonzero mixed term of degree
+$d_0$ as above. At least one of the two scalar equations over $K$
+therefore bounds the number of triples by $Dq$ at each label
+pair. Counting the first triple freely, the contribution in pairs
+is at most $Dq^4$ on this line.
+
+\begin{lemma}\label{lem:circle}
+On a circle $\N(t-h)=R_0\ne0$ the number of pairs of ordered
+triples with equal label sums is at most $24Dq^3$.
+\end{lemma}
+\begin{proof}
+Put $z_i=t_i-h$ and
+\[
+ S=z_1+z_2+z_3,\qquad T=\sum_i 1/z_i=\bar S/R_0,\qquad
+ v=z_1z_2z_3 .
+\]
+The three elementary symmetric functions are $S,Tv,v$. Thus the
+power sums $P_j=\sum_i z_i^j$ are polynomials in $v$ of degree at
+most $j$, with $S,T$ held fixed. For $2\le j\le d_0$ the coefficient
+of $v$ is
+\[
+ [v]P_j=-jT S^{j-2}+
+  \begin{cases}0&j=2,\\ jS^{j-3}&j\ge3.\end{cases}
+\]
+Indeed, up to degree $d_0$ in $X$, compare the linear coefficient
+in $v$ in $-\log(1-SX+TvX^2-vX^3)=\sum_{j\ge1}P_j X^j/j$.
+All the divisions used are valid since $p>d_0$.
+
+For $\sum_i f(h+z_i)$ the coefficient of $v$ is a nonzero polynomial
+in the two $K$-coordinates of $S$. The top term is a nonzero
+multiple of $\bar S S^{d_0-2}$, and $S,\bar S$ are independent
+linear forms over $L$ in those coordinates. At most $(D-1)q$
+values of $S$ are exceptional. Otherwise the two labels allow
+at most $D$ choices for $v$ and hence at most $6D$ ordered triples,
+by the elementary symmetric functions.
+
+For any $S$ there are at most $3(q+1)$ triples on the circle with that
+sum after centering. Choose $z_1$, then intersect the circle for
+$z_2$ with its translate by $S-z_1$. For $z_1\ne S$ their difference
+gives a nontrivial line equation and there are at most two choices.
+For $z_1=S$ use the full $q+1$ points. Counting the first triple
+freely for good sums and squaring the last bound for exceptional
+sums gives at most
+\[
+ 6D(q+1)^3+9(D-1)q(q+1)^2\le24Dq^3
+\]
+pairs, since $q\ge5$.
+\end{proof}
+
+Summing over the planes gives at most $(24+6/5)Dq^6$ pairs
+of rank three. Each costs $q^6$ by \eqref{eq:paired}.
+Consequently
+\[
+ E_3(A_{\phi,f})/q^{12}
+ \le 1+9+D+(24+6/5)D\le32D,
+\]
+as asserted.
+
+\section{The label curves}
+
+Consider one test with all translations moved outside the sum.
+Write its three maps and polynomials as $\phi_i,f_i$, and let
+$D=\max_i\deg f_i$, $B=36D^2$, $p>B$. After removing the label
+translation, the last two coordinates of a target are $s,u\in L$.
+Over an algebraic closure, consider the affine curve
+\begin{equation}\label{eq:X}
+ X_{s,u}:\qquad x_1+x_2+x_3=s,\qquad
+ f_1(x_1)+f_2(x_2)+f_3(x_3)=u .
+\end{equation}
+We will use two facts about it, irreducibility and the occurrence of
+certain coincidences of the three values $\phi_i(x_i)$.
+
+\begin{lemma}\label{lem:X}
+Except for at most $12D^7q^2$ pairs $(s,u)\in L^2$, the curve in
+\eqref{eq:X} is geometrically integral of degree $D$, and every
+coordinate $x_i$ on it is nonconstant.
+\end{lemma}
+\begin{proof}
+Eliminating $x_3$ leaves $g_s(x,y)=u$, where
+\[
+ g_s=f_1(x)+f_2(y)+f_3(s-x-y).
+\]
+Its degree is always $D$. If $\deg f_3=D$ this follows from a
+mixed term. Otherwise a highest pure power survives.
+
+First take $s$ transcendental and work over an algebraic closure
+$k$ of $L(s)$. The critical locus of $g_s$ is finite, possibly
+empty. Indeed, before fixing $s$, the locus
+$f'_1(x)=f'_2(y)=f'_3(z)$ in three-space is finite over the common
+derivative value since all three derivatives are nonconstant.
+Cutting by the generic value of $x+y+z$ leaves dimension at most zero.
+
+We recall why a polynomial $g\in k[x,y]$ of degree less than $p$
+with finite critical locus has geometrically integral generic fibre.
+The extension $k(x,y)/k(g)$ is separably generated, since a
+nonzero partial derivative allows the other variable as a separating
+transcendence basis. If $k(g)$ were not relatively algebraically
+closed, take a proper finite extension $M$ of $k(g)$ inside
+$k(x,y)$. A rational map from the plane to a curve with function
+field $M$ restricts on a general line to a dominant map, since $g$
+is nonconstant there. By L\"uroth's theorem $M=k(h)$. Thus
+$g=R(h)$, with $\deg R>1$. Change $h$ by a fractional linear map
+so that $R$ has a pole at infinity. Now $h$ is polynomial, since
+a divisor of poles in the affine plane would also give poles of $g$.
+And $R$ is polynomial since a nonconstant polynomial $h$ over $k$
+takes every finite value. As $\deg R\le\deg g<p$, the derivative
+$R'$ has a root. Its inverse image under $h$ is a curve of critical
+points of $g$, a contradiction. This proves relative algebraic
+closure, hence regularity of the extension and the assertion about
+the generic fibre.
+
+Applying this to $g_s$ proves geometric integrality at the generic
+pair. By Kaltofen's Noether forms \cite[Theorem~7]{Kal}, a
+polynomial of degree at most $12D^6$ in the coefficients of
+$g_s-u$ is nonzero at the generic pair and vanishes at every bad
+pair. Its degree after substitution is at most $12D^7$. The finite
+grid $L^2$ therefore has at most $12D^7q^2$ bad pairs.
+An integral curve of degree $D\ge2$ in the first plane in
+\eqref{eq:X} cannot have a constant coordinate.
+\end{proof}
+
+\begin{lemma}\label{lem:collision}
+Outside at most $20Dq^2$ further pairs, there are two distinct values
+$a$ in the algebraic closure with the following property.
+Some point of $X_{s,u}$ has
+\[
+ \phi_i(x_i)=\phi_j(x_j)=a\ne\phi_k(x_k),\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+All three images at this point are finite. The pair of indices may
+depend on $a$. For each pair used, the equality of its two images
+does not hold identically on $X_{s,u}$.
+\end{lemma}
+
+\begin{proof}
+Excluding targets admitting a triple coincidence costs at most
+$3q^2$ pairs. In fact the three $x_i$ are then rational functions
+$\phi_i^{-1}(a)$ of a single parameter. Their sum has degree at
+most three as a rational map. At a fixed $s$ there are at most
+three choices of $a$ if the sum is nonconstant. If it is constant,
+discard that one $s$ entirely. In this argument one can also
+allow $a=\infty$ when the $x_i$ are finite.
+
+Suppose first that some $\phi_j^{-1}\circ\phi_i$ is non-affine,
+and denote it by $r$. Write $x_i=x$, $x_j=r(x)$, and consider
+\[
+ F_s(x)=f_i(x)+f_j(r(x))+f_k(s-x-r(x)).
+\]
+For all but at most two values of $s$ there are poles both at infinity
+and at the finite pole of $r$. At infinity the competing terms
+are $f_i$ and $f_k$, since $r(x)=r(\infty)+O(1/x)$.
+If their leading terms cancel, their common degree $d$ is at
+least two and the coefficient of $x^{d-1}$ has nonzero slope
+in $s$. At the other place use $r(x)$ as coordinate and interchange
+$i,j$. Thus $2\le\deg F_s\le 2D<p$ and the map is separable.
+All but at most $4D$ finite values $u$ give a fibre of distinct
+points of full size, by the degree of the numerator of the derivative
+and the pole at infinity.
+Omit also the images under $F_s$ of those $x$ for which a
+coordinate or any $\phi_l(x_l)$ has a pole. There are at most six such
+$x$ since $x+r(x)$ is nonconstant of degree at most two. We get
+two distinct common values by injectivity of $\phi_i$. The pair
+equality gives only finitely many points for this target.
+
+Suppose now that all relative transformations are affine. After
+one common change in the image projective line, write $w_i$ for
+the resulting affine function of $x_i$. Our equations become
+\[
+ \sum_i a_i w_i=s',\qquad \sum_i g_i(w_i)=u ,
+\]
+where $a_i\ne0$, $s'$ is $s$ plus a constant and $\deg g_i=\deg f_i$.
+The coincidence $w_i=w_j=v$ gives the polynomial
+\[
+ R_k(v)=g_i(v)+g_j(v)+g_k\left(\frac{s'-(a_i+a_j)v}{a_k}\right).
+\]
+If any $R_k$ has degree at least two for generic $s'$, the same
+fibre argument applies. The degree is at most $D<p$, and the
+leading coefficient vanishes at at most $D$ exceptional $s'$.
+The inverse common change of coordinates can have one pole,
+so discard the corresponding values of $u$ for the repeated
+coordinate and for the remaining one. If the remaining coordinate
+is constant as a function of $v$, it is $s'/a_k$, and at most
+one $s'$ must be discarded for that pole.
+
+When $D\ge3$, choose $k$ of degree $D$. If $a_i+a_j\ne0$ the
+leading coefficient of $R_k$ either survives or the next coefficient
+has nonzero slope in $s'$, giving degree at least $D-1$ generically.
+If no maximal $k$ has this property, not all three degrees can
+be maximal since the three pair sums cannot all vanish. With two
+maximal degrees, take one as $k$ and the other maximal term survives
+alone. With a unique maximum choose a different $k$, again leaving
+one highest term.
+
+It remains to consider three quadratics $g_i(w)=b_iw^2+c_iw+e_i$
+for which all $R_k$ have degree at most one. The quadratic
+$\sum b_iw_i^2$ vanishes along all three lines $w_i=w_j$ in the
+vector plane $\sum a_iw_i=0$. It cannot vanish identically on
+that plane, since a ternary quadratic divisible by a linear form
+has rank at most two. Thus the lines cannot be distinct. Two
+coincide only when $\sum a_i=0$, so that all are the diagonal
+line, and then $\sum b_i=0$ too. We obtain
+\[
+ R_k(v)=\left(2b_k s'/a_k+\sum c_i\right)v+
+          b_k(s'/a_k)^2+c_ks'/a_k+\sum e_i.
+\]
+These have nonzero slopes for generic $s'$. They cannot all be
+identical in $(s',v)$, as that would make both $b_k/a_k$ and
+$b_k/a_k^2$ independent of $k$, forcing equal $a_k$ and contradicting
+$\sum a_i=0$. Choose two differing polynomials. Outside at most four
+values of $s'$ they remain distinct and linear. Their solutions
+at a common $u$ are distinct except for at most one $u$, and
+the poles are handled as above. Each pair used has only finitely
+many coincidences.
+
+For clarity, count exceptions in units of $q^2$ pairs. In addition
+to the three units for triple coincidences, the non-affine case
+costs at most $2+4D+6$. In the affine case with a higher degree
+restriction, we lose at most $D+1$ values of $s'$ and at most
+$D-1+2$ values of $u$ per remaining $s'$ from critical values
+and poles. In the last linear case we lose at most $4+2$ values
+of $s'$ and $1+4$ of $u$ per remaining $s'$. Each of these
+alternatives fits the claimed $20D$ bound.
+\end{proof}
+
+\section{The variety of normals}
+
+Use a pair $(s,u)$ satisfying both preceding lemmas. Regard each
+parameter $t_i$ as a pair of $K$-coordinates. Over an algebraic
+closure, the change to $x_i=t_i$, $y_i=\bar t_i$ is an invertible
+linear change of these two coordinates, where conjugation means
+changing the sign of the $\sqrt\eta$ coordinate. The variety of
+parameter triples with the prescribed labels therefore becomes
+\[
+ X_{s,u}\times Y,\qquad
+ Y=\{\,\textstyle\sum_i y_i=\bar s,\ \sum_i\bar f_i(y_i)=\bar u\,\}.
+\]
+Here bars on maps act on their coefficients. The second curve is
+a conjugate of the first, so this product is geometrically integral.
+A fixed linear change on the four column coordinates takes
+$[d(\phi_i(t_i))]$ to the projective class of the tensor
+\[
+ r_i=(1,\phi_i(x_i))\otimes(1,\bar\phi_i(y_i)).
+\]
+On the open where these three rows are defined and independent,
+take the normal to their span. Denote the closure of this image
+in the original projective dual three-space by $S$. This rational
+map, in the original coordinates, is defined over $K$.
+
+\begin{lemma}\label{lem:surface}
+The open is nonempty. The variety $S$ is a geometrically integral
+surface of degree between two and $B=36D^2$.
+\end{lemma}
+\begin{proof}
+Use a collision of Lemma~\ref{lem:collision} at a fixed point of
+$X_{s,u}$. For general $y\in Y$ the two second factors with indices
+$i,j$ are distinct projectively, by conjugating the last conclusion
+of the lemma. Thus the corresponding rows span the two-space
+$W_a=(1,a)\otimes\overline K^2$. The remaining row is outside that
+space. This proves nonemptiness and the integral image assertion.
+
+For such a collision the normal lies on the projective line
+of covectors annihilating $W_a$. As $y$ varies the normal is
+nonconstant, since the image of the span modulo $W_a$ has
+direction $(1,\bar\phi_k(y_k))$ after identifying the quotient
+with $\overline K^2$. Here $y_k$ is nonconstant on $Y$. Thus $S$
+contains this whole line. Two distinct values $a$ give two-spaces
+with zero intersection and hence two disjoint lines of normals.
+An irreducible curve cannot contain both lines, and a plane cannot
+contain disjoint lines either. Since $\dim S\le2$, it is a surface
+of degree at least two.
+
+After eliminating $x_3,y_3$ we have two equations of degree $D$
+in four variables. Clearing the two linear denominators in each
+row gives entries of degree at most two. The four signed minors
+giving the normal have degree at most six. Pull back
+two general hyperplanes of the image space to the
+domain of the map. Their intersection on $S$ consists of
+$\deg S$ distinct points in the image of that domain. Each gives
+at least one component of the preimage on the open, and distinct
+points give distinct components. B\'ezout, taking closures from
+the open, gives $\deg S\le 36D^2=B$.
+\end{proof}
+
+\begin{lemma}\label{lem:slice}
+Except for at most $13B^7 q^3$ vectors
+$z\in K^4$ the section $S\cap z^\perp$ is a geometrically
+integral plane curve of degree $e=\deg S\in[2,B]$.
+\end{lemma}
+\begin{proof}
+This surface is a hypersurface, of degree at least two by
+Lemma~\ref{lem:surface}. A general plane section is geometrically
+irreducible by Bertini \cite[Lemma~37.32.3]{Stacks}. It is also
+generically reduced. A general plane avoids containing any
+positive dimensional component of the singular locus and is not
+a tangent plane at a smooth point, since the family of such
+tangent planes has dimension at most two. Thus the general section
+is defined in its plane by an absolutely irreducible homogeneous
+polynomial of degree $e$.
+
+Discard $z_4=0$. Substitute $h_4=-\sum_{i=1}^3 z_i h_i/z_4$
+in a homogeneous equation of $S$ in coordinates $h$, clearing
+denominators with $z_4^e$, and set $h_3=1$. The resulting
+polynomial in two variables has degree $e$ and is absolutely
+irreducible for generic $z$, since the general section is integral
+of degree at least two. Each coefficient has degree at most $e$
+in $z$. By \cite[Theorem~7]{Kal}, bad specializations lie on a
+nonzero polynomial of degree at most $12e^7$ in $z$. Indeed
+absolute irreducibility with full degree after dehomogenization
+also implies it before dehomogenization. This proves the bound.
+\end{proof}
+
+\section{Simultaneous gaps}
+
+\begin{proof}[Proof of the coverage assertion of Theorem~\ref{th:dir}]
+Write a target as $(z,w,s,u)$. In each test subtract its own
+translation, writing the first two translated columns as $z-b_j$
+and $w-c_j$. We may ignore triples with repeated directions for
+the moment. In a single test there are at most $3q^4$ such ordered
+parameter triples, since equality of two directions determines
+one parameter from the other. The columns then range over at most
+$q^4$ pairs, so this omission costs at most $3mq^8$ targets in all.
+
+Discard label pairs bad for any test, at cost at most $13m Q^7 q^{10}$
+targets by Lemmas~\ref{lem:X} and~\ref{lem:collision}. Fix the
+remaining pair, constructing $S_j$ for each test with its own
+label translation removed. Three distinct directions are independent,
+so any representation gives a rational normal $[h]\in S_j$ with
+\[
+ h\cdot(z-b_j)=h\cdot(w-c_j)=0.
+\]
+Now discard the first columns bad in any corresponding
+Lemma~\ref{lem:slice}, applied to $z-b_j$. This loses at most
+$13mQ^7 q^{11}$ targets over all labels. Fix a remaining $z$.
+For each surface the normals must lie on the integral plane curve
+$C_j=S_j\cap(z-b_j)^\perp$. Embed this curve in $\PP^4$ by
+\[
+ [h]\longmapsto[\,h:-h\cdot c_j\,].
+\]
+This linear embedding keeps its degree. A representation requires
+that the hyperplane with coordinates $[w:1]$ meet the embedded
+curve in a rational point. Merge any identical curves. The product
+of their degrees is at most $Q$, and they all have degrees at least
+two and less than $p$. By Theorem~\ref{th:sieve}, as $w$ varies over
+the dual affine chart, at least $0.9q^4 3^{-m}$ choices miss all
+of them.
+
+Combining the omissions, we have at least
+\[
+ 0.9q^{12}3^{-m}-29m Q^7 q^{11}
+\]
+common gaps. Since $m\le3^m\le Q\le q^{1/64}$, the error divided
+by $q^{12}3^{-m}$ is at most $29Q^{-55}<0.4$. This gives the asserted
+lower bound. Section~\ref{sec:energy} proves the rest of the theorem.
+\end{proof}
+
+
+\section{The best leading constant for one piece}
+
+The energy scale of a single piece admits a more precise description.
+In this section $p>3$. We can allow an arbitrary function in place
+of $f$ for the lower bound.
+
+\begin{proposition}\label{prop:sharp}
+For every $\phi\in{\rm PGL}_2(L)$ and every function $f:L\to L$,
+\[
+ E_3(A_{\phi,f})/q^{12}\ \ge\ 17-O(q^{-2}).
+\]
+For quadratic and cubic polynomials we have, uniformly, with
+$\delta_q=1$ for $q\equiv2\bmod 3$ and $\delta_q=0$ otherwise,
+\[
+ \frac{E_3(A_{\phi,f})}{q^{12}}=
+ \begin{cases}
+  18+4(\delta_q-1)/q+O(q^{-2})&\deg f=2,\\
+  17+2/q+O(q^{-3/2})&\deg f=3.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Let $M=q^2$ and let $N$ and $P_i=P_i(N)$ be as in
+\eqref{eq:perms}, whose derivation uses only the first label $t$.
+Denote by $T$ the number of ordered pairs of parameter triples
+having equal label sums, irrespective of the directions. By
+Cauchy--Schwarz, $T\ge N^6/M^2$.
+Let $J$ count the rank-three pairs with different multisets. Subtracting the
+rank-four weight from each smaller rank in \eqref{eq:paired} gives
+the identity
+\begin{equation}\label{eq:exactenergy}
+ E_3(A_{\phi,f})=q^4T+(q^{10}-q^4)P_1+(q^8-q^4)P_2+
+                       (q^6-q^4)(P_3+J).
+\end{equation}
+The four terms give at least $1,1,9,6$ times $q^{12}$, respectively,
+up to errors $O(q^{10})$. This proves the lower bound.
+
+For degree two or three we may reduce by a translation of the
+parameter and by scaling the second label and adding an affine
+function of the first label, to $f(t)=t^2$ or $t^3$ respectively.
+These operations preserve the equality of label sums, changing
+$\phi$ within the allowed class. In either case
+\[
+ T=M^4+O(M^3).
+\]
+For the upper bound restore any missing parameter. We give an
+elementary count over any finite field of size $m$ and
+characteristic greater than three. Let $T_d(m)$ count the pairs
+of triples $x,y$ with the same sum and the same sum of $d$th
+powers, for $d=2,3$. Then
+\begin{align*}
+ T_2(m)&=m^4+m^3-m^2,\\
+ T_3(m)&=m^4+5m^3-10m^2+5m .
+\end{align*}
+To see this put $a_i=x_i-y_i$, $b_i=(x_i+y_i)/2$, with $\sum a_i=0$.
+When $a=0$ there are $m^3$ possibilities for $b$. For $d=2$,
+$\sum a_i b_i=0$ gives $m^2$ choices for each nonzero $a$.
+For $d=3$ we need
+\[
+ \sum a_i b_i^2=-a_1a_2a_3/4 .
+\]
+If exactly one $a_i$ is zero there are $3(m-1)$ choices of $a$
+and $m(2m-1)$ choices of $b$. For all entries nonzero write
+$b=(z+r,z+t,z)$. Off the line $a_1r+a_2t=0$ there are $m^2-m$
+choices of $(r,t)$, each giving one $z$. On the line we get
+$r^2=a_2^2/4$, giving $2m$ choices including $z$. There are
+$(m-1)(m-2)$ such $a$. Summation proves the formulas. Taking
+$m=M$ and using $T\ge N^6/M^2$ proves the assertion about $T$.
+
+Every pair counted by $J$ belongs to a unique plane with parameter
+set a line or circle as in \eqref{eq:hermitian}, possibly missing
+one pole. Conversely every pair on such a set with equal label sums
+and different multisets has rank three.
+
+\smallskip\noindent\emph{Lines.}
+First count with the pole restored. For $f(t)=t^2$, on each line
+$h+\alpha K$ the equalities reduce to equality of sums and sums
+of squares in $K$. For $f(t)=t^3$ the $q+1$ lines through zero
+give the analogous cubic count. On the other lines $h/\alpha\notin K$.
+Writing $t_i=h+\alpha x_i$ and fixing the first label sum, the
+cubic sum determines
+\[
+ \sum x_i^3+3(h/\alpha)\sum x_i^2 .
+\]
+It thus gives both power sums over $K$, and Newton's identities
+give the multiset. The number of permutation pairs in a full line
+is $W(q)=6q^3-9q^2+4q$ by \eqref{eq:perms}. Hence the line
+contribution before any pole removal is
+\[
+ \begin{cases}
+ q(q+1)(T_2(q)-W(q))=q^6-4q^5+O(q^4)&\deg f=2,\\
+ (q+1)(T_3(q)-W(q))=q^5+O(q^4)&\deg f=3.
+ \end{cases}
+\]
+Only $q+1$ lines can lose the pole. In each, at most $3q^2$
+ordered triples use it, and each has at most $3q$ partners by
+Section~\ref{sec:energy}. Allowing either side to contain it
+changes both estimates by at most $O(q^4)$.
+
+\smallskip\noindent\emph{Quadratics on circles.}
+In the notation of Lemma~\ref{lem:circle}, the sum of the squares
+after centering is $S^2-2\bar S v/R_0$. For $S\ne0$ this determines
+$v$ and hence the multiset. For $S=0$ the first two elementary
+symmetric functions vanish. The three entries are then a common
+multiple of the cube roots of unity. The norm-one group has order
+$q+1$, so on a full circle there are precisely $2(q+1)\delta_q$
+ordered triples with this centered sum. They all give the same
+two label sums and have distinct entries. Subtracting permutation
+pairs gives $4\delta_q q^2+O(q)$ per full circle. Each fixed point
+of $L$ lies on at most $q^2$ circles, so pole removal here costs at
+most $O(q^4)$ pairs. The total circle contribution is
+$4\delta_q q^5+O(q^4)$.
+
+\smallskip\noindent\emph{Cubics on circles.}
+The sum of cubes of $h+z_i$ is affine in $v$, with coefficient
+$3(1-(S+2h)\bar S/R_0)$. Thus it determines the multiset except when
+\begin{equation}\label{eq:exception}
+ \bar S(S+2h)=R_0.
+\end{equation}
+For $h\ne0$ this forces $h\bar S\in K$, hence $S/h\in K$, and
+there are at most two solutions by the resulting quadratic.
+Each costs $O(q^2)$ pairs by Lemma~\ref{lem:circle} and its proof.
+The circles centered at zero have $O(q^3)$ pairs each by the
+same lemma. Consequently removal of any pole costs $O(q^4)$ pairs
+overall, since at most one circle centered at zero can contain it.
+
+To compute the main term, keep the full circles and fix the radius
+parameter $R_0\ne0$. Let $n(S)$ count ordered triples on
+$C=\{z:\N(z)=R_0\}$ with sum $S$. For every nonzero $S$ there is
+exactly one center $h$ satisfying \eqref{eq:exception}. At that
+center all $n(S)$ triples give the same two labels. Thus the
+contribution at this $R_0$ is
+\[
+ \sum_{S\in L} n(S)^2+O(q^3),
+\]
+since $n(0)^2=O(q^2)$ and at most $6(q+1)^3$ permutation pairs
+are counted across the exceptional sums.
+
+For completeness let $\chi$ be a nontrivial additive character of
+$L$ and write $F(\lambda)=\sum_{z\in C}\chi(\lambda z)$. By
+orthogonality $M^{-1}\sum_\lambda |F(\lambda)|^4\le3(q+1)^2$.
+Indeed a nonzero sum of two circle elements has at most two
+representations by the line intersection argument, and zero has
+$q+1$. The values of $F$ are constant on the multiplicative
+orbits of the norm-one group. Each nonzero orbit has $q+1$ members,
+so $\max_{\lambda\ne0}|F(\lambda)|^2=O(q^{3/2})$. Hence
+\[
+ \sum_{S\in L}n(S)^2=M^{-1}\sum_\lambda |F(\lambda)|^6
+   =\frac{(q+1)^6}{q^2}+O(q^{7/2}).
+\]
+Summing over $q-1$ radius parameters gives $q^5+O(q^{9/2})$
+for the cubic circle contribution.
+
+Adding the line contributions yields
+$J=q^6+4(\delta_q-1)q^5+O(q^4)$ for quadratics and
+$J=2q^5+O(q^{9/2})$ for cubics. Substitution in
+\eqref{eq:exactenergy} finishes the proof.
+\end{proof}
+
+\section{Complete coverage and integer digits}
+
+\begin{corollary}\label{cor:orders}
+Fix $D\ge2$ and let $q$ grow with $p>36D^2$. Among unions $A$
+of pieces of degrees at most $D$ with $3A=G$, the minimum number
+of pieces, minimum size and minimum energy have respective orders
+\[
+ (\log q)^{1/3},\qquad q^4(\log q)^{1/3},\qquad q^{12}(\log q)^2,
+\]
+with constants allowed to depend on $D$.
+\end{corollary}
+\begin{proof}
+A union of $l$ pieces gives at most $l^3$ tests. Thus
+Theorem~\ref{th:dir} requires more than
+$((\log q)/(64\log(36D^2)))^{1/3}$ distinct pieces.
+Two distinct pieces intersect in $O_D(q^2)$ points. To see this,
+absorb the translations of the last two labels by changing the
+parameter and the polynomial. Both pieces now use the same
+parameter, their first label. Distinct polynomials agree at most
+$D$ times, and each parameter gives at most $q^2$ points. For
+identical polynomials, distinct fractional linear maps agree
+at most twice. At other parameter values the two affine lines
+in each column have different directions and meet at most once.
+Finally, with identical maps and polynomials, a nonzero column
+translation difference must be parallel to the common direction
+for an intersection. This happens for at most one parameter.
+Taking just the integer part of the displayed threshold in distinct
+pieces proves the size lower bound by pairwise subtraction.
+Cauchy--Schwarz gives $E_3(A)\ge |A|^6/q^{12}$.
+
+For the converse use translates of the single piece
+$A_0=A_{{\rm id},T^2}$. Its energy bound gives
+$|3A_0|\ge |A_0|^6/E_3(A_0)\ge c q^{12}$ with an absolute
+$c>0$. We use successive averaging as in
+\cite[Section~7]{Dot}. See also the covering argument in
+\cite{Davis}. If a set misses proportion $\beta$, a union
+of $h$ independent uniform translates misses $\beta^h$ in
+expectation. Start with $3A_0$ and choose $h$ shifts at each
+of three steps meeting the expectation bound. The resulting set
+misses at most $q^{12}(1-c)^{h^3}<1$ points for a sufficiently
+large constant multiple $h$ of $(\log q)^{1/3}$, rounded up.
+The union $A$ of the translates of $A_0$ by the three lists of
+shifts has $3A=G$ and $|A|\le3h q^4$. Its triple representation
+function is bounded pointwise by a sum of $(3h)^3$ translates
+of that of $A_0$. The triangle inequality in $\ell^2$ gives
+$E_3(A)\le(3h)^6 E_3(A_0)$.
+\end{proof}
+
+\begin{corollary}\label{cor:digits}
+Let $A$ be any asymptotic basis of order three in the nonnegative
+integers. For primes $p$, represent $A\cap[0,p^{12})$ by its twelve
+base-$p$ digits in $G$ at $q=p$, in any common invertible linear
+coordinates. Given $l\ge1$ pieces of degrees at most $D$, put
+$m=3^{11}\binom{l+2}{3}$. If
+\[
+ p>36D^2,\qquad (36D^2)^m\le p^{1/64},
+\]
+then for all sufficiently large $p$ depending on $A$ the proportion
+of those digit vectors outside the pieces is at least
+\[
+ \frac{1}{96\,l^3\,3^m}.
+\]
+\end{corollary}
+\begin{proof}
+As in the carry argument of \cite{Dot}, each of the eleven internal
+carries is $0,1$ or $2$. Thus the targets reached using only the
+pieces are covered by at most $m$ tests, allowing an unordered
+triple of pieces with repetition and a translation for the carry
+vector. The same holds after the common linear change.
+Theorem~\ref{th:dir} leaves at least $p^{12}/(2\cdot3^m)$ gaps.
+Apart from $O_A(1)$ exceptions all must use at least one summand
+outside the pieces. Since $3^m\le p^{1/64}$, they include at
+least $p^{12}/(4\cdot3^m)$ such targets for large $p$.
+
+If the prefix has size $N>2lp^4$, more than half of it lies
+outside. Otherwise, writing $s_0$ for the number outside, we have
+$3s_0 N^2\ge p^{12}/(4\cdot3^m)$. Division by $3N^3$ gives
+the stated proportion.
+\end{proof}
+
+The digit conclusion uses coverage alone. Neither this conclusion
+nor the finite result covers arbitrary sets of small energy.
+
+\section{Scope of the checks}
+
+The accompanying Python code checks the Bonferroni inequalities,
+the rank weights and the power sum calculations. At $q=5$ it
+also computes a separate coverage count directly in column
+coordinates. The geometric comparison uses independent target
+columns and three distinct directions. All the example fields are far smaller than the range
+of the coverage theorem. The computations play no part in the
+proof. OpenAI Codex (GPT-6) was used for research, text, code
+and separate adversarial reviews. No human peer review or formal
+verification is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{Blocking}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1159}{Erd\H os problems,
+no.~1159}, online catalogue.
+
+\bibitem{AGY}
+S. Asgarli, D. Ghioca and C. H. Yip,
+\href{https://arxiv.org/abs/2510.15332}{Blocking sets from a union
+of plane curves}, arXiv:2510.15332v2, 2026.
+
+\bibitem{CD}
+OpenAI Codex and C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/asgarli-ghioca-yip-blocking-pencil/reflexive/}{Arbitrary families in characteristic greater than their degrees},
+online research note, 2026.
+
+\bibitem{Entin}
+A. Entin,
+\href{https://arxiv.org/abs/1805.05454}{Monodromy of hyperplane
+sections of curves and decomposition statistics over finite fields},
+Theorem~2 and Section~2.
+
+\bibitem{Kal}
+E. Kaltofen,
+\href{https://kaltofen.math.ncsu.edu/bibliography/95/Ka95_jcss.pdf\#page=25}{Effective Noether irreducibility forms and applications},
+\emph{J. Comput. System Sci.} \textbf{50} (1995), 274--295,
+Theorem~7.
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0G4F}{Bertini theorems},
+Lemma 37.32.3, Tag 0G4F.
+
+\bibitem{Davis}
+OpenAI Codex and C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group},
+online research note, December 2026. See Theorems~1 and 2, and
+the additive moment-curve example.
+
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of
+unrelated varieties in finite tori and a restriction on additive bases}, online submission, 18 December 2026.
+See especially Sections~2, 6 and 7.
+
+\bibitem{CM}
+A. Cafure and G. Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit estimates
+on the number of solutions of equations over a finite field},
+\emph{Finite Fields Appl.} \textbf{12} (2006), 155--185.
+
+\bibitem{GJVZ}
+Z. Guo, A. Jalan, B. L. Volk and D. Zuckerman,
+\href{https://eccc.weizmann.ac.il/report/2022/169/download\#page=26}{Extractors
+for images of varieties}, ECCC TR22-169 (2022), Section~4.
+\end{thebibliography}
+\end{document}

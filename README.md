@@ -4,7 +4,29 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The two further notes treat recovery of summands and products of truncated units in all orders.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The other notes treat hyperplane sections and an order-three construction in dimension twelve, rational recovery of summands in all orders, and products of truncated units in all orders.
+
+## Hyperplane sections and two columns in one direction
+
+[Read the note](sections.pdf) · [LaTeX source](sections.tex) · [Finite checks](check_sections.py) · [Expected output](sections-checks.json)
+
+Write $K=\mathbb F_q$, $L=\mathbb F_{q^2}=K(\sqrt{\eta})$ for a nonsquare $\eta$ in odd characteristic, and $d(x+y\sqrt{\eta})=(1,x,y,x^2-\eta y^2)$. In the additive group $G=K^4\oplus K^4\oplus L^2$ consider translates of
+
+$$
+A_{\phi,f}=\{(v d(\phi(t)),w d(\phi(t)),t,f(t)):t\in L,\ \phi(t)\ne\infty,\ v,w\in K\}.
+$$
+
+Here $\phi$ is a fractional linear map over $L$ and $2\le\deg f\le D$. These sets have between $q^4-q^2$ and $q^4$ points.
+
+* **One piece.** The third additive energy is at most $32Dq^{12}$ when the characteristic exceeds $\max(3,D)$. In characteristic greater than three every second label, even an arbitrary function on $L$, gives energy at least $(17-O(q^{-2}))q^{12}$. Cubic polynomials give $17+2/q+O(q^{-3/2})$ after division by $q^{12}$. Quadratic polynomials give $18+O(q^{-2})$ when $q\equiv2\pmod 3$ and $18-4/q+O(q^{-2})$ when $q\equiv1\pmod 3$.
+* **Mixed sums.** In each of $m$ tests take three pieces with independent maps, polynomials and translations. Let $D_j$ be the maximum degree in test $j$. For characteristic above all $36D_j^2$ and $\prod_j (36D_j^2)\le q^{1/64}$, at least $q^{12}/(2\cdot 3^m)$ targets escape every test.
+* **Complete coverage.** For fixed $D\ge2$ in characteristic greater than $36D^2$, the optimal orders of the number of pieces, the size and the energy for a union $A$ satisfying $3A=G$ are $(\log q)^{1/3}$, $q^4(\log q)^{1/3}$ and $q^{12}(\log q)^2$. Corollary 12 gives a restriction on the first $p^{12}$ integers for every asymptotic basis of order three.
+
+The geometric estimate in Section 2 applies independently. For distinct geometrically integral curves of degrees $d_i\ge2$ in projective space over $\mathbb F_q$, assume full product geometric monodromy of their hyperplane sections. By [Entin's Theorem 2](https://arxiv.org/abs/1805.05454) this holds in particular in characteristic greater than every $d_i$. If $\prod_i d_i\le q^{1/64}$, the proportion of rational hyperplanes missing all their rational points is within ten percent of the product of the probabilities of no fixed points in independent uniform permutations of $d_i$ letters. The relative error tends to zero if $\max_i d_i=q^{o(1)}$ within this range.
+
+In the projective plane this gives a restriction on sets in [Erdős problem 1159](https://www.erdosproblems.com/1159) that lie on algebraic curves. The unrestricted blocking problem remains open. See [Asgarli, Ghioca and Yip](https://arxiv.org/abs/2510.15332) and the [fixed-degree bound by OpenAI Codex and Cinna Davis](https://itsdavis.com/solved-conjectures/results/asgarli-ghioca-yip-blocking-pencil/reflexive/). The quantitative argument here uses partial lists of points and groups the curves by their rank in decreasing degree.
+
+In Sections 6–7, the coordinates $y_i=x_i^q$ on rational triples become coordinates on the conjugate factor after extension of scalars. A general line meets the image surface transversely at smooth points inside the open reached by the normal map. The plane sections use the full system of hyperplanes, which has no base points. The normal condition is applied only to representations with three distinct directions. Repeated directions were counted separately at the start of Section 7.
 
 ## Products of truncated units in all orders
 
@@ -148,6 +170,27 @@ The program accounts for 5,332,064 families up to permuting the inputs, with ter
 
 For polynomial examples the program compares exact convolution with counts using the degrees and multiplicities of the irreducible factors. In the two-interval model these methods agree in four small cases. Four larger examples satisfy the strict energy inequality by the factorization count. The three-interval examples violate it as predicted. Some small fields used to test formulas fall outside the strict energy hypothesis. The JSON records which examples satisfy it.
 
+### Checks for hyperplane sections
+
+Run the following command to reproduce [sections-checks.json](sections-checks.json).
+
+```sh
+python check_sections.py
+```
+
+The program checks 93,492 vectors in the simultaneous Bonferroni inequalities, 8,991 degree and prefix bounds, and 87,152 power sum identities. It enumerates the rational planes through triples of directions. For coverage it checks seven lists of three maps at each prime, restricting to distinct directions and linearly independent target columns. The fraction in the last column is the smallest fraction missed in those seven restricted counts.
+
+| Prime | Energy divided by $q^{12}$ for $t^2$ | Same ratio for $t^3$ | Smallest restricted gap fraction |
+| ---: | ---: | ---: | ---: |
+| 5 | 16.525888 | 16.357727 | 0.454289 |
+| 7 | 16.844827 | 16.780872 | 0.412730 |
+| 11 | 17.687927 | 16.974506 | 0.386039 |
+| 13 | 17.518879 | 17.007011 | 0.381241 |
+
+At $q=5$ a separate method computes all column sums directly, including repetitions, for the seven tests and one further cubic case. It compares the restricted counts with those from the geometry and verifies two energy counts. At all four primes the quadratic energy computed by ranks agrees with a separate sum over planes. For $q=5,7$ this agreement is also checked with two cubic maps. For the identity chart an additional check uses the exact formulas in Section 8. The program counts sums on the unit circle, grouping them by norm because multiplication by a norm-one element preserves the circle. It compares line, circle and label counts separately to the plane enumeration, then uses the formulas alone for fourteen more primes up to 2,027. The field `scaled_difference` gives $q$ times the difference between the normalized energy and its limiting value. These primes test the single-piece energy calculations. They are below the range of the simultaneous coverage theorem.
+
+The charts in the JSON file use five entries $[a,b,d,l,c]$. At direction parameter $z$, the label is $(t,bt^d+lt)$ with $t=az$ for null $c$ and $t=a/(z-c)$ otherwise, omitting the pole.
+
 Compile the manuscripts with Tectonic.
 
 ```sh
@@ -155,8 +198,9 @@ tectonic -X compile paper.tex
 tectonic -X compile supplement.tex
 tectonic -X compile recovery.tex
 tectonic -X compile units.tex
+tectonic -X compile sections.tex
 ```
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the two further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the three further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
