@@ -4,7 +4,28 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The independent note below gives necessary conditions for all orders.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The two further notes treat recovery of summands and products of truncated units in all orders.
+
+## Products of truncated units in all orders
+
+[Read the note](units.pdf) · [LaTeX source](units.tex) · [Finite checks](check_units.py) · [Expected output](units-checks.json)
+
+One possible construction would recover an inverse factor by linear equations on a product of truncated series. The note studies this approach in $G=1+T\mathbb F_q[T]/(T^{rk+1})$, with $r\ge 3$. In characteristic greater than $rk$ the truncated logarithm identifies this group with the additive vector space of dimension $rk$.
+
+For $1\le i<r$ take $P_i=1+V_i$ with $V_i$ a $k$-dimensional space of series of zero constant term. Assume each order-$r$ multiplicative energy is below $q^{rk+1}$ and the span of $P_1\cdots P_{r-1}$ has dimension at most $(r-1)k+1$. The last condition is equivalent to having at least $k$ independent affine equations on the nonconstant output coefficients. Then for some $1\le b\le k$ and **every** $X\subseteq G$ with $|X|\le q^k$,
+
+$$
+\frac{|XP_1\cdots P_{r-1}|}{|G|}
+\le \frac{M_q(r-1,b)}{q^{(r-1)b}}
+\le \frac{\binom{q^b+r-2}{r-1}}{q^{(r-1)b}}
+=\frac1{(r-1)!}+O_r(q^{-b}).
+$$
+
+Here $M_q(m,b)$ counts distinct products of $m$ monic degree-$b$ polynomials. An inverse result for finite sumset densities forces an initial interval of orders shared by the spaces. Up to degree $rb$, changes of variable and multiplication by units reduce the factors to the same polynomial space. The first bound is attained within $O(1/q)$ in coverage fraction with low-energy examples for $k=b$ and $k=2b$ at fixed $r,b$. Three successive equal intervals of length $rb$ would force excessive energy. The argument concerns one mixed product, leaving open unions of differently structured tests.
+
+Sections 2–4 prove the finite inverse result. Section 5 establishes the polynomial form. Section 6 applies the [polynomial multiplication table estimate](https://arxiv.org/abs/1804.08483) and the [degree matrix method](https://arxiv.org/abs/2102.11966). Sections 7–9 treat successive equalities, sharp examples and the obstruction for three equal intervals.
+
+In Section 3 an enlarged partial sumset contains the original partial sums through $N$. In Theorem 2, $rb$ is the first positive index attaining equality in Theorem 1 for the sum of the order sets of the spaces $\langle P_i\rangle$. In Proposition 7 both the translation statement and the fibre description are taken modulo $T^{2rb+1}$. A consequence of Corollary 8 is that if $2rb$ is an equality index and $k>2b$, then $k\ge rb+2$. Apply its bound at $3rb$ to obtain $k\ge rb+1$, then again at $3rb+1$.
 
 ## Rational recovery in all orders
 
@@ -115,14 +136,27 @@ python check_recovery.py
 
 The program checks 48 grids by exact finite-field elimination, 423,786 tuples in carry calculations, 152,222 ordered signed tuples, 1,744 targets in seven integer blocks, and 37,987 choices of a parameter and a multiset in the common-curve formula. It also checks two sample matrices for possible lower-degree formulas for a last coordinate. The ranges and the ranks are recorded in the JSON file. None of these counts is used as a proof of an asymptotic statement.
 
+### Checks for truncated units
+
+Run the following command to reproduce [units-checks.json](units-checks.json).
+
+```sh
+python check_units.py
+```
+
+The program accounts for 5,332,064 families up to permuting the inputs, with terminal counts fixed and orders from three to eleven. It prunes a branch only when its sumset already exceeds the final bound. It checks 6,277 partial sums of surviving families. A separate search allows arbitrary terminal counts in 322,100 families at four small parameter choices. The two searches overlap. The induction checks cover 42,315 parameter choices.
+
+For polynomial examples the program compares exact convolution with counts using the degrees and multiplicities of the irreducible factors. In the two-interval model these methods agree in four small cases. Four larger examples satisfy the strict energy inequality by the factorization count. The three-interval examples violate it as predicted. Some small fields used to test formulas fall outside the strict energy hypothesis. The JSON records which examples satisfy it.
+
 Compile the manuscripts with Tectonic.
 
 ```sh
 tectonic -X compile paper.tex
 tectonic -X compile supplement.tex
 tectonic -X compile recovery.tex
+tectonic -X compile units.tex
 ```
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and independent note are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the two further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.

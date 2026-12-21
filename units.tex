@@ -1,0 +1,890 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={A finite density equality and products of truncated units},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{A finite density equality and\\products of truncated units}}
+\author{Lidia L\'opez Sanz\thanks{OpenAI Codex (GPT-6) developed the argument,
+prepared the manuscript and ran the finite checks.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $r\ge3$. Take $r-1$ sets containing zero with at least $t/r$
+positive elements through every $t\le rk$. Suppose their sumset
+has only $(r-1)k$ positive elements through $rk$. We show that
+for some $1\le b\le k$ the sets all begin with $[0,b]$ and have
+no further elements through $rb$. The proof uses a reflected set of
+gaps and a simultaneous induction on the prefix counts.
+In a ring of truncated power series, the conclusion forces the
+factors in a finite model of Erd\H os problem 1192 to be translates
+of the same space of polynomials through degree $rb$, after a change
+of variable. This identifies the loss of coverage with a polynomial
+multiplication table and gives a lower bound for energy.
+\end{abstract}
+
+\section{Two statements}
+
+We write $A(t)=|A\cap[1,t]|$ throughout, so $A(0)=0$ even when $0\in A$.
+Intervals of indices are integral. All sums of sets in the following
+theorem are ordinary sums of integers.
+
+\begin{theorem}\label{th:prefix}
+Let $r\ge3$, $k\ge1$ be integers, $N=rk$, and let $A_1,\ldots,A_{r-1}$
+be subsets of $[0,N]$ containing zero. Assume that
+\begin{equation}\label{eq:prefix}
+ A_i(t)\ge t/r\qquad(1\le t\le N).
+\end{equation}
+Set $C=A_1+\cdots+A_{r-1}$ and suppose $C(N)\le(r-1)k$.
+Then $C(N)=(r-1)k$. For every nonempty $I\subseteq[1,r-1]$
+and $B=\sum_{i\in I}A_i$, we have
+\[
+ B(t)\ge |I|t/r,\qquad
+ B(t)=|I|t/r\ \Longleftrightarrow\ C(t)=(r-1)t/r\qquad(1\le t\le N).
+\]
+In particular $A_i(N)=k$ for every $i$.
+Let $rb$ be the first positive index of equality for $C$. Then
+\[
+ A_i\cap[0,rb]=[0,b]\quad\text{for all }i,\qquad
+ C\cap[0,rb]=[0,(r-1)b].
+\]
+\end{theorem}
+
+For example, the sets may all equal $\{0,1,r+1\}$ with $k=2$.
+There are $r-1$ positive sums without $r+1$ and $r-1$ with
+one occurrence of $r+1$ through $2r$. Here $b=1$.
+With no earlier simultaneous equality, the theorem gives the entire
+sets $[0,k]$.
+
+Let $K=\F_q$, $R=K[T]/(T^{N+1})$ and $G=1+TR$ with multiplication.
+For $P\subset G$, let $E_r(P)$ count pairs of ordered $r$-tuples in
+$P^r$ having the same product. Write $\langle S\rangle$ for
+linear span over $K$. Write $M_q(m,b)$ for the number of distinct
+products of $m$ monic polynomials of degree $b$ over $K$.
+
+\begin{theorem}\label{th:units}
+Let $r,k,N$ be as above. For $1\le i\le r-1$ let $V_i\subset TR$
+be a $k$-dimensional $K$-linear subspace and $P_i=1+V_i$. Assume
+\[
+ E_r(P_i)<q^{N+1}\quad\text{for each }i,\qquad
+ \dim W\le (r-1)k+1,\quad W=\langle P_1\cdots P_{r-1}\rangle.
+\]
+Then every nonempty partial product of $j$ distinct indexed factors
+spans a space of dimension $jk+1$. There are $1\le b\le k$ and a
+series $y$ of order one such that, modulo $T^{rb+1}$, the $P_i$
+are multiplicative translates of
+\begin{equation}\label{eq:model}
+ \mathcal P_b(y)=\{1+c_1 y+\cdots+c_b y^b:c_j\in K\}.
+\end{equation}
+For every $X\subset G$ of size at most $q^k$,
+\begin{equation}\label{eq:loss}
+ \frac{|XP_1\cdots P_{r-1}|}{|G|}
+ \le \frac{M_q(r-1,b)}{q^{(r-1)b}}
+ \le \frac{\binom{q^b+r-2}{r-1}}{q^{(r-1)b}}
+ =\frac{1}{(r-1)!}+O_r(q^{-b}).
+\end{equation}
+\end{theorem}
+
+\paragraph{Why this model.}
+Erd\H os asks for an asymptotic additive basis of order $r$ whose
+ordered representation counts $f_r(n)$ satisfy
+$\sum_{n\le x} f_r(n)^2=O_r(x)$ \cite{erdos,bloom}.
+One strategy looks for small-energy sets which cover almost all
+of a finite group by sums, then passes to the integers.
+For recent obstructions to finite models, see \cite{davis}. For characteristic greater than $N$, the truncated logarithm
+identifies $G$ with the additive group $K^N$. Indeed the usual identities
+for the logarithm and exponential hold through degree $N$ by reduction
+of rational polynomial identities with denominators prime to the
+characteristic.
+
+An attractive approach would use $X=(1+V_0)^{-1}$ for another
+$k$-dimensional space, determining $v_0\in V_0$ from the target $F$
+by imposing affine-linear constraints on $F(1+v_0)$ satisfied by
+every positive product $P_1\cdots P_{r-1}$. These products have affine span
+$W\cap G$, since they all have constant coefficient one.
+The existence of at least $k$ independent such constraints in the
+$N$ nonconstant coefficients is exactly the dimension assumption.
+An energy bound $E_r(P_i)\le C q^N$ implies the energy assumption for $q>C$.
+The theorem rules out nearly full coverage by a single mixed product
+under these conditions. It allows unrelated subspaces and arbitrary
+characteristic. Unions of many products and unrestricted bases remain
+outside the conclusion.
+
+\section{Two finite density inequalities}
+
+We recall the argument behind Mann's and van der Corput's inequalities
+in the form of Ruzsa \cite[Chapter 4, Theorems 3.5--3.7]{ruzsa}.
+For arbitrary numbers of inputs, the case $\epsilon=0$ below is
+the full-rank case of Dyson's theorem \cite[Theorem 4]{dyson}.
+We include the transfer argument in the generality needed here.
+
+\begin{lemma}\label{lem:joint}
+Suppose $X_1,\ldots,X_m$ are sets of nonnegative integers containing
+zero, $0\le \alpha\le1$ and $0\le\epsilon\le1-\alpha$. If
+$\sum_i X_i(t)\ge\alpha t-\epsilon$ for $1\le t\le n$, then
+\[
+ (X_1+\cdots+X_m)(t)\ge\alpha t-\epsilon
+ \qquad(1\le t\le n).
+\]
+\end{lemma}
+\begin{proof}
+Choose a counterexample with least $n$, then least $\sum_{j>1}X_j(n)$.
+Truncate the sets to $[0,n]$. Some $X_j$ with $j>1$ has a positive
+element. Thus there is a least $u\in X_1$ with
+$u+X_j\not\subseteq X_1$ for some $j>1$, by trying $\max X_1$.
+Fix such a $j$ and replace the two sets by
+\[
+ X'_1=X_1\cup(u+X_j),\qquad X'_j=X_j\cap(X_1-u).
+\]
+Both retain zero and their sum is contained in the original two-set
+sum. The second set strictly decreases.
+
+Through every $x<u$ the original sumset coincides with $X_1$,
+by adding the entries successively and using the minimality of $u$.
+Hence $X_1(x)\ge\alpha x-\epsilon$ there by minimality of $n$,
+including the trivial case $x=0$. This gives the required joint bound
+for $t<u$. If $u\le t\le n$, each entry lost from $X_j$ through $t-u$
+has a distinct new place in $X'_1$ through $t$. If $X_j$ misses
+$(t-u,t]$, this suffices. Otherwise take its first entry $a$ in
+that interval. All counts through $a-1$ contribute to the new joint
+count through $t$, since there are no entries of $X_j$ between
+$t-u$ and $a$ and each transferred entry lands outside the old $X_1$.
+In addition we can count the old elements of
+$X_1$ in $[a,t]$. These include $a+(X_1\cap[0,t-a])$ by minimality
+of $u$. The joint count is therefore at least
+\[
+ \alpha(a-1)-\epsilon + 1+\alpha(t-a)-\epsilon
+ \ \ge\ \alpha t-\epsilon.
+\]
+The changed sets still give a counterexample with smaller secondary
+parameter, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+Let $P$ consist of positive integers, let $0\in Y_j\subseteq
+\mathbb Z_{\ge0}$ and $0<\alpha\le1$. If
+\[
+ P(s)+\sum_jY_j(s-1)\ge\alpha s\qquad(1\le s\le L),
+\]
+then $(P+\sum_jY_j)(L)\ge\lceil\alpha L\rceil$.
+\end{corollary}
+\begin{proof}
+The first inequality forces $1\in P$. Apply Lemma~\ref{lem:joint}
+to $P-1$ and the $Y_j$ through $L-1$ with $\epsilon=1-\alpha$,
+and count zero before shifting back. For $L=1$ the result is immediate.
+\end{proof}
+
+\section{Reduction to strict inequalities}\label{sec:reduce}
+
+Put $\rho=(r-1)/r$. By Lemma~\ref{lem:joint}, $C(t)\ge\rho t$
+for $1\le t\le N$. Thus equality holds at $N$.
+Given $I$ as in Theorem~\ref{th:prefix} and $p=|I|$, the same lemma
+gives $B(t)\ge pt/r$. We may even enlarge $B$ provided that
+$B+\sum_{j\notin I} A_j$ stays inside $C$ through $N$.
+
+Suppose $B(u)=pu/r$ for some $0\le u<N$ and put
+$P=\{a-u:a\in B,\ a>u\}$. For $1\le s\le N-u$ we have
+\begin{equation}\label{eq:jointtail}
+ P(s)+\sum_{j\notin I} A_j(s-1)
+ \ \ge\ \lceil ps/r\rceil+(r-1-p)\lceil(s-1)/r\rceil\ \ge\ \rho s.
+\end{equation}
+For $s=rq_0+j$, the last comparison is immediate for $j=0,1$.
+For $2\le j<r$ use $\lceil pj/r\rceil=j-\lfloor(r-p)j/r\rfloor
+\ge j-(r-p-1)$. By Corollary~\ref{cor:tail},
+$C(N)-C(u)\ge\rho(N-u)$, so $C(u)=\rho u$.
+
+Conversely, if $C(v)=\rho v$ but $B(v)>pv/r$, choose the last
+$0\le u<v$ with $B(u)=pu/r$. Then $P(s)>ps/r$
+through $v-u$. The joint count in \eqref{eq:jointtail} strictly
+exceeds $\rho s$ throughout that range, by integrality for $r\nmid s$
+and by the strict bound for $P$ when $r\mid s$.
+Apply Corollary~\ref{cor:tail} with $\alpha$ the least of these
+joint ratios capped at one. Then $\alpha>\rho$ and
+$C(v)-C(u)\ge\alpha(v-u)$, a contradiction.
+
+We may now truncate at the first positive equality $rb$ for $C$
+and relabel $b$ as $k$, $rb$ as $N$. We have reduced to
+\begin{equation}\label{eq:strict}
+ A_i(t)>t/r,\qquad C(t)>\rho t \quad(1\le t<N),\qquad
+ A_i(N)=k,\quad C(N)=(r-1)k.
+\end{equation}
+In particular the bounds at $N-1$ imply that $N$ belongs to none
+of these sets.
+
+\paragraph{Reflect the gaps.}
+Let
+\[
+ D=\{N-g:1\le g\le N,\ g\notin C\}.
+\]
+It contains zero, $D(N)=k-1$, and for $1\le t\le N-2$,
+\[
+ D(t)=t-(r-1)k+C(N-t-1)>(t-r+1)/r.
+\]
+No sum of one element from each of $D,A_1,\ldots,A_{r-1}$ equals $N$.
+Thus whenever $S$ is the sum of $D$ and all but one of the $A_i$,
+\begin{equation}\label{eq:cap}
+ S(N)\le (r-1)k-1.
+\end{equation}
+Indeed all $k+1$ numbers $N-a$ from the omitted set are distinct
+positive omissions.
+
+\section{Forcing the first interval}\label{sec:core}
+
+Call the $A_i$ ordinary sets. For any one of the $r$ sets $X$, put
+$n_X=X(N)$ and consider the bound
+\begin{equation}\label{eq:level}
+ X(t)\ge\min\left(t,n_X,\left\lceil(t+H)/r\right\rceil\right)
+ \qquad(1\le t\le N).
+\end{equation}
+We will prove for every integer $h\ge1$ that this holds with
+$H=h$ on the ordinary sets and $H=h-r+1$ on $D$.
+The case $h=1$ follows from \eqref{eq:strict} and the bound on $D(t)$
+above, using integrality. At $t=N-1,N$ all sets have reached
+their full counts. To advance $h$ by one, first raise $H$ by one
+on $D$, then on each ordinary set.
+
+Suppose an increase fails on $X$. There is an index $u$ such that
+\begin{equation}\label{eq:failure}
+ i=X(u)<\min(u,n_X),\qquad u=ri-H,\qquad l=n_X-i\ge1,
+\end{equation}
+where $H$ is the old value. This follows since the ceiling changes only
+at a multiple of $r$. Choose $S$ as in \eqref{eq:cap} containing $X$,
+which is possible since $r\ge3$. Denote the other $m=r-2$ sets in $S$
+by $Y_1,\ldots,Y_m$. We estimate $S$ on either side of $u$.
+
+\subsection{Through the failed index}
+
+The two steps have the following parameters. We use only the old
+ordinary bounds throughout.
+\[
+\begin{array}{c|c|c|c|c}
+ X & H & u & l & \text{values on the }Y_j\\ \hline
+ D & h-r+1 & ri+r-1-h & k-1-i & m\text{ copies of }h\\
+ A_a & h & ri-h & k-i & m-1\text{ copies of }h,\ h-r+2
+\end{array}
+\]
+For $t\le u$, no size cap $n_Z$ in \eqref{eq:level} lowers the
+real bound $(t+H_Z)/r$, for $Z$ among the summands of $S$.
+Indeed in the first row the ordinary bounds at $u$ are $i+(r-1)/r<k$.
+In the second row the ordinary bounds there are $i\le k-1$, and the
+bound for $D$ is $i-(r-2)/r\le k-1$.
+Let $B$ be the sum of the indicated levels, including that of $X$.
+It is $(r-1)(h-1)$ or $(r-1)h-r+2$, respectively, so $B\ge0$.
+The joint count at $t$ is at least
+\[
+ \min\bigl(t,\rho t+B/r\bigr).
+\]
+In fact if a bound is cut at $t$ that set alone suffices.
+Dividing by $t$ and applying Lemma~\ref{lem:joint} with
+$\alpha=\min(1,\rho+B/(ru))$ gives
+\[
+ S(u)\ge
+ \begin{cases}
+  \min\{u,(r-1)i+r-2\}&(X=D),\\
+  \min\{u,(r-1)i\}&(X\ \text{ordinary}).
+ \end{cases}
+\]
+Here the unrounded second entries were $(r-1)i+(r-2)(r-1)/r$
+and $(r-1)i-(r-2)/r$, respectively.
+Equivalently, on defining
+\begin{equation}\label{eq:e}
+ e=\begin{cases}\max(1,h-i)&(X=D),\\
+                 \max(0,h-i)&(X\ \text{ordinary}),\end{cases}
+ \qquad S(u)\ge(r-1)k-(r-1)l-e.
+\end{equation}
+
+\subsection{Past the failed index}
+
+Set
+\[
+ J=\lfloor re/(r-1)\rfloor=e+\lfloor e/(r-1)\rfloor,\qquad L=rl+J.
+\]
+We have $J\le h$. This is immediate if $e\le1$. Otherwise $e=h-i$
+and $u>i$ implies
+\begin{equation}\label{eq:eup}
+ e\le (r-2)(i+1)\quad(X=D),\qquad
+ e\le (r-2)i-1\quad(X\ \text{ordinary}).
+\end{equation}
+In either case $\lfloor e/(r-1)\rfloor\le i$.
+Thus $u+L\le N$, since $N-u$ is $rl+h+1$ or $rl+h$.
+Let $P=\{x-u:x\in X,\ x>u\}$. By \eqref{eq:level}
+and \eqref{eq:failure}, $P(s)\ge\min(l,\lceil s/r\rceil)$ for
+$1\le s\le L$. We claim
+\begin{equation}\label{eq:tail}
+ P(s)+\sum_{a=1}^m Y_a(s-1)\ge \rho s\qquad(1\le s\le L).
+\end{equation}
+
+\paragraph{The first $rl$ indices.}
+For $s=1$ use $P(1)=1$. For $2\le s\le rl$ every ordinary companion
+has $Y_a(s-1)\ge\lceil s/r\rceil$. If a companion is $D$,
+then $X$ is ordinary, $i\ge1$ and $k-1\ge l$. Writing $s=rq_0+j$
+with $0\le j<r$, this companion contributes at least $q_0$,
+and at least $q_0+1$ when $j=r-1$, by its level $h-r+2$.
+For $j=0$ this proves the claim. For $1\le j\le r-2$ we have
+at least $(r-1)q_0+r-2$ in total, and for $j=r-1$ at least
+$(r-1)(q_0+1)$, as required.
+
+\paragraph{The last $J$ indices.}
+Write $s=rl+j$, $1\le j\le J$. We have $P(s)=l$. The companions
+must supply a total of $ml+z$, where
+\[
+ z=\lceil\rho j\rceil,\qquad 1\le z\le e,\qquad z\le j.
+\]
+Let $d=1$ if $X=D$ and $d=0$ otherwise, and put
+\[
+ a=\lfloor(z-d)/m\rfloor,\qquad w=j-1+h.
+\]
+We have $z\le m(i+d)-1+d$, by \eqref{eq:eup} if $e>1$.
+For $e=1$ the same follows directly from $u>i$ when $d=0$,
+and from $m\ge1$ when $d=1$. Hence $a\le i+d-1$.
+
+We claim $w\ge ra$, strictly if there is any ordinary companion.
+For $a=0$ use $w\ge1$. Otherwise $h=e+i$ since $z\ge ma+d$
+and $e\ge z$ (in the $d=1$ case $z\ge2$).
+As $i\ge a+1-d$ we obtain
+\[
+ w\ge 2z+i-1\ge(2m+1)a+d\ge ra.
+\]
+Equality requires $m=1$ and $d=0$, when the only companion is $D$.
+
+It follows from \eqref{eq:level} that each ordinary companion has
+count at least $l+a+1$, and $D$ when present has count at least
+$l+a$ since $\lceil(w-m)/r\rceil\ge a$. The caps allow this because
+$k=l+i+d\ge l+a+1$ and $s-1-l\ge j+1\ge a+1$.
+The excess over $ml$ is at least $ma+m-1+d\ge z$.
+
+This proves \eqref{eq:tail}. By Corollary~\ref{cor:tail},
+\[
+ S(N)-S(u)\ge (P+Y_1+\cdots+Y_m)(L)
+ \ge \lceil\rho L\rceil=(r-1)l+e.
+\]
+The last equality uses $e-\rho<\rho J\le e$.
+Together with \eqref{eq:e} this contradicts \eqref{eq:cap}.
+Both increases are therefore valid. Taking $h$ arbitrarily large
+in \eqref{eq:level} forces each ordinary set to equal $[0,k]$.
+This proves Theorem~\ref{th:prefix} after undoing the truncation.
+\hfill$\square$
+
+\section{Products of units}
+
+\begin{proof}[Proof of Theorem~\ref{th:units}]
+Write $U_i=\langle P_i\rangle=K+V_i$. For a nonzero truncated
+series $f$, let $\nu(f)$ be its least exponent with nonzero
+coefficient. The set of orders of a subspace consists of the
+pivot positions in coefficient elimination from low to high.
+In particular its cardinality is the dimension, and cutting off
+after degree $t$ retains exactly the orders at most $t$.
+
+Let $A_i$ be the set of orders of $U_i$. It contains zero and
+$A_i(N)=k$. Modulo $T^{t+1}$, the image of $P_i$ has cardinality
+$q^{A_i(t)}$. Thus products of $r$ entries of $P_i$ take at most
+$q^{rA_i(t)+N-t}$ values. By Cauchy--Schwarz,
+\[
+ E_r(P_i)\ge q^{2rk-rA_i(t)-N+t}=q^{N+t-rA_i(t)}.
+\]
+The strict energy hypothesis gives \eqref{eq:prefix} by integrality.
+
+By multilinearity $W=\langle U_1\cdots U_{r-1}\rangle$.
+Its order set contains $C\cap[0,N]$ since lowest exponents add
+through the truncation. Thus $C(N)\le(r-1)k$.
+By Theorem~\ref{th:prefix}, equality holds and there is no space
+for any extra orders in $W$. Through degree $rb$ the orders of
+$U_i$ and $W$ are therefore $[0,b]$ and $[0,(r-1)b]$, respectively.
+
+More generally for any $I$ as in Theorem~\ref{th:prefix} let
+$W_I=\langle\prod_{i\in I}U_i\rangle$. Its order set contains the
+truncated partial sum $B$ of the $A_i$. Adding the remaining order
+sets to the orders of $W_I$ gives only orders of $W$ through $N$.
+The enlargement allowed in Section~\ref{sec:reduce} thus shows that
+$W_I$ has exactly $|I|k+1$ orders. They are precisely the elements
+of $B$ through $N$.
+
+\paragraph{Common translates.}
+We now work modulo $T^{rb+1}$, writing $U_i,P_i$ also for the
+images. Let $\pi$ denote further reduction modulo $T^{(r-1)b+1}$.
+For $i\ne j$ the pair span $W_{\{i,j\}}$ has orders exactly $[0,2b]$,
+so $\pi$ is injective on it. Choose $u_i\in U_i$ and $u_j\in U_j$
+of order $b$, each with leading coefficient one. Both $u_i U_j$
+and $u_j U_i$ have dimension $b+1$, since multiplication shifts
+all orders up by $b$ with $2b\le rb$. Both are contained in the
+subspace of the pair span of order at least $b$ (including zero),
+itself of dimension $b+1$. Thus they agree. Dividing by $T^b$ gives
+\[
+ (u_i/T^b)\pi U_j=(u_j/T^b)\pi U_i.
+\]
+The two multipliers have constant coefficient one. Restricting to
+that coefficient gives $\pi P_i=w\pi P_j$ for a unit $w$.
+Since $1\in P_j$, choose $v\in P_i$ with $\pi v=w$.
+Both $P_i$ and $vP_j$ lie in the pair span and have the same image
+under $\pi$. Hence $P_i=vP_j$ already modulo $T^{rb+1}$.
+
+\paragraph{Polynomial form.}
+Take $U=U_1$. Its square span $L=\langle UU\rangle$ has orders
+$[0,2b]$, being a unit multiple of a pair span. Choose $f,g\in U$
+of orders $b-1,b$, respectively. The space $fU+gU$ lies in the
+part of $L$ of order at least $b-1$ and hence has dimension at
+most $b+2$. Divide by $T^{b-1}$, reduce by $\pi$ and divide by the
+unit $f/T^{b-1}$. With $V=\pi U$ and $x=(g/T^{b-1})/(f/T^{b-1})$
+at that precision, this gives
+\[
+ \dim(V+xV)\le b+2,\qquad \nu(x)=1,\qquad \dim V=b+1.
+\]
+In $V$ require successively that $xc,\ldots,x^bc$ also lie in $V$.
+At each step at most one linear condition is imposed, since on
+the previous solution space the next power times $c$ lies in $xV$,
+and $(V+xV)/V$ has dimension at most one. Choose a nonzero solution
+$c$. Since $\nu(c)\le b$ and $2b\le(r-1)b$, $x^bc\ne0$.
+Its order is at most $b$ because it lies in $V$, so $\nu(c)=0$.
+Normalize $c$ to have constant term one. Then $c,xc,\ldots,x^bc$
+form a basis by their distinct orders.
+
+Lift these elements to $v_0,\ldots,v_b\in U$. We have
+$v_0v_{j+1}=v_1v_j$ for $0\le j<b$ because these identities hold
+after $\pi$, which is injective on $L$. Hence with $y=v_1/v_0$
+we obtain $v_j=v_0 y^j$. Restricting to constant term one proves
+the asserted form \eqref{eq:model}.
+
+\paragraph{Counting products.}
+The powers $1,y,\ldots,y^{rb}$ are independent. After removing the
+fixed multipliers, we can count ordinary polynomial products of $r-1$
+factors of degree at most $b$ with constant term one. Reversal
+$f(Y)\mapsto Y^b f(1/Y)$ identifies these with products of monic
+degree-$b$ polynomials, with reversal parameter $(r-1)b$ on the
+output. There are exactly $M_q(r-1,b)$ projected products.
+Each has at most $q^{(r-1)(k-b)}$ lifts in $W$ by the order count.
+Multiplication by $|X|\le q^k$ gives the first inequality of
+\eqref{eq:loss}. Counting multisets gives the second.
+\end{proof}
+
+\section{Quantitative consequences}
+
+\paragraph{Coverage.}
+Let $\delta=1-(1+\log\log 2)/\log 2$. With $m=r-1\ge2$,
+grouping the factors in pairs gives
+\[
+ \frac{M_q(m,b)}{q^{mb}}
+ \le \left(\frac{M_q(2,b)}{q^{2b}}\right)^{\lfloor m/2\rfloor}
+ \ll_r \left(\frac{1}{b^\delta(1+\log b)^{3/2}}\right)^{\lfloor m/2\rfloor}.
+\]
+The last step uses Meisner's polynomial multiplication table
+estimate \cite[Theorem 1.1]{meisner}. In particular the coverage
+fraction tends to zero if the first equality index tends to infinity
+at fixed $r$. The elementary bounds in Theorem~\ref{th:units} are
+independent of this estimate.
+
+\paragraph{Energy.}
+Let $H_r(b)$ be the number of $r$ by $r$ nonnegative integer
+matrices with every row sum and column sum equal to $b$.
+
+\begin{proposition}\label{pr:energy}
+For each $P_i$ in Theorem~\ref{th:units},
+\begin{equation}\label{eq:energy}
+ \frac{E_r(P_i)}{q^{rk}}\ge
+ \frac{E_r(\mathcal P_b(T))}{q^{rb}}
+ \ge \left(1-\binom r2^2/q\right)H_r(b).
+\end{equation}
+Here the model is taken modulo $T^{rb+1}$, its normalized
+energy is at most $H_r(b)$, and $H_r(b)\asymp_r (b+1)^{(r-1)^2}$.
+\end{proposition}
+
+\begin{proof}
+Each projected input has $q^{k-b}$ lifts and each projected output
+has at most $q^{r(k-b)}$ lifts. Cauchy--Schwarz on the output fibres
+proves the first inequality because multiplication by a fixed unit
+and substitution $T\mapsto y$ preserve energy in the quotient.
+
+For completeness we give the matrix count, following the polynomial
+gcd matrix method in \cite[Section 5]{magic}. Reversal now with $r$
+factors identifies the model energy with the number of pairs of
+lists of monic degree-$b$ polynomials having equal products.
+Each such pair is obtained by taking the row and column products
+of a matrix of monic polynomials. Indeed, distribute the copies of
+each irreducible among the cells with the given row and column
+multiplicities, which have the same total. Each matrix of degrees
+is counted by $H_r(b)$ and allows $q^{rb}$ fillings. This gives
+the upper bound.
+
+For the lower bound, retain fillings $(F_{ij})$ with
+$\gcd(F_{ik},F_{\ell j})=1$ whenever $i<\ell$ and $j<k$.
+Such a filling is uniquely recoverable from the two lists. In row
+order, after removing all earlier cells, the gcd of the remaining
+row and column products at $(i,j)$ is precisely $F_{ij}$ by the
+indicated coprimalities. For two independent random monic
+polynomials of fixed positive degrees $a,c$ the probability of
+nontrivial gcd is $1/q$. Indeed, if $L(a,c)$ counts coprime pairs,
+partitioning by the degree of the monic gcd gives
+\[
+ q^{a+c}=\sum_{d=0}^{\min(a,c)} q^d L(a-d,c-d).
+\]
+Subtract $q$ times the same identity for $a-1,c-1$. Degree-zero
+entries introduce no failure. A union bound over the $\binom r2^2$
+crossings proves the lower bound in \eqref{eq:energy}.
+
+Finally the upper left $(r-1)$ by $(r-1)$ block determines the
+matrix. For a lower bound start with $s=\lfloor b/r\rfloor$ in
+each cell and add $b-rs$ to the diagonal. Independently increase
+each cell of this block by any integer from $0$ to
+$\lfloor s/(r-1)\rfloor$. Subtract the corresponding row and column
+increments along the last column and row and add the total increment
+to the bottom right cell. All entries stay nonnegative.
+\end{proof}
+
+For a bound $E_r(P_i)\le C q^{rk}$ at fixed $r$, the first
+equality parameter $b$ is therefore $O_r(C^{1/(r-1)^2})$ for
+$q\ge 2\binom r2^2$.
+
+\paragraph{Sharpness at a first equality with $b=k$.}
+Use $P_i=\mathcal P_b(T)$ for all $i$. The span condition follows
+by ordinary multiplication and $b=k$ is the first equality parameter
+by the orders $[0,k]$. The energy assumption holds for $q>H_r(b)$.
+With $X$ the group of units of constant coefficient one having
+all coefficients of degrees $1,\ldots,(r-1)b$ zero, distinct positive
+products have disjoint $X$-translates, giving equality in the first
+bound of \eqref{eq:loss}. This choice of $X$ has high energy.
+
+Instead let $X=\mathcal P_b(T)^{-1}$, of the same low energy as the
+other factors. In the monic notation take a numerator counted by
+$M_q(r-1,b)$ and any monic degree-$b$ denominator. Coprime pairs
+give distinct targets, since cross products of $r$ factors are
+compared exactly after reversal. Among \emph{all} monic pairs of
+those degrees, just $q^{rb-1}$ fail coprimality. Thus the loss from
+the first upper bound of \eqref{eq:loss} is at most $1/q$ in
+coverage fraction.
+
+\section{Successive equality indices}\label{sec:next}
+
+There is more rigidity when the next equality follows quickly.
+We first return to the integer setting of Theorem~\ref{th:prefix}.
+
+\begin{proposition}\label{pr:spacing}
+Two positive equality indices $ra<r(a+c)$ have $c\ge b$.
+If $c=b$, then each $A_i$ in $(ra,r(a+b)]$ consists exactly
+of $ra+[1,b]$.
+\end{proposition}
+\begin{proof}
+Suppose $c\le b$. Subtract $ra$ from the $c$ entries of an $A_i$
+in the interval and denote the results by $d_1<\cdots<d_c$.
+The prefix bound gives $d_j\le r(j-1)+1$.
+Adding the initial intervals of the other $r-2$ sets, we see that
+\[
+ [1,rc]\cap\bigcup_{j=1}^c [d_j,d_j+(r-2)b]
+\]
+has at most $(r-1)c$ entries by the two equalities for $C$.
+Shorten the added interval to $[0,L]$ with $L=(r-2)c$.
+If the resulting intervals break into separate components after
+$d_j$ for some $j<c$, then at least $j+L$ entries from the
+first $j$ intervals survive before the break. The next interval
+contributes at least $\min(L+1,r(c-j))>c-j$, a contradiction.
+Otherwise the union runs from $1$ to $d_c+L$ before clipping.
+This forces $d_c=c$ and hence $d_j=j$ throughout. Restoring
+the original length now forces $b=c$.
+\end{proof}
+
+From now on use Theorem~\ref{th:units} and the sets of orders
+from its proof. Put $u=rb$. If $k>b$ we necessarily have $k\ge2b$.
+If $2u$ is an equality index, the next proposition identifies all
+the factors through degree $2u$ up to translation.
+
+\begin{proposition}\label{pr:double}
+Suppose $2u$ is an equality index. Modulo $T^{2u+1}$, the $P_i$
+are translates of one another. After translations that retain $1$
+in each factor, they have common projection $\mathcal P_b(y)$
+through degree $u$. Each fibre above this projection is a coset of
+the same additive subspace
+\begin{equation}\label{eq:fibre}
+ T^{u+1} h\, K[y]_{<b},
+\end{equation}
+where $h$ is a unit and the subscript restricts the degree in $y$.
+\end{proposition}
+\begin{proof}
+Use Theorem~\ref{th:units}. Divide each factor by a lift from
+that factor of its translating unit, which is possible since
+$1\in\mathcal P_b(y)$. The resulting affine spaces contain one,
+and valuations of all linear product spans are unchanged.
+Fix a lift of the common parameter $y$ of order one.
+
+After division by $T^{u+1}$ let $H_i$ denote the high part of $U_i$,
+that is, the subspace given by the kernel of projection through degree
+$u$. Thus $H_i$ lies in $K[T]/(T^u)$, has orders $[0,b-1]$ by
+Proposition~\ref{pr:spacing}, and has dimension $b$.
+For $i\ne j$ let $L_{ij}$ be the analogous high part of the pair
+span. It has dimension $2b$ by the equality of partial sums
+at $u$ and $2u$. Since the low parts are the full spaces of
+polynomials through degree $b$, we have
+\[
+ H_i+yH_i+\cdots+y^b H_i\subseteq L_{ij}.
+\]
+Each successive addition increases dimension. Otherwise the space
+already obtained would be invariant under multiplication by $y$.
+Containing a unit, it would have dimension $u>2b$.
+Thus $\dim(H_i+yH_i)=b+1$. As in Section~5, requiring
+$h,yh,\ldots,y^{b-1}h\in H_i$ leaves a nonzero solution $h$
+which has order zero. It follows that
+\[
+ H_i=h K[y]_{<b},\qquad L_{ij}=h K[y]_{<2b}.
+\]
+Both $H_j$ and $y^bH_j$ lie in $L_{ij}$. Since $3b-1<u$,
+comparison of degrees after division by $h$ gives $H_j=H_i$.
+This proves \eqref{eq:fibre} for all the factors using one fixed $i$.
+
+For the full translation claim, lift $y^p$ to $f_{i,p}\in U_i$ for
+$0\le p\le b$, with $f_{i,0}=1$. Set
+$D_p=(f_{i,p}-f_{j,p})/(T^{u+1}h)$ in $K[T]/(T^u)$.
+These are polynomials in $y$ of degree less than $2b$ since both
+entries lie in the pair span. Subtracting the two cross products
+$f_{i,b}f_{j,p}$ and $f_{j,b}f_{i,p}$ shows that
+\[
+ y^p D_b-y^b D_p\in K[y]_{<2b}.
+\]
+Again there is no truncation of the displayed polynomials.
+Write $D_b=y^b E+E_0$ with $\deg E,\deg E_0<b$.
+Then $D_p-y^p E$ has degree less than $b$ for every $p$.
+Consequently multiplication by $1+T^{u+1}hE$ carries $U_j$
+onto $U_i$, since it identifies the chosen lifts up to the
+common high subspace and acts trivially on that subspace.
+It also preserves constant terms.
+\end{proof}
+
+\begin{corollary}\label{cor:triple}
+If $2u$ is an equality index and $k>2b$, then $k\ge3b$ and for
+each $i$,
+\[
+ A_i(t)\ge t-2u+1\qquad (2u\le t\le \min(N,3u+1)).
+\]
+In particular $u,2u,3u$ cannot all be equality indices under
+the energy hypothesis.
+\end{corollary}
+\begin{proof}
+The spacing follows from Proposition~\ref{pr:spacing} using $N$.
+Fix one $P_i$. Restrict the $r$ entries to have a common projection
+through degree $u$. For each of the $q^b$ choices write them as
+$f+z_j$, where $f$ is a fixed lift and the $z_j$ range over the
+subspace of differences of order at least $u+1$, of dimension $k-b$.
+Modulo $T^{t+1}$ the product is
+\[
+ f^r+f^{r-1}\sum_j z_j+f^{r-2}\sum_{a<c}z_a z_c .
+\]
+The linear term takes at most $q^{A_i(t)-b}$ values. Each quadratic
+product depends only on the two differences through degree $2u$,
+since the other factor has order at least $u+1$.
+By \eqref{eq:fibre} their span has dimension at most $2b-1$.
+The unit translation used in that proposition merely changes the
+common multiplier for the differences, so the same bound applies
+in the original space. There are at most $q^{N-t}$ choices left
+for the output. Cauchy--Schwarz for the restricted tuples gives
+\[
+ E_r(P_i)\ge
+ \frac{(q^{b+r(k-b)})^2}{q^{b+A_i(t)-b+2b-1+N-t}}
+ =q^{N+t-2u+1-A_i(t)}.
+\]
+Use the strict energy inequality and integrality. At $t=3u$ this
+requires $A_i(3u)\ge rb+1>3b$.
+\end{proof}
+
+\section{Sharpness with two equal intervals}
+
+\begin{proposition}\label{pr:twoint}
+Let $k=2b$ in Theorem~\ref{th:units} with $b$ the first equality
+parameter. For $X=P_1^{-1}$, the coverage fraction is
+\[
+ \frac{M_q(r-1,b)}{q^{(r-1)b}}+O(1/q).
+\]
+For every fixed $r,b$ such examples exist for all sufficiently large $q$.
+\end{proposition}
+\begin{proof}
+Normalize the factors as in Proposition~\ref{pr:double}, which
+only translates the whole product. First project through degree $u$.
+Use monic notation for the numerator and denominator of degrees
+$(r-1)b$ and $b$. Retain pairs for which the full product is
+squarefree and has nonzero constant term. At most $O(q^{rb-1})$
+pairs are excluded even among all monic pairs of these degrees.
+Indeed non-coprimality was counted in Section~6, a zero constant
+term costs probability $1/q$ per polynomial, and divisibility by
+the square of some monic irreducible costs at most
+$\sum_{d\ge1} q^d q^{-2d}=1/(q-1)$ per polynomial.
+The retained pairs give distinct low targets by exact cross
+multiplication.
+
+Choose one numerator factorization for each retained pair.
+Before reversal let $f_1,\ldots,f_r$ denote the constant-one
+polynomials of degree $b$ in $y$, including the denominator.
+They have full degree and are pairwise coprime. Vary the lifts by
+$T^{u+1}h g_j$ with $\deg g_j<b$ as in \eqref{eq:fibre}.
+Because products of two such variations vanish, the change in
+the high output after removing a fixed unit and $T^{u+1}$ is
+\[
+ \sum_{j=1}^r \epsilon_j g_j\prod_{a\ne j} f_a
+ \pmod{T^u},
+\]
+where the denominator has sign $-1$ and the other signs are $1$.
+This follows by expanding the quotient, with the squared low
+denominator absorbed in the unit. The displayed polynomial has
+degree below $u$ in $y$. Reduction modulo each $f_j$ shows that
+the kernel is zero. Hence the map is onto by dimension, giving
+$q^u$ lifts per low target. This proves the claimed coverage
+using \eqref{eq:loss} for the upper bound.
+
+For existence take every $P_i$ equal to
+\[
+ P=\mathcal P_b(T)+T^{u+1} K[T]_{<b}.
+\]
+It has first equality at $u$ by its orders. The span of positive
+products has dimension at most $2(r-1)b+1$, by the degree
+bounds in the two intervals and the vanishing of products
+of high parts. It remains to show $E_r(P)\ll_{r,b}q^{2u}$.
+For an $r$-tuple write the low inputs as $f_j$ and high variations
+as $T^{u+1}g_j$. After reversal, the output consists of
+\[
+ F=\prod_{j=1}^r F_j,\qquad
+ \sum_{j=1}^r G_j\prod_{a\ne j} F_a,\qquad
+ F_j(Y)=Y^b f_j(1/Y),\quad G_j(Y)=Y^{b-1}g_j(1/Y).
+\]
+Indeed the unreversed high polynomial has degree at most $u-1$
+and its reversal uses parameter $u-1$. Each monic $F$ of degree
+$u$ has at most $r^u$ ordered factorizations by assigning its
+irreducible factors with multiplicity. For a fixed factorization,
+the map of the $G_j$ in the second coordinate has rank at least
+$d=\deg \operatorname{rad} F$, where the radical is the product
+of the distinct monic irreducibles. After division by $F$ its
+image contains $H/Q$ for every irreducible divisor $Q\mid F$
+and every $\deg H<\deg Q$, by using one slot divisible by $Q$.
+These spaces form a direct sum by coprimality. Thus for two
+fixed factorizations there are at most $q^{2u-d}$ pairs of high
+lists with matching outputs. There are $O_u(q^d)$ possible $F$
+with this radical degree, since one chooses the radical and then
+bounded exponents. Summing proves the energy bound, hence the
+strict hypothesis for sufficiently large $q$.
+\end{proof}
+
+\section{Examples with first equality parameter one}
+
+The leading constant in \eqref{eq:loss} is attained asymptotically
+already for $k=1$ and also for $k=2$, with low energy on every
+factor including $X$. To see this, take
+\[
+ P_i=P=\{1+T a(T^r): a\in K[Z],\ \deg a<k\},\qquad X=P^{-1},
+\]
+where the zero polynomial is allowed. The positive product has
+nonconstant coefficients supported on the exponents
+$j+rs$ with $1\le j\le r-1$ and $0\le s<k$, so the span condition holds.
+The coefficients of a product of $r$ entries, read at exponents
+$j+rs$ with $1\le j\le r$, $0\le s<k$, record the elementary symmetric
+polynomials of their parameters in $K[Z]/(Z^k)$.
+
+For $k=1$ this gives $E_r(P)\le r!q^r$ by unique factorization.
+For $k=2$, first fix the constant parameters $a_j(0)=c_j$
+of both tuples. The two multisets of $c_j$ must agree.
+If there are $d$ distinct values, there are $O_r(q^d)$ such
+pairs of constant lists. Writing $a_j=c_j+Zb_j$, the coefficients
+linear in $Z$ of the monic product polynomial in a variable $Y$ are
+encoded by
+\[
+ -\sum_{j=1}^r b_j\prod_{i\ne j}(Y-c_i).
+\]
+The rank of this map is $d$ because the distinct displayed
+products are independent, as seen by dividing by
+$\prod_i(Y-c_i)$ and comparing simple poles. The equation for
+the two lists therefore has $q^{2r-d}$ solutions in the $b_j$.
+Summing gives $E_r(P)=O_r(q^{2r})$. In either case inversion
+preserves the energy and the required strict inequality holds
+for sufficiently large $q$.
+
+To count outputs, choose the parameter in the denominator
+and the unordered $r-1$ numerator parameters with all $r$ constants
+pairwise distinct. These choices give distinct products.
+Indeed, cross multiplication gives equal products of $r$ factors.
+Modulo $Z$, equality of the two multisets forces the denominator
+constants to agree and then the unordered numerator constants
+to agree. For $k=2$ the same rank calculation with $d=r$ forces
+the corresponding linear coefficients to agree as well. This gives
+\[
+ \frac{q(q-1)\cdots(q-r+1)}{(r-1)!}\,q^{(k-1)r}
+\]
+targets. In these examples $b=1$. The inverse factor can be
+recovered on the targets just counted.
+
+\paragraph{Why the example stops at two.}
+For $k\ge3$ restrict the $r$-tuples to those with all $a_j(0)=c$
+for some common $c$. This leaves $q^{1+r(k-1)}$ tuples.
+For each fixed $c$, the coefficient of $(Y-c)^{r-j}$ in the monic
+product polynomial belongs to the ideal $(Z^j)$ of codimension
+$\min(j,k)$, since each $a_i-c$ belongs to $(Z)$. Thus there
+are at most $q^{1+\sum_{j=1}^r\max(k-j,0)}$ outputs.
+Cauchy--Schwarz gives
+\[
+ E_r(P)\ge q^{rk+1-2r+\sum_{j=1}^r\min(j,k)}
+ \ge q^{rk+r-2}\ge q^{N+1}.
+\]
+This violates the strict energy condition for this particular
+example, leaving open other choices of spaces and unions of tests.
+
+\section{Verification}
+
+The program \emph{check\_units.py} enumerates finite prefix problems
+and checks the numerical inequalities of the induction and examples
+in truncated rings. Some examples fail the energy hypothesis and
+are included as controls. The proofs do not use the computed data. OpenAI Codex (GPT-6) was used for research, writing,
+tests and separate adversarial checks. No human peer review or
+formal verification is asserted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{davis}
+OpenAI Codex and C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/}{Energy and coverage in Erd\H os's square-mean basis problem},
+online research note, December 2026.
+
+\bibitem{ruzsa}
+I. Z. Ruzsa,
+\href{https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Additive-Combinatorics.pdf\#page=77}{Sumsets and structure},
+Chapter 4, Section 3, pp.~72--74.
+
+\bibitem{dyson}
+M. B. Nathanson,
+\href{https://arxiv.org/pdf/2407.12253\#page=5}{Additive number theory
+and the Dyson transform}, arXiv:2407.12253v4, 2024.
+
+\bibitem{meisner}
+P. Meisner,
+\href{https://arxiv.org/pdf/1804.08483\#page=2}{Erd\H os' multiplication
+table problem for function fields and symmetric groups},
+arXiv:1804.08483v2, 2018.
+
+\bibitem{magic}
+O. Gorodetsky,
+\href{https://arxiv.org/pdf/2102.11966\#page=8}{Magic squares,
+the symmetric group and M\"obius randomness}, arXiv:2102.11966v4, 2024.
+\end{thebibliography}
+\end{document}
