@@ -4,7 +4,20 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. This note gives a quantitative obstruction to one construction in order three.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The independent note below gives necessary conditions for all orders.
+
+## Rational recovery in all orders
+
+[Read the independent note](recovery.pdf) · [LaTeX source](recovery.tex) · [Finite checks](check_recovery.py) · [Expected output](recovery-checks.json)
+
+Suppose a basis meets the requested mean-square bound. For a prime $p>r$, give a rule the $r$ base-$p$ digits of a target below $p^r$. Each output coordinate is a quotient of polynomials of total degrees at most $D$, chosen in advance. Success means that the rule gives the actual digit vectors of summands in **some** representation.
+
+* For $r\ge3$, a rule giving **two** summands of the same representation succeeds on at most $O_{A,r}(D^{1-\gamma}p^{r-\gamma})$ targets, where $\gamma=1/((r-1)(2r-1)+1)$. In order three this saves a factor $p^{1/11}$ for a fixed degree.
+* For **one** summand the same bound holds below degree $r^2$. If the number of successes exceeds the uniform bound, the image of the rule must lie on an affine moment curve. For every order admitting such a basis there is a basis and a sequence of primes realizing a positive proportion at degree $r^2$.
+* Sections 2–5 treat polynomial tests and linear systems with separate labels, including the distinction between recovering a label and recovering the actual digits. These tests allow any fixed number of digits.
+* Section 6 classifies exact rational recovery of one summand on products of nondegenerate irreducible algebraic sets in $r$ dimensions. In characteristic zero or for the indicated small degrees in positive characteristic, the other $r-1$ sets must be translates of a common curve. A generic fibre has $(r-1)!$ ordered points. Section 7 proves the bound by partitioning the digit set and controlling the energy of the parts contained in hyperplanes.
+
+A basis need not come with rational rules. These restrictions leave the unrestricted existence question open.
 
 ## Extension to independent transformations
 
@@ -92,13 +105,24 @@ For the four exceptional repeated weights, this command compares every $e$ and e
 
 The separate three-direction histograms enumerate all triples for a single example at each prime. They are diagnostic only. The same limitation on field sizes applies here.
 
-Compile both manuscripts with Tectonic.
+### Checks for rational recovery
+
+Run the following command to reproduce [recovery-checks.json](recovery-checks.json).
+
+```sh
+python check_recovery.py
+```
+
+The program checks 48 grids by exact finite-field elimination, 423,786 tuples in carry calculations, 152,222 ordered signed tuples, 1,744 targets in seven integer blocks, and 37,987 choices of a parameter and a multiset in the common-curve formula. It also checks two sample matrices for possible lower-degree formulas for a last coordinate. The ranges and the ranks are recorded in the JSON file. None of these counts is used as a proof of an asymptotic statement.
+
+Compile the manuscripts with Tectonic.
 
 ```sh
 tectonic -X compile paper.tex
 tectonic -X compile supplement.tex
+tectonic -X compile recovery.tex
 ```
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared both manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement is a later extension for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and independent note are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.

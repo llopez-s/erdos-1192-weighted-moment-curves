@@ -1,0 +1,1053 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Low-degree recovery of summands in an additive basis},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Low-degree recovery of summands\\in an additive basis}}
+\author{Lidia L\'opez Sanz\thanks{OpenAI Codex (GPT-6) developed the argument,
+prepared the manuscript and ran the finite checks.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose an additive basis of order $r$ has bounded mean square
+of its ordered representation counts. Given the $r$ base-$p$
+digits of a target, can a rational formula output the digits
+of two terms of a representation? For $r\ge3$ any fixed degree
+allows success on only a power-saving fraction of targets.
+For one term the threshold degree for actual digits is $r^2$. The proof classifies
+rational recovery of one summand on products of nondegenerate
+algebraic sets and forces the other summands onto translates of a common
+moment curve.
+For any fixed number of digits we also give bounds for polynomial
+tests and for linear systems of arbitrary size with unknowns
+attached separately to the summands. We construct examples
+showing sharpness of the degree thresholds for the stated tests with $r$
+digits along a sequence of primes, conditionally on existence of
+such a basis in the given order.
+These are necessary conditions for Erd\H os problem 1192.
+Existence in the unresolved orders is left open.
+\end{abstract}
+
+\section{The restrictions on recovering a summand}
+
+For $A\subseteq\mathbb Z_{\ge0}$ and $r\ge2$ let $f_r(t)$
+count ordered $r$-tuples in $A^r$ summing to $t$, with repetitions.
+The question of Erd\H os \cite[p.~99, (10)]{Erdos}, in the
+asymptotic formulation \cite{Bloom}, asks for each $r$ whether
+one can have
+\begin{equation}\label{eq:basis}
+ f_r(t)>0\quad(t\text{ sufficiently large}),\qquad
+ \sum_{0\le t\le X}f_r(t)^2=O(X).
+\end{equation}
+Ruzsa proved existence for $r=2$ \cite{Ruzsa}. For the general
+question one approach is to construct a finite family by giving
+explicit rules for representing targets. This note studies a
+limitation of that approach. It uses no hypothesis about an
+algebraic parametrization of $A$.
+
+Fix the number of digits $n\ge1$. For a prime $p>r$ put
+$V=\F_p^n$, write $[t]$ for the base-$p$ digit vector of
+$0\le t<p^n$ starting with the least significant digit, and put
+$A_p=A\cap[0,p^n)$. All polynomial degrees below are \emph{total} degrees unless
+a block of variables is specified. The polynomials used with
+base-$p$ digits are over $\F_p$.
+Functions and systems may be chosen anew for each $p$ and each $A$,
+but are fixed before the choice of target.
+
+\begin{theorem}\label{th:integer}
+Assume \eqref{eq:basis}. The following bounds count targets
+$0\le t<p^n$ admitting \emph{at least one} ordered representation
+$t=a_1+\cdots+a_r$ satisfying the indicated test.
+\begin{enumerate}[label=(\roman*)]
+\item To every $a\in A_p$ attach an arbitrary nonzero polynomial
+$F_a$ on $V$ of degree at most $r-1$. The number of targets
+with $F_{a_1}([t])=0$ is
+\[
+ O_{A,r,n}\bigl(p^{n-\alpha}\bigr),
+ \qquad \alpha=\frac1{r\,2^{r-1}} .
+\]
+\item Let $U_1,\ldots,U_r,W$ be any finite-dimensional vector
+spaces over $\F_p$. Choose maps $u_i:A_p\to U_i$ with $u_1$
+injective. Use a linear system in unknowns $z_i\in U_i$,
+\begin{equation}\label{eq:system}
+ \sum_{i=1}^r M_i(P)z_i=b(P),\qquad P=[t].
+\end{equation}
+Entries of $M_i:V\to\operatorname{Hom}(U_i,W)$ are polynomials
+of degree at most $r-2$, entries of $b:V\to W$ of degree at most
+$r$. A test succeeds if $z_i=u_i(a_i)$ solves the system and
+\emph{all} its linear solutions have the same $z_1$.
+The number of targets passing this test is
+\[
+ O_{A,r,n}\bigl(p^{n-\beta}\bigr),
+ \qquad \beta=\frac1{2r(n+1)^{r-1}} .
+\]
+The bound is independent of the dimensions of the unknowns and
+the number of equations.
+\end{enumerate}
+\end{theorem}
+
+For example, part (i) applies to a formula $N(P)/D(P)$ intended
+to give an injective scalar label of $a_1$, when the degrees are
+at most $r-1$. For vector labels use one nontrivial component
+equation after clearing denominators. A constant formula needs
+a separate elementary bound, given below. Part (ii) lets one
+recover several labels jointly by elimination. The other blocks
+need not be uniquely determined, but each block in the exhibited
+solution must depend only on its own summand. In particular this
+does not bound computations with arbitrary intermediate variables.
+
+By a union bound, a list of rules of one type covering a positive
+fraction of the targets must have size $\gg p^\alpha$ or
+$\gg p^\beta$, respectively. Which rule to use, which representation
+to use and which summand to seek may depend on the target.
+Permuting the summands costs at most a constant factor.
+
+We next ask for the \emph{actual digits} of a summand, allowing
+degrees above $r-1$. A rational rule has one fraction of polynomials
+per output coordinate, all given in advance. Each numerator and
+each denominator has total degree at most $D$, and all denominators
+must be nonzero at success. For $n=r$ we obtain the following
+stronger restrictions.
+
+\begin{theorem}\label{th:pair}
+Assume \eqref{eq:basis}, use $n=r$ digits and write
+$\gamma=1/((r-1)(2r-1)+1)$. For each of the following tasks a rational
+rule succeeds on at most
+\begin{equation}\label{eq:power}
+ O_{A,r}\left(D^{1-\gamma} p^{r-\gamma}\right)
+\end{equation}
+targets $0\le t<p^r$, for $D\ge1$.
+\begin{enumerate}[label=(\roman*)]
+\item Output $[a_1]$ in some representation of $t$, if $D<r^2$.
+\item Output $([a_1],[a_2])$ in the \emph{same} representation
+of $t$, if $r\ge3$. There is no upper restriction on $D$.
+\end{enumerate}
+There is a constant $C_{A,r}$ such that, for every prime $p>r$,
+every $D\ge1$ and every single-output rule, if the number of
+successes exceeds $C_{A,r}D^{1-\gamma} p^{r-\gamma}$, then the
+image of that rule lies on an invertible affine image
+of the curve $(s,s^2,\ldots,s^r)$ over $\overline{\F}_p$.
+Here the image means the values where all fractions are defined.
+\end{theorem}
+
+For example, even a list of $o(p^\gamma)$ rules of bounded degree
+cannot select two summands on a positive proportion in order three
+or higher. For $r=3$ the bound is $O_A(D^{10/11}p^{3-1/11})$.
+A single summand at degree $r^2$ is possible on a
+positive proportion along a sequence of primes whenever the basis
+condition can be met, as shown below. In Proposition~\ref{pr:blocks} we use injective vector labels,
+which can be easier to recover than actual digits.
+
+The proof of Theorem~\ref{th:pair} has two parts. First we study
+an exact identity on a product of algebraic varieties. Recovering a
+summand makes translates of a hypersurface form a pencil. The
+logarithm of translation then forces the remaining summands onto
+translates of a common moment curve. Interchanging their parameters
+leaves the sum fixed. Second,
+we pass from a positive density of successful tests to such a
+product by repeated intersections with hypersurfaces.
+
+The digit reduction is related to the prefix arguments in
+\cite{Dot,affine}. Necessary conditions involving the number of
+occupied residue classes are studied in \cite{IS}. Here we count
+tuples that satisfy polynomial constraints on their sum.
+
+\section{Spread and polynomial tests}
+
+For a finitely supported distribution $\mu$ on a nonzero
+finite-dimensional vector space, let $\lambda(\mu)$ be the largest mass of an affine hyperplane.
+We start with a finite observation. If $B$ is a nonempty finite
+subset of $V$ and $E_r(B)$ counts equal sums of two ordered
+$r$-tuples in $B^r$, the uniform distribution on $B$ satisfies
+\begin{equation}\label{eq:spread}
+ \lambda(\mu)^{2r}\le\frac{p^{n-1} E_r(B)}{|B|^{2r}} .
+\end{equation}
+Indeed, tuples from a fixed affine hyperplane have their sums in
+a translate of the corresponding linear hyperplane. Apply
+Cauchy--Schwarz to their counts on its $p^{n-1}$ points.
+
+\begin{lemma}\label{lem:spread}
+Under \eqref{eq:basis}, for sufficiently large $p$ we have $|A_p|\asymp p^{n/r}$ and the uniform
+distribution on its digit vectors has
+$\lambda=O_{A,r,n}(p^{-1/(2r)})$.
+\end{lemma}
+\begin{proof}
+Coverage gives the lower size bound. Every sum of a tuple in
+$A_p^r$ lies below $rp^n$. Applying Cauchy--Schwarz and
+\eqref{eq:basis} gives $|A_p|^{2r}\ll p^{2n}$. The integer
+energy of the prefix is at most $\sum_{t<rp^n}f_r(t)^2\ll p^n$.
+
+For a fixed componentwise sum in $V$, the ordinary integer sum is
+determined by the outgoing carries from all $n$ positions,
+including the final carry. Each lies between $0$ and $r-1$.
+Conversely an integer sum and the carries determine the componentwise
+sum. Partition the tuples by carry pattern. For each of the at most
+$r^n$ patterns, grouping tuples by either sum gives the same
+sum of squares. Cauchy--Schwarz over the patterns bounds the digit
+energy by $r^n$ times the integer energy. Apply \eqref{eq:spread}.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+Let $k\ge1$ and let $X_1,\ldots,X_k$ be independent random vectors in a
+common nonzero finite-dimensional space over a field of characteristic greater
+than $k$, each with finite support and hyperplane mass at most
+$\lambda$. For any nonzero polynomial $F$ of degree at most $k$
+and any fixed vector $c$,
+\[
+ \Prob\{F(c+X_1+\cdots+X_k)=0\}\le
+ (k\lambda)^{1/2^{k-1}} .
+\]
+\end{lemma}
+\begin{proof}
+A nonzero constant gives probability zero. For degree $d\ge1$,
+condition on all but $d$ of the variables, absorbing the others
+in $c$. Let $\delta$ be the resulting conditional probability.
+Take two independent copies of each of the first $d-1$ remaining
+variables and a single copy of the last one. The probability of
+vanishing at all $2^{d-1}$ sums is at least
+$\delta^{2^{d-1}}$. Indeed, to duplicate a variable condition
+on all the others, square the conditional probability of the
+current event and apply Jensen's inequality. Repeat for the
+$d-1$ distinct variables.
+
+Write $H$ for the top homogeneous part of $F$, and $T$ for its
+symmetric $d$-linear polarization with $T(x,\ldots,x)=H(x)$.
+This exists since $d!$ is invertible. Let $h_j$ be the difference
+of the two copies of variable $j$. The alternating sum of the
+$2^{d-1}$ evaluations is affine linear in the last variable $X_d$,
+with linear part, up to sign,
+\[
+ d!\,T(h_1,\ldots,h_{d-1},X_d).
+\]
+Starting from the nonzero tensor $T$, insert the $h_j$ in order.
+At each step at which the previous tensor is nonzero, its kernel
+in the next slot is a proper subspace. Condition on one copy in
+that slot to bound by $\lambda$ the probability that contraction
+gives zero. Unless this happens, the final affine equation has
+probability at most $\lambda$. Thus
+$\delta^{2^{d-1}}\le d\lambda$. This proves the claimed bound,
+including the trivial case $k\lambda\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:integer}(i)]
+Count tuples first. Fix $a_1$ and one of the at most $r^{n-1}$
+internal carry patterns. The target digit vector is the
+componentwise sum plus the vector of incoming carries, with
+initial carry zero. Drop the requirement that the selected
+carries actually occur. Lemma~\ref{lem:poly} with $k=r-1$
+and Lemma~\ref{lem:spread} bound the fraction of the remaining
+tuples by $O(p^{-\alpha})$. Sum over $a_1$ and the patterns,
+then use $|A_p|^r\ll p^n$. Counting targets instead of tuples
+can only decrease the bound.
+
+A rational vector formula with nonzero denominators at success
+gives, for each fixed $a_1$, at least one nonzero cleared equation
+unless the formula identically gives that label. In the latter
+case only one $a_1$ can occur by injectivity, and the number of
+targets is at most $|A_p|^{r-1}\ll p^{n-n/r}$, as required.
+\end{proof}
+
+
+\section{Systems involving all summands}
+
+The following rigidity on a small Cartesian product is the main
+point. An affine basis of $V$ consists of $n+1$ affinely independent
+points.
+
+\begin{lemma}\label{lem:grid}
+Let $B_i$ be affine bases of $V$. Suppose there are maps
+$v_i:B_i\to U_i$ and a polynomial system of the degrees in
+Theorem~\ref{th:integer}(ii) such that
+\[
+  \sum_i M_i(P)v_i(x_i)=b(P),\qquad P=c+\sum_i x_i
+\]
+on the whole product $\prod B_i$, with $c\in V$ fixed.
+If the first block of a linear solution is unique at even one
+of these targets, then $v_1$ is constant on $B_1$.
+\end{lemma}
+\begin{proof}
+Shift each basis by one of its points and shift the target
+variable accordingly. Subtract the corresponding constant labels
+and absorb their contributions in $b$, without increasing the
+allowed degrees. This change of variable also translates the
+unknowns by constants and preserves uniqueness. Thus $c=0$ and each $B_i$ consists of zero and
+a linear basis. The new labels are restrictions of linear maps
+$L_i:V\to U_i$. Put $D_i(P)=M_i(P)L_i$. Our identity is
+\begin{equation}\label{eq:grid}
+ \sum_i D_i(P)x_i=b(P),\qquad P=\sum_i x_i.
+\end{equation}
+We will prove that the $D_i$ are identical as polynomials.
+
+First $b$ has degree at most $r-1$. Indeed the left side has
+degree at most $r-1$ in the inputs. Take the alternating sum
+over independently replacing each $x_i$ by zero or a basis
+vector. The only possible term of degree $r$ on the right
+surviving this operation is its full $r$-linear part, namely
+$r!$ times the polarization of the degree-$r$ part of $b$.
+It is zero on products of bases, so it is zero identically.
+
+Proceed downwards with $\deg D_i\le d$ and $\deg b\le d+1$,
+starting with $d=r-2$. Write $T_i(y_1,\ldots,y_d)$ for the
+polarization in the $P$ variables of the degree-$d$ part of $D_i$,
+taking values in $\operatorname{Hom}(V,W)$.
+For two different indices $i,j$, choose a set $S$ of $d$ other
+indices, possible since $d\le r-2$. In \eqref{eq:grid} set
+all variables outside $\{i\}\cup S$ to zero and take the mixed
+difference in these $d+1$ variables, as above.
+The result is multilinear, so the identity extends to arbitrary
+vectors in these slots. Give slot $i$ the value $x$ and the
+others the values $y_1,\ldots,y_d$. Repeat with $j$ in place
+of $i$, using the very same vectors \emph{after} multilinear
+extension.
+
+The right sides agree since they involve the same polarized
+polynomial. The terms indexed by $S$ also agree, since the special
+slot enters them only through $P$. The difference of the remaining
+terms is
+\[
+ d!\,(T_i(y_1,\ldots,y_d)-T_j(y_1,\ldots,y_d))x=0 .
+\]
+This includes $d=0$ with $S$ empty. Hence the degree-$d$ parts
+are one common polynomial $D$. Subtract $D$ from every $D_i$
+and $D(P)P$ from $b(P)$. The left side now has degree at most $d$
+in the inputs. If the new right side still has a term of degree
+$d+1$, a mixed difference in any $d+1$ distinct slots shows
+that its polarization is zero. This proves the induction and the
+claim that the original $D_i$ agree. The remaining constant
+on the right is zero by \eqref{eq:grid} at the origin. Hence
+viewing the $D_i$ in \eqref{eq:grid} as free polynomials,
+all identities have the form $D_i=D_*$ for all $i$ and
+$b(P)=D_*(P)P$, where $D_*$ is arbitrary of degree at most $r-2$.
+
+At a target with the asserted uniqueness,
+$(L_1x,-L_2x,0,\ldots,0)$ lies in the kernel of the combined
+matrix for every $x\in V$. Thus $L_1=0$. Reinstating the original
+constants proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:boxes}
+Let independent vectors $X_i$ in $V$ each have hyperplane mass
+at most $\lambda$. Suppose an event $E\subseteq V^r$ contains
+no product of $r$ affine bases. Then
+\[
+ \Prob((X_1,\ldots,X_r)\in E)^{(n+1)^{r-1}}
+   \ \le\ ((r-1)n+1)\lambda .
+\]
+\end{lemma}
+\begin{proof}
+Take $n+1$ independent samples of each of the first $r-1$
+variables and one sample of the last. Requiring all combinations
+to lie in $E$ has probability at least the left side, by
+successive conditional Jensen inequalities as in
+Lemma~\ref{lem:poly}, now raising to the power $n+1$ at each step.
+For each repeated variable the probability that its samples
+fail to form an affine basis is at most $n\lambda$. Indeed
+each sample after the first must avoid the affine span of the
+preceding ones, which is contained in a hyperplane. If the
+first $r-1$ bases are obtained, their common neighbourhood in
+the last variable has no affine basis and so is contained in
+a hyperplane. This adds at most $\lambda$ to the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:integer}(ii)]
+Again fix the incoming carries and drop their consistency
+requirements. Sample all summands independently, without
+conditioning on the carries. View labels as functions of the digits of each
+summand. The set of successful tuples cannot contain a product
+of affine bases by Lemma~\ref{lem:grid} and injectivity.
+Apply Lemma~\ref{lem:boxes} with the distribution in
+Lemma~\ref{lem:spread}. The fraction of successful tuples for
+a fixed carry pattern is $O(p^{-\beta})$. Summing over the
+patterns and using $|A_p|^r\ll p^n$ proves the assertion.
+\end{proof}
+
+\section{The degree thresholds in finite examples}
+
+Here we separate the need for low energy from full coverage.
+The same proofs give finite versions of both bounds for $B\subset V$
+of size $\asymp p^{n/r}$ with $E_r(B)=O(p^n)$, using componentwise
+sums and no carries. Indeed \eqref{eq:spread} is enough for the
+distributional input. We show that increasing the degree of
+the test in (i), or just that of the matrix coefficients in
+(ii), by one allows a positive fraction of the finite targets.
+No claim of sharpness for the exponents $\alpha,\beta$ is made.
+
+Take $n=r$, $v(x)=(x,x^2,\ldots,x^r)$, $C=v(\F_p)$ and
+$B=C\cup(-C)$. The energy of $C$ is at most $r!p^r$ by the
+Newton identities, since the power sums determine the multiset
+of $r$ parameters. Also $E_r(B)\le 2^{2r} E_r(C)$. Indeed one
+can majorize the indicator by $1_C+1_{-C}$, whose Fourier
+transform has modulus at most twice that of $1_C$. Apply the
+finite Fourier identity $E_r(C)=p^{-r}\sum_\xi
+|\widehat{1_C}(\xi)|^{2r}$ with unnormalized transforms.
+
+For $P=(P_1,\ldots,P_r)$ define polynomials $e_j(P)$ by
+\[
+ \sum_{j=0}^r e_j(P)T^j
+ \equiv \exp\left(\sum_{j=1}^r(-1)^{j-1}P_jT^j/j\right)
+ \pmod{T^{r+1}},
+\]
+using the truncated exponential. Then $\deg e_j=j$, with top
+part $P_1^j/j!$. For
+\[
+ P=-v(z)+\sum_{i=2}^r v(x_i)
+\]
+the series equals $\prod_{i=2}^r(1+x_iT)/(1+zT)$ to this order.
+Consequently
+\begin{equation}\label{eq:recover}
+ e_r(P)+z e_{r-1}(P)=0,\qquad
+ e_{r-1}(P)=\prod_{i=2}^r(x_i-z).
+\end{equation}
+For $x_i\ne z$ for all $i$, this recovers $z$ and, after
+multiplication by $1+zT$, the remaining multiset uniquely within
+this signed pattern. The size of the multiset is known, so
+zero entries are determined too. Counting multisets shows that
+there are exactly $p\binom{p+r-3}{r-1}$ such targets, at least
+$p(p-1)^{r-1}/(r-1)!$. Other sign patterns need not be unique.
+
+In (i) use $F_{-v(z)}(P)=e_r(P)+z e_{r-1}(P)$ and the constant
+one for the other elements. These are nonzero and of degree at
+most $r$. In (ii) an injective label on the whole union can
+include a second coordinate indicating membership in $-C$.
+Give $-v(z)$ the label $(z,1)$, and $v(x)\notin -C$ the label
+$(x,0)$. Take as the system
+\[
+ e_{r-1}(P) (z_1)_1=-e_r(P),\qquad (z_1)_2=1,
+\]
+with other blocks zero. The first block is unique for the same
+positive fraction of targets. The matrix degree is $r-1$ and
+the right side degree is $r$. These examples meet the finite
+energy requirement. They do not give an additive basis satisfying
+\eqref{eq:basis}.
+
+More generally, sums of $k$ points on the moment curve lie on
+$e_{k+1}=0$ for $1\le k<r$. Thus the degree condition in
+Lemma~\ref{lem:poly} cannot be increased to $k+1$ even for
+independent uniform samples from $C$. Its hyperplane mass
+is at most $r/p$ by the polynomial root bound.
+
+
+\section{Sharpness for integer bases whenever they exist}
+
+\begin{proposition}\label{pr:blocks}
+Fix an order $r\ge2$ for which a set $A_0$ satisfying
+\eqref{eq:basis} exists. There is a set $A$ satisfying the same
+two conditions for which, along an infinite sequence of primes
+and with $n=r$, each of the following tests succeeds on
+$\gg_r p^r$ targets.
+\begin{enumerate}[label=(\roman*)]
+\item The test of Theorem~\ref{th:integer}(i) with degree bound $r$.
+\item The test of Theorem~\ref{th:integer}(ii) with matrix degree
+bound $r-1$ and the same right side degree bound $r$.
+\end{enumerate}
+On these same targets a rational vector formula with numerator
+and denominator degrees at most $r$ gives an injective label of
+the first summand.
+\end{proposition}
+
+\begin{proof}
+For large $p$ put $w=\lfloor(p-1)/(2r)\rfloor$. Split the digit
+interval into intervals of $w+1$ consecutive values, shortening
+the last one if needed. Their number is bounded in terms of $r$.
+Choose a product box with lower corner $\ell$ containing $v(x)$
+for a set $I$ of $m\gg_r p$ parameters. Coordinates are represented
+by their least nonnegative residues. Let $u$ denote the
+all-ones vector and write
+\[
+ d(x)=v(x)-\ell,\qquad
+ B_p^+=\{wu+d(x):x\in I\},\qquad
+ B_p^-=\{2wu-d(x):x\in I\}.
+\]
+Interpret $B_p^+\cup B_p^-$ as a set $B_p$ of integers via
+the digit expansion. All digits lie in $[w,2w]$, so every sum
+of $r$ such integers has no carries and lies below $p^r$.
+The integer energy is therefore the digit energy, bounded by
+$2^{2r} r!p^r$ as above using the two translated full curves.
+Also $B_p\subset [p^r/(4r),p^r/r]$ for sufficiently large $p$,
+by summing the digit place values.
+
+For one negative and $r-1$ positive terms replace $P$ in
+\eqref{eq:recover} by
+\[
+ [t]-q,\qquad q=(r+1)wu-(r-2)\ell.
+\]
+Taking $z\in I$ and the other parameters in $I\setminus\{z\}$
+gives $m\binom{m+r-3}{r-1}\gg_r p^r$ distinct targets.
+For part (i) use the shifted polynomials at the negative terms
+and one elsewhere. For part (ii), label each negative term of
+parameter $z$ by $(z,0,\ldots,0,1)$, with $r$ coordinates
+preceding the final flag. Assign $([a],0)$ to every other
+summand $a$ of the prefix. This is injective even if the two
+branches overlap. The equations above, with the same shift
+and extra zero coordinates imposed, determine the first label.
+Division gives the asserted rational formula.
+
+Finally choose large primes $p_j$ with $p_{j+1}>2p_j$ and take
+$A=A_0\cup\bigcup_j B_{p_j}$. Coverage is inherited. For a finite
+set $S$ of integers, $E_r(S)^{1/(2r)}$ is the $L^{2r}([0,1])$
+norm of $\sum_{a\in S}\exp(2\pi i a\theta)$ by orthogonality.
+Cover the prefix up to $X$ by the prefix of $A_0$ and all
+blocks meeting $[0,X]$. Majorize by the corresponding sum of
+indicators, using nonnegativity in the counts of equal sums.
+The triangle inequality gives
+\[
+ E_r(A\cap[0,X])^{1/(2r)}
+ \ll_{A_0,r} X^{1/(2r)}
+   +\sum_{p_j^r\le4rX} p_j^{1/2}
+ \ll_{A_0,r} X^{1/(2r)},
+\]
+by geometric growth. This
+bounds the mean square in \eqref{eq:basis}, since summands are
+nonnegative. The labels and tests were defined on whole prefixes,
+so adjoining $A_0$ and the other blocks does not remove any
+of the successes.
+\end{proof}
+
+The conclusion is unconditional in order two by Ruzsa's theorem.
+No existence assertion in a higher order is used to prove
+Theorem~\ref{th:integer}.
+
+\section{Rational recovery on algebraic sets}\label{sec:geometry}
+
+We prove the algebraic assertion separately. Work over an
+algebraically closed field $K$ of characteristic zero or $p>r$,
+in the vector space $V=K^r$. In positive characteristic suppose
+the fractions for the first output used when clearing
+denominators have numerator and denominator degrees $<p$. An irreducible closed
+set is called nondegenerate here if its affine span is $V$.
+We use
+\[
+ R=K[T]/(T^{r+1}),\qquad R_+=TR.
+\]
+Exponential and logarithm on $R_+$ and $1+R_+$ are truncated
+after degree $r$ in $T$.
+
+\begin{proposition}\label{pr:geom}
+Let $Z_1,\ldots,Z_r\subset V$ be nondegenerate irreducible
+closed sets. Suppose for a rational map $f:V\dashrightarrow V$
+we have
+\begin{equation}\label{eq:split}
+ f(x_1+\cdots+x_r)=x_1,\qquad x_j\in Z_j,
+\end{equation}
+as polynomial identities after clearing denominators coordinate
+by coordinate. Translate the $Z_i$ independently to contain
+zero, adjusting the argument and output of $f$ accordingly.
+There is a linear isomorphism $\Psi:V\to R_+$ such that
+\begin{align}
+ \Psi(Z_1)&=\{-\log(1+tT):t\in K\},\label{eq:minus}\\
+ \Psi(Z_j)&=\{\log(1+sL_j):s\in K\}
+   \quad(2\le j\le r),\label{eq:plus}
+\end{align}
+where $L_j\in R_+$ has coefficient of $T$ equal to one.
+The sum of the $Z_i$ is Zariski dense in $V$, and some
+coordinate of $f$ has reduced numerator of degree $r^2$ and
+reduced denominator of degree $r(r-1)$.
+The curves $Z_j$ for $j\ge2$ are translates of a common curve,
+so if $r\ge3$ no second rational map can recover $x_2$ on the
+same product on any dense open subset. Conversely, \eqref{eq:minus} together with translates
+of a single curve of the form \eqref{eq:plus} in the remaining
+slots suffices for rational recovery of $x_1$ with degree at
+most $r^2$. The converse meets the original degree restriction
+in characteristic zero or $p>r^2$. In either direction the sum
+map has $(r-1)!$ ordered points in a generic fibre.
+\end{proposition}
+
+\subsection{The hypersurface of remaining sums}
+
+Translate as in the proposition, so that each $Z_i$ contains
+zero. Let $Y$ be the Zariski closure of $Z_2+\cdots+Z_r$.
+It is irreducible since products of irreducible varieties over
+$K$ and closures of their images are irreducible. Write $f_j=N_j/Q_j$
+with $Q_j\ne0$, using $j$ here for a coordinate. For every $a\in Z_1$,
+\begin{equation}\label{eq:div}
+ N_j(P)-a_jQ_j(P)=0\quad\text{on }a+Y.
+\end{equation}
+Some choice of $a,j$ gives a nonzero polynomial since $Z_1$
+spans affinely. In particular $Y$ lies on a proper hypersurface,
+of degree $<p$ in positive characteristic.
+
+The dimension of the closure of a sum must increase by at least
+one at every step forming $Y$ from $\{0\}$. In fact, if adding
+$Z_i$ to the previous closure $S$ does not increase dimension,
+all $S+x$ for $x\in Z_i$ equal the new closure, by irreducibility
+and equality of dimension. Since $0\in Z_i$, $S$ is invariant
+under translations by all of $Z_i$. It then contains the
+integer span of a basis, since $0\in S$. In characteristic
+zero this is Zariski dense. In characteristic $p$ it contains
+a linearly transformed copy of $\F_p^r$. No nonzero polynomial
+of degree $<p$ can vanish there, by the univariate root bound
+in each variable. Both cases contradict the hypersurface
+containing $S\subseteq Y$.
+
+Thus $Y$ has dimension $r-1$, with an irreducible equation
+$h(P)=0$, and $h(P-a)$ divides all the polynomials in
+\eqref{eq:div}. Its degree $d$ is less than $p$ in positive
+characteristic. Furthermore
+\begin{equation}\label{eq:atleast}
+ d\ge r.
+\end{equation}
+Otherwise take mixed differences in $d$ of the $r-1$ slots,
+setting the other inputs to zero. Since $h$ vanishes on the
+product sums this makes the polarization of its top part
+zero on a product of spanning sets, a contradiction.
+
+The closure of $Z_1+Y$ has dimension $r$. Otherwise the same
+invariance argument applies to $Y$ itself. This proves dominance
+of the sum. In particular the denominators are simultaneously
+nonzero on a dense open part of the product, and the values
+there show that the closure of the image of $f$ is exactly $Z_1$.
+Indeed a dense open subset of the product maps densely both to
+$V$ by summation and to $Z_1$ by projection, and $f$ is continuous
+on its open domain.
+
+\subsection{The pencil of translates}
+
+We claim that the polynomials $h(P-a)$, $a\in Z_1$, span a
+space of dimension two. Dimension one would make them all equal,
+since the top homogeneous part is unchanged. This would give
+the impossible translation invariance above.
+
+It suffices to check dimension at most two on any finite list
+of $a$ in the image of $f$ that affinely spans $V$. Such lists
+exist and can include any prescribed finite subset of this
+image. The conclusion extends to $Z_1$ by density, since the
+coefficients of the translates are polynomial in $a$.
+
+Choose a preimage of each listed point in the domain of $f$.
+Interpolate the preimages by a polynomial path $\ell(u)$ in $V$
+at distinct values of $u\in K$, and put $a(u)=f(\ell(u))$.
+The target variables $P$ below are independent of $u$.
+Form the polynomial
+\[
+ F(u,P)=Q(u)h(P-a(u))=\sum_\nu B_\nu(u)P^\nu
+\]
+by clearing the coefficient denominators in $u$ and cancelling
+their common polynomial factor, so the $B_\nu$ are relatively
+prime. Normalize a top-degree coefficient of $h$ to be one.
+The corresponding $B_\nu$ equals $Q$, so $Q$ is polynomial.
+The polynomial $F$ is irreducible in $K[u,P]$ by Gauss's lemma.
+Indeed $h$ stays irreducible over $K(u)$ and translation there
+is invertible. Also $m=\deg_u F>0$, since otherwise the translates
+along the path would coincide and $h$ would be invariant under
+the differences of the spanning list.
+
+View $F$ now as irreducible in $K(P)[u]$ and let $\bar u$ denote
+the class of $u$ modulo $F$ there. No nonzero polynomial in $K[u]$
+vanishes at $\bar u$, since $F$ is irreducible and depends on
+$P$ as well as $u$. Thus all the denominators in $a(\bar u)$
+and the value $Q(\bar u)$ are nonzero. In other words $K(u)$
+embeds in the field of fractions of $K[u,P]/(F)$, which is
+the field we are using. The divisibilities in \eqref{eq:div}
+hold with $a=a(u)$ over $K(u)$. Indeed
+$N_j(a+y)-a_jQ_j(a+y)$ vanishes identically on $Z_1\times Y$.
+Substitute $a(u)$ for $a$ and $P-a(u)$ for $y$, using that
+the ideal of $Y$ is generated by $h$.
+Reducing modulo $F$ gives
+\[
+ a(\bar u)=f(P)
+\]
+since every $Q_j(P)$ is invertible in $K(P)$.
+Consequently if $h_\nu(a)$ denotes the coefficient of $P^\nu$
+in $h(P-a)$, then
+\[
+ F(u,P)\ \big|\ B_\nu(u)-h_\nu(f(P))Q(u)
+       \quad\text{in }K(P)[u].
+\]
+The right side has degree at most $m$ in $u$. All the $B_\nu$
+therefore belong to the span of $Q,F$ over $K(P)$ as polynomials
+in $u$. Their rank over $K$ is the same as over $K(P)$ because
+their coefficient matrix has entries in $K$. This rank is at
+most two. Evaluating at the interpolation parameters proves
+the claim. At these parameters $a(u)$ is regular and $Q$ cannot
+vanish, by primitivity of the $B_\nu$.
+
+\subsection{Logarithms of translations}
+
+Let $D_x$ denote directional differentiation in direction $x$.
+Use the commutative algebra
+\[
+ \mathcal A=K[\partial_1,\ldots,\partial_r]/
+             \{L:Lh=0\}.
+\]
+The displayed annihilator is an ideal because the operators
+commute. Its elements have constant term zero, since only that
+term can preserve the top homogeneous part of $h$. The ideal
+$\mathfrak m$ of operators with zero constant term in
+$\mathcal A$ has $(d+1)$st power zero. Taylor expansion gives
+$\exp(-D_a)h(P)=h(P-a)$, with the series through degree $d$.
+The exponential and logarithm identities here hold because
+$d!$ is invertible and we truncate by total degree $d$ in
+$\mathfrak m$. The map $L\mapsto Lh$ is injective on
+$\mathcal A$.
+
+Since $0\in Z_1$, the pencil and its constant top homogeneous
+part give, in $\mathcal A$,
+\begin{equation}\label{eq:pencil}
+ \exp(-D_a)=1+t(a)U\qquad (a\in Z_1)
+\end{equation}
+for a fixed nonzero $U$ with zero constant term. For instance
+take $U=\exp(-D_b)-1$ for any translate differing from $h$.
+The scalar $t(a)$ ranges over infinitely many values because
+it is a nonconstant regular function on an irreducible variety.
+Let $s$ be the last index with $U^s\ne0$. Taking logarithms gives
+\[
+ -D_a=\sum_{i=1}^s (-1)^{i-1}\frac{t(a)^i}{i}U^i.
+\]
+Thus the span of all $D_x$ equals the span of $U,\ldots,U^s$,
+by Vandermonde interpolation and the spanning property of $Z_1$.
+These powers are independent by nilpotence and the definition of
+$s$. Hence $s\le r$. All first derivatives belong to $(U)$, so
+$\mathfrak m=(U)$. Some product of $d$ partial derivatives is
+nonzero on $h$, so $s\ge d$. Together with \eqref{eq:atleast}
+we have $s=d=r$.
+
+This identifies $\mathcal A$ with $R$ by $U\mapsto T$.
+The map $x\mapsto D_x$ becomes a linear isomorphism $\Psi$ onto
+$R_+$. Formula \eqref{eq:pencil} gives \eqref{eq:minus}, with
+equality because the polynomially parametrized curve is closed
+(its first coordinate is $-t$) and $Z_1$ is closed and infinite.
+For
+\[
+ H(T)=\sum_{k=0}^r (U^k h)(0)\,T^{r-k}
+\]
+we have $H(0)\ne0$ since $U^r h$ is a nonzero constant. Evaluation
+of translations at zero now gives
+\begin{align}
+ h(P)&=[T^r] H(T)\exp(\Psi(P)),\label{eq:unit}\\
+ (Uh)(P)&=[T^{r-1}] H(T)\exp(\Psi(P)).\label{eq:unit2}
+\end{align}
+In particular $g=Uh$ has degree $r-1$, by the nonzero top power
+of the first coordinate in \eqref{eq:unit2}.
+
+\subsection{The other summands and the degree}
+
+For $j\ge2$ let $W_j$ be the linear span of $\exp(\Psi(y))$
+for $y\in Z_j$. These spaces contain one, since $0\in Z_j$.
+They contain elements $L_j$ with constant term zero and linear
+coefficient one, since each $Z_j$ spans $V$. Vanishing on $Y$
+and multilinearity in \eqref{eq:unit} give
+\[
+ [T^r] H(T)w_2\cdots w_r=0
+ \qquad(w_j\in W_j).
+\]
+No $W_j$ can contain a nonzero element whose lowest power is $T^k$
+for $2\le k\le r$. Indeed take that element, choose $L_i$ in
+$r-k$ other slots, and take one in the remaining slots. This
+contradicts $H(0)\ne0$. Thus $W_j$ is spanned by $1,L_j$.
+Taking logarithms gives \eqref{eq:plus}, with equality as in
+\eqref{eq:minus}.
+
+For a generic target $P$, $a=f(P)$ satisfies $h(P-a)=0$ by
+dominance and \eqref{eq:split}. Hence
+\[
+ t(a)=-h(P)/g(P),\qquad \Psi(f(P))=-\log(1+t(a)T).
+\]
+Since $h$ is irreducible of degree $r$ and $g$ has degree $r-1$,
+these are coprime. Some coordinate of $f$ is a polynomial of
+degree exactly $r$ in $t(a)$, since $\Psi$ is invertible.
+After clearing $g^r$, its numerator has degree $r^2$, the top
+term coming only from $h^r$. Modulo any irreducible factor of
+$g$, only this same multiple of $h^r$ survives, so no cancellation
+is possible. Translating argument or output by constants leaves
+this conclusion unchanged.
+
+\subsection{The common curve and the converse}\label{sec:converse}
+
+There is an additional relation among the $L_j$ in
+\eqref{eq:plus}. Write $U_0=L_2$. For $j>2$, set
+$c_j=[T^2](L_j-U_0)$ and
+\[
+ \Delta=L_j-U_0-c_j L_j U_0.
+\]
+If $\Delta\ne0$, its first nonzero term has some order
+$k\ge3$. There are $r-3$ positive slots other than $2,j$.
+Choose $r-k$ of them and multiply $\Delta$ by the product of
+their $L_i$. The coefficient of $T^r$ after multiplication by
+$H$ must be zero, by applying the multilinear vanishing above
+to the three terms of $\Delta$ separately. Yet it is
+$H(0)[T^k]\Delta\ne0$. Thus
+\[
+ L_j=\frac{U_0}{1-c_j U_0},\qquad
+ \log(1+sL_j)=
+ \log(1+(s-c_j)U_0)-\log(1-c_j U_0).
+\]
+In particular the remaining $r-1$ curves are translates of
+the \emph{same} curve. If $r\ge3$, exchange the common-curve
+parameters $s_2$ and $s_3-c_3$, that is, replace $(s_2,s_3)$ by
+$(s_3-c_3,s_2+c_3)$. This involution keeps the sum fixed and
+changes $x_2$ generically. A putative domain of recovery and
+its inverse image under the involution meet in a dense open
+set. This excludes a second rational selection of any degree.
+
+Conversely, after further independent translations take all
+the remaining curves equal to $\log(1+sU_0)$ in the $\Psi$
+coordinates, where $U_0=T+O(T^2)$ in $R$. Write $[U_0^r]$ for
+the last coefficient in the basis $1,U_0,\ldots,U_0^r$ of $R$.
+If $P$ is the sum and $E=\exp(\Psi(P))$, then
+\[
+ (1+tT) E=\prod_{j=2}^r (1+s_j U_0).
+\]
+This gives a rational inverse for the first parameter,
+\begin{equation}\label{eq:common}
+ t=-\frac{[U_0^r]E}{[U_0^r](T E)}.
+\end{equation}
+The denominator is nonzero generically on the product. At $t=0$ the monomial
+$\prod_{j=2}^r s_j$ occurs in it with coefficient one.
+The numerator has degree at most $r$ in $P$ and the denominator
+degree at most $r-1$. Substituting in \eqref{eq:minus} gives
+degrees at most $r^2$ in the actual output.
+
+For any $P$ off the denominator locus, the right side to be
+factored, $(1+tT)E$, has constant coefficient one and degree
+at most $r-1$ in the $U_0$ basis. Over $K$ it factors as
+displayed, allowing zero parameters. Factorization determines
+the multiset, and generically its entries are distinct. Indeed
+the nonzero discriminant condition holds for a choice of distinct
+parameters off the denominator locus. Thus a generic fibre has
+exactly $(r-1)!$ ordered points. This proves the converse and
+completes Proposition~\ref{pr:geom}.
+
+\begin{remark}
+In characteristic zero the result excludes a birational sum
+map from a product of $r\ge3$ nondegenerate curves to affine
+$r$-space. Its inverse would recover every summand. In positive
+characteristic our argument needs the degree restriction for
+the first selection. It does not exclude other types of finite
+field constructions, for instance inverses with degree growing
+rapidly with the characteristic.
+
+For instance in characteristic $p$, set $u=t_1+\cdots+t_r$ and
+\[
+ A(t)=(u,t_2+u^p,\ldots,t_r+u^{p^{r-1}}).
+\]
+This is an additive polynomial automorphism. Subtract the indicated
+powers of $u$ to recover $t_2,\ldots,t_r$ and then subtract their
+sum from $u$. Each curve $A(K e_i)$ for a standard basis vector
+$e_i$ is nondegenerate by the distinct powers of the parameter,
+yet their sum recovers every input. These are additive subgroups. On a field of $q$ elements each
+one has energy $q^{2r-1}$, too large for the finite model.
+\end{remark}
+
+\section{From many successes to an identity}
+
+We include the density argument to keep the dependence on $D$
+explicit. In this section $K=\overline{\F}_p$. All varieties
+and their irreducible components are taken over $K$. We use the affine
+B\'ezout inequality in the form
+$\sum\deg Z'\le d\deg Z$ for the components $Z'$ cut from
+an irreducible $Z$ by a hypersurface of degree $d$ not containing
+it \cite[Eq.~(2.1)]{GM}. We can take a common finite field of
+definition for the sets and components in any one intersection.
+
+\begin{lemma}\label{lem:extract}
+Let $\mu$ be the uniform probability measure on a finite
+nonempty set $B\subset K^r$ of size $N$. Fix $0<\theta<1$.
+There is a possibly empty list of disjoint nonempty subsets
+$B_i$ of $B$ contained in irreducible
+closed sets $Z_i$ of dimensions $j_i<r$, such that
+\begin{equation}\label{eq:mass}
+ \mu(B_i)>\deg(Z_i)\theta^{r-j_i}.
+\end{equation}
+Include one further piece for the remainder, with ambient variety
+$K^r$, for which \eqref{eq:mass} is not required.
+Write $\sigma$ for the total mass of pieces whose variety is
+contained in an affine hyperplane.
+
+Suppose a polynomial system with total degree at most $d\ge1$
+in each block of $r$ variables separately holds on a fraction $\delta$ of $B^k$. If
+\[
+ \delta> k(2d\theta+\sigma)
+\]
+then the system holds identically on a product of $k$ nondegenerate
+irreducible closed sets from this list.
+\end{lemma}
+\begin{proof}
+Begin with residual set $S=B$. While possible, choose among
+irreducible closed sets $Z$ of dimension $j<r$ with
+$\mu(S\cap Z)>\deg(Z)\theta^{r-j}$ one of least dimension.
+Record $B_i=S\cap Z$, $Z_i=Z$ and remove $B_i$ from $S$.
+The process terminates since the pieces are nonempty.
+
+Fix all variables except one block $x$, and examine the system
+in $x$. If it does not hold identically on a recorded $Z_i$,
+choose one polynomial nonzero there. Its zeros on a point
+variety are empty. Otherwise the components cut from $Z_i$
+have dimension at most $j_i-1$ and total degree at most
+$d\deg Z_i$. By minimality at the moment of removal, the
+$\mu$-mass of successes in $B_i$ is at most
+\[
+ d\deg(Z_i)\theta^{r-j_i+1}
+ \le d\theta\mu(B_i).
+\]
+Here a nonzero constant gives no zeros. If the system is not
+identically true on $K^r$, the same argument using the stopping
+condition bounds the mass of successes in the remainder by
+$d\theta$. Thus, summed over all pieces, the cost of successes
+without an identity on the corresponding variety is at most
+$2d\theta$.
+
+Average over the other blocks $y$. Discard the mass $\sigma$
+of degenerate pieces. Some nondegenerate variety on the list
+must have a fraction at least $\delta-2d\theta-\sigma$ of
+the $y$ making all equations identically true on it.
+This condition on $y$ is again a polynomial system of the
+original block degrees. Restrict the monomials in $x$ to
+the chosen variety and expand in a basis of their finite linear
+span as functions there. All coefficients in this basis must
+vanish. Repeat with the next block. The stated inequality
+leaves positive density through the last step, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+Take $B$ to be the digit vectors of $A_p$ and $N=|B|$.
+By Lemma~\ref{lem:spread} and its proof,
+$N\asymp_{A,r}p$ and $E_r(B)\ll_{A,r}p^r$ for large $p$.
+We may suppose $1\le D<p$ since otherwise the target bound is
+trivial. Put
+\[
+ b=(r-1)(2r-1),\qquad \gamma=1/(b+1),\qquad
+ \theta=(Dp)^{-\gamma}+N^{-1/r}.
+\]
+This is less than one for sufficiently large $p$. No recorded
+variety is a point, since $\theta^r\ge1/N$ and the inequality
+in \eqref{eq:mass} is strict.
+
+Apply Lemma~\ref{lem:extract} with $K=\overline{\F}_p$.
+For every degenerate recorded variety the points of $B_i$
+lie in an affine hyperplane over $\F_p$, since otherwise
+they would also span over $K$. Write $\rho_i=\mu(B_i)$, so
+$\rho_i>\theta^{r-1}$ for those pieces. Their $r$-fold sums
+each lie in a translate of a hyperplane. Cauchy--Schwarz,
+and disjointness of the tuples counted within different pieces,
+give
+\[
+ E_r(B)\ \ge\ \sum_{i\text{ degenerate}} E_r(B_i)
+ \ \ge\ \frac{N^{2r}}{p^{r-1}}\!
+             \sum_{i\text{ degenerate}}\rho_i^{2r}
+ \ \ge\ \frac{N^{2r}}{p^{r-1}}\theta^b\sigma .
+\]
+In particular $\sigma\ll_{A,r}p^{-1}\theta^{-b}$.
+
+Fix an internal carry pattern and absorb the incoming carry
+vector into the argument of the rational rule. Let $\delta$
+be the fraction of $B^r$ on which the rule at this shifted sum
+is defined and returns the indicated inputs. As before we do
+not impose consistency of the carries. Clear denominators in
+each coordinate. The resulting polynomial system has degree
+at most $d=D+1$ in each of the $r$ blocks, and holds on at
+least the fraction $\delta$. Unless
+\begin{equation}\label{eq:density}
+ \delta\le r(2(D+1)\theta+\sigma),
+\end{equation}
+the lemma gives a product of nondegenerate irreducible sets.
+Proposition~\ref{pr:geom} now applies, including its proof
+that the denominators are generically nonzero. Two outputs
+with $r\ge3$ are impossible. One output forces a coordinate
+of reduced numerator degree $r^2$ and an affine moment curve
+as the closure of the image, because $\Psi$ is invertible and the
+coordinates in \eqref{eq:minus} are nonzero scalar multiples of
+the successive powers of $t$. Shifting the input does not affect the
+image or the degree conclusion.
+
+Thus when the indicated exception is unavailable,
+\[
+ \delta\ll_{A,r}D\theta+p^{-1}\theta^{-b}
+ \ll_{A,r} D^{1-\gamma}p^{-\gamma}.
+\]
+For the term $DN^{-1/r}$ use $D\le p$ and $2\gamma\le 1/r$.
+Sum over carry patterns and multiply by $N^r\ll_{A,r}p^r$.
+This proves \eqref{eq:power}, increasing the constant to include
+any small primes.
+\end{proof}
+
+To see sharpness of the single-output degree in
+Theorem~\ref{th:pair}(i), use the same integer blocks as in
+Proposition~\ref{pr:blocks}. The recovered parameter $z$
+is a quotient with numerator degree $r$ and denominator degree
+$r-1$. The actual digit vector is $2wu+\ell-v(z)$, which has
+rational coordinates of numerator and denominator degrees at
+most $r^2$. The same positive proportion of targets works. Ordinary polynomial
+rules for a single actual digit vector still satisfy \eqref{eq:power}
+at every degree, since the nondegenerate case of
+Proposition~\ref{pr:geom} forces a nonconstant reduced denominator.
+
+\section{Reproducibility}
+
+The program \emph{check\_recovery.py} compares the predicted
+dimension of the space of identities in \eqref{eq:grid} with
+direct finite-field elimination on small grids. It also checks
+\eqref{eq:recover} and counts the corresponding targets for
+small primes, tests the digit carry identities and enumerates
+integer blocks in Proposition~\ref{pr:blocks}. It also checks the
+common-curve inverse \eqref{eq:common} in truncated polynomial
+rings and the degree obstruction on selected signed examples.
+These computations are tests of the formulas.
+The proofs do not use their output.
+OpenAI Codex (GPT-6) was used for research, writing, tests and
+separate adversarial checks. No human peer review or formal proof
+assistant verification is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of
+unrelated varieties in finite tori and a restriction on additive bases}, online submission, 18 December 2026.
+See especially Sections~2, 6 and 7.
+
+\bibitem{IS}
+C. Ib\'a\~nez S\'anchez,
+\href{https://erdosproblemaday.com/submission/j9lsjo}{Square-mean
+additive bases: a simultaneous residue obstruction}, online
+submission, 21 December 2026.
+
+\bibitem{affine}
+L. L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/625664f0bc9904f8d66e016dee9ff6ce6ec43c0a/supplement.pdf}{Sums of independently transformed cubic moment curves},
+companion paper, December 2026.
+
+\bibitem{GM}
+J. von zur Gathen and G. Matera,
+\href{https://arxiv.org/pdf/1812.07020\#page=4}{Shifted varieties
+and discrete neighborhoods around varieties}, arXiv:1812.07020v2
+(2019), Section~2.
+\end{thebibliography}
+\end{document}
