@@ -4,7 +4,27 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The other notes treat uniform projections and energy, hyperplane sections and an order-three construction in dimension twelve, rational recovery of summands in all orders, and products of truncated units in all orders.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The other notes treat periodic counts and Fourier support in cyclic groups, uniform projections and energy, hyperplane sections and an order-three construction in dimension twelve, rational recovery of summands in all orders, and products of truncated units in all orders.
+
+## Periods and common Fourier support of mixed cyclic sums
+
+[Read the note](cyclic.pdf) · [LaTeX source](cyclic.tex) · [Finite checks](check_cyclic.py) · [Expected output](cyclic-checks.json)
+
+Take nonempty subsets $A_1,\ldots,A_r$ of $\mathbb Z/N\mathbb Z$, $r\ge2$. Let $H$ count the translations preserving the mixed representation function $1_{A_1}*\cdots*1_{A_r}$, and let $K$ be the geometric mean of the individual ratios $E_r(A_i)/|A_i|^r$. For every prime power $p^h$ dividing $H$,
+
+$$
+K\ge\frac{(1-p^{-(1-1/r)})^r}{r}h p^{1-1/r}.
+$$
+
+In particular $K$ is at least a constant depending on $r$ times $(1+\log H)^{1-1/r}$. If every residue has exactly $b>0$ mixed representations, the union has energy at least $bNK$. These bounds allow unequal sizes and overlapping sets. The proof samples independent generators of a common character subgroup above a cutoff and independent characters of the cutoff subgroup otherwise.
+
+* **One prime.** For $N=p^k$ with $p$ prime and $1\le h\le k$, the optimal order of $K$ subject to $p^h\mid H$ is $(h+1)p^{(r-1)/2}$ for $h\ge r-1$. Theorem 6 gives the other exponents for small $h$. For an exact onefold factorization and $r\mid k$, the least possible energy of the union has order $N(k+1)p^{r-1}$. If $k$ has nonzero remainder $s$ modulo $r$, add the term $Np^{2r-s-1}$ inside the order estimate.
+* **Two primes.** For an odd prime $p$ and $N=p^h 2^{(r-1)\lfloor h\log_2 p\rfloor}$, the optimal order for union energy in an exact onefold factorization is $Nh p^{1-1/r}$. The construction interleaves binary places between places of radix $p$.
+* **Spectrum.** If $K\le B$, all $r$ indicators have nonzero Fourier transform on the entire orbit of some order $d\mid N$ with $N/d\le(\log(3N))^{c(r,B)}$. The exponent cannot be chosen using $r$ alone. The examples in Theorem 11 have trivial stabilizer and meet an energy bound on every initial interval.
+
+**For problem 1192**, take $r$ nonempty subsets of $A\cap[0,N)$ in a basis meeting the requested square-mean estimate, and allow separate invertible affine changes modulo $N$. If the product of their sizes is at least a fixed positive multiple of $N$, the mixed counts have a bounded number of periods and satisfy the common-order conclusion. This applies in particular if the mixed sum covers the group. Positive counts need not be constant. The existence question remains open for general order.
+
+The note draws on the [projection estimate for prime-power chains](https://github.com/conjectures-io/conjectures-contribution/blob/f09936831f1b892a09e0c2ce3325bcbcf7100545/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md), the [random digit construction of OpenAI Codex and Cinna Davis](https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/README.md), and the [residue estimates and examples of Ibáñez Sánchez](https://erdosproblemaday.com/submission/j9lsjo). The periodicity result is about the output of the convolution. The chain and mixed-radix arguments also specify the dependence on the prime.
 
 ## Uniform projections and additive energy
 
@@ -225,6 +245,18 @@ The geometric checks examine 13,380 ordered pairs, of which 12,786 are transvers
 
 These small examples test individual steps. A separate exact calculation uses the large-dimension theorem at $p=10^{12}+39$. Trial division verifies primality and rational bounds on the exponential series locate the crossing. In the range from $h=1$ through $100000$, the last violation is at $27$ and the first strict upper bound at $28$. The program does not enumerate sets in this field.
 
+### Checks for periods and common Fourier support
+
+Run the following command to reproduce [cyclic-checks.json](cyclic-checks.json).
+
+```sh
+python check_cyclic.py
+```
+
+This checks 54,020 choices of a local cutoff and ordered differences, 52,949 families of sets up to permutation, 432 further families with integer weights, 6,480 weighted local comparisons, and 216 tensor comparisons. Vanishing is checked by cyclotomic division and sums of characters. The prime-period inequality would fail for arbitrary nonnegative real weights. A concrete instance at order two with $p=65537$ uses the weights of Section 7 with $m=5$ in place of the asymptotic choice $m=16$.
+
+The program exhausts 747,370 assignments over 67 parameter pairs to check the optimal peak exponents. It verifies the prescribed prime-power assignments for 3,720 pairs and the binary schedules for 3,300 triples. In 261 sampled digit constructions there are 40,822 targets with one mixed representation each. The 909 individual energies are obtained by cyclic convolution. The sampled assignments in the JSON file are read from the most significant place. For the interval and coset argument the checks cover 3,096 coefficients and 128 moment inequalities. These tests are separate from the asymptotic proofs.
+
 Compile the manuscripts with Tectonic.
 
 ```sh
@@ -234,8 +266,13 @@ tectonic -X compile recovery.tex
 tectonic -X compile units.tex
 tectonic -X compile sections.tex
 tectonic -X compile projections.tex
+tectonic -X compile cyclic.tex
 ```
+
+## Bibliographic note
+
+Reference 4 in [Uniform projections](projections.pdf) gives a variant of the title. The archived work by C. Ibáñez Sánchez is [A simultaneous residue obstruction for square-mean additive bases](https://zenodo.org/records/25484960).
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the four further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the five further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.

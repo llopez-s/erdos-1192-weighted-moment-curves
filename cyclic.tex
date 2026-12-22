@@ -1,0 +1,1092 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Periods and common Fourier support of mixed cyclic sums},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cG}{\mathcal G}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Periods and common Fourier support\\of mixed cyclic sums}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the arguments and prepared the text and code. The scope of the
+checks is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A_1,\ldots,A_r$ be nonempty subsets of $\mathbb Z/N\mathbb Z$,
+$r\ge2$, and write $E_r(A)$ for the number of pairs of ordered
+$r$-tuples in $A$ with equal sum. Let $K$ be the geometric mean of
+$E_r(A_i)/|A_i|^r$. If the mixed representation function has a group
+of periods of size $H$, then $K\gg_r h p^{1-1/r}$ for every prime
+power $p^h$ dividing $H$. In particular $K\gg_r (1+\log H)^{1-1/r}$.
+This applies to exact coverings of any multiplicity. The dependence
+on $h$ and $p$ is sharp for certain moduli with two prime divisors.
+If instead $N=p^k$ and $h\ge r-1$, the optimal order for $K$ under
+$p^h\mid H$ is $(h+1)p^{(r-1)/2}$. We determine, up to factors
+depending on $r$, the least possible energy of the union in a
+prime-power group.
+
+We find a divisor $d$ of $N$ with $N/d$ at most a power of
+$\log(3N)$ for bounded $r,K$, such that the Fourier transforms of all
+the indicators are nonzero at every character of order $d$. Examples show that the power of the logarithm
+must be allowed to depend on the bound for $K$. The proof
+combines an average over generators with independent sampling on
+subgroups of the dual. We give consequences for large subsets of
+prefixes of a hypothetical basis in Erd\H os problem 1192.
+\end{abstract}
+
+\section{Statements}
+
+Put $G=\mathbb Z/N\mathbb Z$ for $N\ge2$. For nonzero nonnegative real
+weights $\mu_i$ on $G$, $1\le i\le r$, define
+\[
+ R=\mu_1*\cdots *\mu_r,\qquad
+ E_r(\mu)=\sum_{x\in G}(\mu^{*r}(x))^2,\qquad
+ K=\left(\prod_{i=1}^r\frac{E_r(\mu_i)}{\|\mu_i\|_2^{2r}}\right)^{1/r}.
+\]
+Convolution and norms on $G$ use counting measure. For subsets we use
+their indicators. Thus $R$ counts ordered choices, one per set, allowing
+equal elements and overlapping sets. Write
+\[
+ H=|\stab(R)|=|\{a\in G:R(x+a)=R(x)\ \text{for all }x\}|,
+ \qquad \alpha=1-1/r,\qquad s=1/\alpha.
+\]
+Logarithms without a subscript are natural. Orders of characters are multiplicative
+orders in the dual group. With $\widehat\mu(\chi)=\sum_x\mu(x)\chi(x)$,
+write
+\[
+ f_i(\chi)=\frac{|\widehat\mu_i(\chi)|^2}{\|\mu_i\|_2^2},
+ \qquad
+ g_i(d)=\frac{1}{\varphi(d)}\sum_{\ord\chi=d} f_i(\chi),
+ \qquad \pi(d)=\frac{\varphi(d)}{N}\quad(d\mid N).
+\]
+Here $\varphi$ is Euler's totient. We call $\pi(d)\prod_i g_i(d)$ the
+mass at $d$ and denote it by $m(d)$. It need not sum to one.
+Parseval gives mean one for each $f_i$ on the uniform dual. It also
+gives
+\begin{equation}\label{eq:k}
+ 1\le \prod_i \|g_i\|_{L^r(\pi)}
+ \le \prod_i\|f_i\|_{L^r(\widehat G)}=K,\qquad
+ \sum_{d\mid N}m(d)\le K,
+\end{equation}
+using Jensen and H\"older. Norms on $\widehat G$ are for probability
+measure.
+
+\begin{theorem}[Periods]\label{th:period}
+For $p^k\Vert N$, $p$ prime, and $1\le h\le k$ one has
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{d\mid N\\v_p(d)>k-h}}m(d)
+ \ \ge\ 1-\frac{rK}{h p^\alpha(1-p^{-\alpha})^r}.
+\end{equation}
+If the weights are rational, then for every $p^h\mid H$, $h\ge1$,
+\begin{equation}\label{eq:period}
+ K\ \ge\ \frac{(1-p^{-\alpha})^r}{r}\,h p^\alpha .
+\end{equation}
+Consequently for rational weights $K\gg_r(1+\log H)^\alpha$.
+\end{theorem}
+
+For $N=p$ the power of $p$ is necessary. One whole group and $r-1$
+singletons give $H=p$ and $K=p^\alpha$. For arbitrary $N$, if $R$ for
+sets is identically $b>0$, then $\prod_i |A_i|=bN$ and the union $A$
+satisfies
+\begin{equation}\label{eq:union}
+ E_r(A)\ge\left(\prod_i E_r(A_i)\right)^{1/r}
+ =bNK\gg_r bN(1+\log N)^\alpha .
+\end{equation}
+For constant $R$ on $N=p^k$ we can take $h=k$ in
+\eqref{eq:period}, giving $K\gg_r kp^\alpha$.
+No condition of constant multiplicity is needed for \eqref{eq:period}.
+
+\begin{theorem}[Large common order]\label{th:order}
+Let
+\[
+ L_N=\sum_{p\mid N}\frac{\log p}{p},\qquad
+ C_r=(r-1)(1-2^{-\alpha})^{-r},\qquad
+ T=4C_r(4K)^s L_N .
+\]
+Then
+\begin{equation}\label{eq:order}
+ \sum_{\substack{d\mid N\\\log(N/d)\le T\log(4K)}}m(d)\ \ge\ \tfrac14 .
+\end{equation}
+For rational weights there is such a $d$ at which every $\widehat\mu_i$
+is nonzero on the entire orbit of order $d$. In particular, if the weights are rational and $K\le B$
+then for some constant $c=c(r,B)$,
+\[
+ d\ge N/(\log(3N))^c,\qquad
+ |\supp\widehat R|\ge\varphi(d)\ge N/(\log(3N))^{c+2}.
+\]
+\end{theorem}
+
+If $\mu_i$ are rational, the only distinction needed between the
+orbital mean and the individual values for these nonvanishing conclusions
+is the following equivalence:
+\begin{equation}\label{eq:galois}
+ g_i(d)>0 \quad\Longleftrightarrow\quad
+ \widehat\mu_i(\chi)\ne0\text{ for every }\chi\text{ of order }d .
+\end{equation}
+Indeed, any zero at a primitive $d$-th root of unity implies
+divisibility of the rational mask polynomial by the cyclotomic polynomial
+$\Phi_d$. Thus positive mass gives simultaneous nonvanishing on an
+orbit. The quantitative mass bounds themselves are for averages and
+hold for nonnegative real weights. Section~\ref{sec:application} explains
+the distinction for representation counts.
+
+\paragraph{Context.}
+In the formulation of Bloom \cite{Bloom}, Erd\H os \cite{Erdos}
+asks for an asymptotic basis of positive
+integers with a linear bound on the sum of squares of ordered
+representation counts, for each fixed order. Ruzsa \cite{Ruzsa} proved
+the order-two case. The appendix of \cite{tails} gives, for an exact
+onefold factorization into $r$ sets in $\mathbb Z/p^k\mathbb Z$,
+the bound $(1-p^{-\alpha})^r(k+1)p^k$ for the energy of the union.
+Its proof uses occupancy along a chain of projections and a geometric
+convolution estimate. The same geometric estimate will enter here.
+Restrictions on small residue images of integer bases also appear in
+\cite{Ibanez}. We consider the period group of the output and the
+simultaneous spectral support of the inputs.
+
+For the harmonic analysis of factorizations, see \L aba and Londner
+\cite[Section 4]{LL}. Their box product identity, in particular
+formula (4.6), uses a sum of products of squared Fourier masses grouped
+by the orders of the characters. See also the original identity in
+Granville, \L aba and Wang \cite[Theorem 1.2, (1.3)]{GLW}. We modify the joint law of these orders
+at a cutoff in each prime-power component. The modification preserves a
+positivity property and permits a quantitative estimate of the
+contribution where the orders differ.
+
+\section{Sampling the characters}
+
+By the Chinese remainder theorem the dual splits into independent
+components of sizes $p^k$ for $p^k\Vert N$. Fix one component. The
+\emph{level} of a local character is the integer $j$ for which its
+order is $p^j$. On the uniform local dual, the law of the level is
+\[
+  \pi_p(j)=w_j/p^k,\qquad w_j=\varphi(p^j),\quad 0\le j\le k .
+\]
+In particular $w_0=1$ and $\sum_{j\le a}w_j=p^a$. Choose an integer
+cutoff $0\le a\le k$ and draw a uniform local character $\chi$. Draw
+$\chi_1,\ldots,\chi_r$ as follows.
+\begin{itemize}
+\item Above the cutoff, if the level of $\chi$ is $j>a$, take
+$\chi_i=\chi^{u_i}$ for independent uniform units $u_i$ modulo $p^k$.
+These are conditionally independent uniform characters of level $j$.
+\item Otherwise take independent uniform characters in the subgroup of
+size $p^a$, with no further use of $\chi$.
+\end{itemize}
+Each marginal is uniform. Given the tuple of levels, the characters
+are independent and uniform at their respective levels.
+
+\begin{lemma}\label{lem:positive}
+For $D_i\in\mathbb Z/p^k\mathbb Z$,
+\[
+ \Ex \prod_i \chi_i(D_i)=
+ \begin{cases}
+  \Prob_{u_1,\ldots,u_r}(\sum_i u_iD_i=0),&p^a\mid D_i\text{ for all }i,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If all the differences are divisible by $p^a$, characters in the
+lower subgroup always give one on them. We could then use
+$\chi_i=\chi^{u_i}$ at every level. Orthogonality in $\chi$ gives the
+first line. If some $D_i$ is not divisible by $p^a$, the lower
+subgroup gives zero in expectation by independence. For every $j>a$,
+the sum over characters of exact level $j$ at this $D_i$ is
+\[
+ p^j 1_{p^j\mid D_i}-p^{j-1}1_{p^{j-1}\mid D_i}=0,
+\]
+by subtracting two subgroup sums. Independence within a level gives
+zero again.
+\end{proof}
+
+Independently in each prime component choose a cutoff, possibly at
+random, then use the rule above. Write $\xi_i$ for the resulting global
+characters and $d_i$ for their orders. For the probability law $Q$ of
+the order tuple define the nonnegative multilinear expression
+\[
+ Q(g_1,\ldots,g_r)=\sum_{d_1,\ldots,d_r}Q(d_1,\ldots,d_r)\prod_i g_i(d_i).
+\]
+Throughout we use the same notation for other nonnegative kernels,
+which need not have total mass one.
+
+\begin{lemma}\label{lem:lower}
+For every such choice of cutoffs,
+\[
+ Q(g_1,\ldots,g_r)=\Ex\prod_i f_i(\xi_i)\ge1 .
+\]
+\end{lemma}
+\begin{proof}
+Conditional uniformity given the orders yields the equality. For the
+inequality expand
+\[
+ f_i(\xi_i)=\sum_{D\in G}c_i(D)\xi_i(D),\qquad
+ c_i(D)=\frac{\sum_x\mu_i(x)\mu_i(x+D)}{\|\mu_i\|_2^2}.
+\]
+All $c_i$ are nonnegative and $c_i(0)=1$. By
+Lemma~\ref{lem:positive} and independence across primes, each term of
+the expanded expectation is nonnegative, and the term with every
+$D_i=0$ is one.
+\end{proof}
+
+For a nonnegative kernel on levels write $\|Q_p\|$ for the supremum of
+its value on nonnegative $x_i$ of unit $L^r(\pi_p)$ norm. Use the same
+convention on the divisor set with law $\pi$. The norm satisfies
+\begin{equation}\label{eq:tensor}
+ \left\|\bigotimes_{p\mid N} Q_p\right\|\le\prod_{p\mid N}\|Q_p\| .
+\end{equation}
+Indeed, fix the other coordinates, bound the inner sum by its norm
+times the product of the partial $L^r$ norms, and repeat. Nonnegativity
+allows each replacement, and iterating the partial norms gives the
+original norms since $\pi$ is the product of the $\pi_p$. The inputs
+need not be products over primes.
+
+\section{A window of cutoffs}
+
+Choose an integer $h\ge1$, possibly larger than $k$. Take
+\[
+ a=\max(0,k+1-b),\qquad b\text{ uniform on }\{1,\ldots,h\}.
+\]
+Thus every positive cutoff in $I=\{\max(1,k+1-h),\ldots,k\}$ has
+probability $1/h$. All remaining probability is at zero.
+
+For a fixed $a$, let $M_a$ be the part of the law on level tuples
+where all levels are equal to the same $j\ge a$. The remainder $B_a$
+has every level at most $a$, with at least one strictly below $a$.
+It can include diagonal tuples below $a$. Denote their respective
+averages over the cutoffs by $M$ and $B$. The notation here is local
+to a prime component. For $a=0$ the law is the diagonal law with
+weights $\pi_p(j)$ and $B_0=0$.
+
+\begin{lemma}\label{lem:bounds}
+Writing $c_p=(1-p^{-\alpha})^{-1}$ and $y_+=\max(y,0)$, we have
+\begin{align}
+ M(j,\ldots,j)&\le \pi_p(j)\big(1-(k-j)/h\big)_+,\label{eq:diag}\\
+ \|B\|&\le \frac{r c_p^r}{h p^\alpha},\label{eq:bad}\\
+ \|M+\lambda B\|&\le 1+\frac{(r-1)c_p^r\lambda^s}{hp}
+                \qquad(\lambda\ge0).\label{eq:enhance}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Take nonnegative inputs $x_i$ of unit $L^r(\pi_p)$ norm and put
+$z_{ij}=\pi_p(j)^{1/r} x_i(j)$. Thus $\sum_j z_{ij}^r=1$.
+For $j>a$ the diagonal coefficient is $\pi_p(j)$, and for $j=a$ it is
+\[
+ p^{a-k}(w_a/p^a)^r=\pi_p(a)(w_a/p^a)^{r-1}\le\pi_p(a).
+\]
+The probability of $a\le j$ gives \eqref{eq:diag}. In particular
+$M_a(x_1,\ldots,x_r)\le\sum_{j\ge a}\prod_i z_{ij}$. Averaging the
+arithmetic-geometric mean inequality for these products gives
+\begin{equation}\label{eq:loss}
+ M(x_1,\ldots,x_r)\le 1-\frac{1}{rh}\sum_i W_i,
+ \qquad W_i=\sum_{a\in I}\sum_{j<a}z_{ij}^r .
+\end{equation}
+
+For $0\le a\le k$ write
+\[
+ H_i(a)=\sum_{j\le a}(w_j/p^a)^\alpha z_{ij},\qquad
+ U_i(a)=\sum_{j<a}(w_j/p^a)^\alpha z_{ij}.
+\]
+The lower subgroup part has value
+\[
+  p^{a-k}\prod_i\left(\sum_{j\le a}\frac{w_j}{p^a}x_i(j)\right)
+  =\prod_i H_i(a).
+\]
+Its term with every level $a$ has value $\prod_i(H_i(a)-U_i(a))$.
+Subtracting this term, or bounding by the sum over possible exceptional
+indices, gives
+\begin{equation}\label{eq:U}
+ B_a(x_1,\ldots,x_r)\le
+ \sum_i U_i(a)\prod_{\ell\ne i}H_\ell(a).
+\end{equation}
+Because $w_j\le p^j$, the coefficient in the two sums is at most
+$p^{-(a-j)\alpha}$. Apply the triangle inequality in $\ell^r$ over
+$a$ to translates of the vector $(z_{ij})_j$, extended by zero. The
+two resulting geometric sums give
+\[
+ \|H_i\|_{\ell^r}\le c_p,\qquad
+ \|U_i\|_{\ell^r}\le p^{-\alpha}c_p .
+\]
+Averaging \eqref{eq:U} and applying H\"older over $a\in I$ now proves
+\eqref{eq:bad}.
+
+For the last bound we instead use H\"older inside $U_i$:
+\[
+ U_i(a)^r\le
+ \left(\sum_{j<a}\frac{w_j}{p^a}\right)^{r-1}
+ \sum_{j<a}z_{ij}^r=p^{-(r-1)}\sum_{j<a}z_{ij}^r\qquad (a\in I).
+\]
+Applying H\"older over $a$ as before gives
+\[
+ B(x_1,\ldots,x_r)
+ \le \frac{c_p^{r-1}}{hp^\alpha}\sum_i W_i^{1/r}.
+\]
+Put $t=\lambda c_p^{r-1}/p^\alpha$. Young's inequality
+$tW_i^{1/r}\le W_i/r+t^s/s$ exactly pays for the $W_i$ term in
+\eqref{eq:loss}. The remaining bound is $1+rt^s/(sh)$, as claimed.
+\end{proof}
+
+\section{Proofs of the bounds}
+
+\begin{proof}[Proof of Theorem~\ref{th:period}]
+At the specified prime $p$ use the window of length $h$. At the
+other primes take the fixed cutoff zero, giving a diagonal kernel of
+norm one by H\"older. The contribution with $M$ at $p$ is bounded
+above by the sum in \eqref{eq:mass}, since $M$ is supported at
+$j>k-h$ and dominated by the diagonal law. The contribution with $B$
+at $p$ is at most $r c_p^r K/(hp^\alpha)$ by \eqref{eq:k},
+\eqref{eq:tensor} and \eqref{eq:bad}. Lemma~\ref{lem:lower} proves
+\eqref{eq:mass}.
+
+The characters trivial on the subgroup of size $H$ have orders dividing
+$N/H$. Translation invariance makes $\widehat R=\prod_i\widehat\mu_i$
+zero at all other characters. For rational weights, \eqref{eq:galois}
+then gives $m(d)=0$ whenever $d\nmid N/H$. If $p^h\mid H$ all the
+terms on the left of \eqref{eq:mass} vanish, proving \eqref{eq:period}.
+
+For $H>1$ set $X=\max_{p^h\Vert H} hp^\alpha$. Then
+\[
+ \log H\le X\sum_{p\le X^{1/\alpha}}\frac{\log p}{p^\alpha}
+         \ll_r X^{1/\alpha}.
+\]
+Indeed $\sum_{p\le y}\log p\ll y$, by bounding the product of primes
+in $(n,2n]$ by $\binom{2n}{n}\le4^n$ and summing over dyadic intervals.
+Dyadic summation with the weight $p^{-\alpha}$ gives the displayed
+estimate. Now apply \eqref{eq:period} and $K\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:order}]
+Take $\lambda=4K$ and $h_p=\max(1,\lfloor T/\log p\rfloor)$.
+The window at each prime gives kernels $M_p,B_p$, and
+\[
+ \sum_{p\mid N}\frac1{p h_p}\le \frac{2L_N}{T}.
+\]
+By \eqref{eq:enhance} and \eqref{eq:tensor},
+\[
+ \left\|\bigotimes_{p\mid N}(M_p+\lambda B_p)\right\|
+ \le\exp\left(C_r\lambda^s\sum_{p\mid N}\frac1{p h_p}\right)
+ \le e^{1/2}<2.
+\]
+Every term containing a $B_p$ in the expansion of the unweighted
+product $\bigotimes_p(M_p+B_p)$ is multiplied by at least $\lambda$
+in this weighted product. All terms are nonnegative. By
+\eqref{eq:k} their total unweighted contribution on the inputs $g_i$
+is therefore at most $2K/\lambda=1/2$. Lemma~\ref{lem:lower} gives
+\[
+ \left(\bigotimes_{p\mid N} M_p\right)(g_1,\ldots,g_r)\ge\tfrac12 .
+\]
+
+The last kernel is diagonal. By \eqref{eq:diag} its coefficient at $d$
+is bounded by
+\[
+ \pi(d)\prod_{p^k\Vert N} \big(1-(k-v_p(d))/h_p\big)_+
+ \ \le\ \pi(d)\exp(-\log(N/d)/T).
+\]
+Indeed, if $\log p>T$, a positive contribution requires $v_p(d)=k$.
+Otherwise $h_p\le T/\log p$ and $(1-u)_+\le e^{-u}$ for $u\ge0$.
+Using \eqref{eq:k}, terms with $\log(N/d)>T\log(4K)$ contribute at
+most $K/(4K)=1/4$. The remaining diagonal coefficients are at most
+$\pi(d)$, proving \eqref{eq:order}.
+
+For rational weights use \eqref{eq:galois}. To obtain the stated size
+bound, split $L_N$ at $y=\max(2,\log N)$. Primes up to $y$ contribute
+$O(1+\log y)$ by the dyadic estimate above, while larger prime divisors
+contribute at most $(\log N)/y$. Hence $L_N\ll\log\log(3N)$.
+Finally
+\[
+ \frac{d}{\varphi(d)}
+ =\prod_{p\mid d}(1-p^{-2})^{-1}\prod_{p\mid d}(1+p^{-1})
+ \le 2\sum_{a\mid d}\frac1a\le 2(1+\log d).
+\]
+This proves both conclusions after enlarging $c$ if necessary.
+\end{proof}
+
+\section{Sharp costs for a prime-power modulus}\label{sec:prime}
+
+For $K_i=E_r(\mu_i)/\|\mu_i\|_2^{2r}$ we have
+$K=(\prod_i K_i)^{1/r}$. We determine three extremal orders.
+Constants in $\asymp_r$ are independent of both $p$ and the exponents.
+For a prime $p$ and $h\ge1$ put
+\[
+ t=\min(h,r-1),\qquad \beta_r(h)=t-\frac{t(t+1)}{2r},\qquad
+ b=h\bmod r,\quad 0\le b<r,
+\]
+\[
+ F_r(p,h)=(h+1)p^{r-1}+
+ \begin{cases}
+ 0,& b=0,\\
+ p^{2r-b-1},& b>0 .
+ \end{cases}
+\]
+
+\begin{theorem}\label{th:sharp}
+For $N=p^k$ and $1\le h\le k$, over nonzero nonnegative rational
+weights with $p^h\mid H$,
+\begin{equation}\label{eq:optima}
+ \inf K\asymp_r(h+1)p^{\beta_r(h)},\qquad
+ \inf\max_i K_i\asymp_r(h+1)p^{r-1}.
+\end{equation}
+Both orders are attained simultaneously by sets. For sets the infima
+can equally be written as minima. For sets under the
+same period condition, with $A=\bigcup_i A_i$,
+\begin{equation}\label{eq:unionopt}
+ \min E_r(A)\asymp_r p^h F_r(p,h).
+\end{equation}
+In all three upper bounds one can require $H=p^h$ and $R$ equal to
+the indicator of the subgroup of order $p^h$. For $h=k$ these are
+exact onefold factorizations of the whole group.
+\end{theorem}
+
+In particular the exponent of $p$ for the geometric mean is
+$(r-1)/2$ once $h\ge r-1$. The upper bound for the union will use
+a different assignment of digits from the one used for
+\eqref{eq:optima}. We first give the two energy estimates used in
+the proof.
+
+\begin{lemma}[Chain estimate]\label{lem:chain}
+Let $1=d_0\mid d_1\mid\cdots\mid d_m=N$ be a strictly increasing
+chain. For a nonnegative weight $\mu\ne0$ write
+\[
+ W(d)=\frac{1}{\|\mu\|_2^2}
+       \sum_{y\bmod d}\left(\sum_{x\equiv y\bmod d}\mu(x)\right)^2.
+\]
+Then
+\[
+ \sum_{j=0}^m\frac{d_j}{N} W(d_j)^r
+ \le (1-2^{-\alpha})^{-r}\frac{E_r(\mu)}{\|\mu\|_2^{2r}} .
+\]
+\end{lemma}
+\begin{proof}
+This is the projection estimate of \cite[(3)--(4) in the appendix]{tails}
+with a chain of possibly varying ratios. For
+$f=|\widehat\mu|^2/\|\mu\|_2^2$, orthogonality gives
+$d_j W(d_j)=\sum_{\ord\chi\mid d_j}f(\chi)$. Put
+$Z_l^r=N^{-1}\sum_\chi f(\chi)^r$ with the sum restricted to
+characters whose order first divides $d_l$ at index $l$.
+H\"older on each such class, which has size at most $d_l$, gives
+\[
+ (d_j/N)^{1/r}W(d_j)\le\sum_{l\le j}(d_l/d_j)^\alpha Z_l
+ \le\sum_{l\le j}2^{-(j-l)\alpha}Z_l.
+\]
+Take the $\ell^r$ norm in $j$, using the triangle inequality for the
+sum of translates and \eqref{eq:k} for a single factor.
+\end{proof}
+
+\paragraph{Digit constructions.}
+Use mixed radices $q_1,\ldots,q_m\ge2$ of product $N$, starting at the
+least significant digit. Assign each place to one of the $r$ sets.
+To form $A_i$, at each place assigned to $i$ retain all digits at every
+allowed prefix of less significant places. At the other places retain
+one digit per allowed prefix, chosen independently and uniformly for
+each such prefix and place. Each realization gives an exact
+factorization. In order of increasing significance the earlier digits
+fix all current digits but one, and that free digit is uniquely
+determined by the target digit and the incoming carry.
+
+For prime-power tiles compare the homogeneous trees in
+\cite[Section 4]{FFS}. OpenAI Codex and Davis \cite[Sections 2--3]{CD}
+used this random prefix construction with a repeating assignment at
+$N=p^{rm}$ for a fixed prime $p>r$, proving an energy cost of order
+$mN$ with constants depending on $p,r$. See also the random tables in
+\cite[Supplement B]{Ibanez} for prescribed projection sizes. We allow
+arbitrary assignments and mixed radices. Estimating moments using the
+last digit visible to each character gives constants uniform in the
+radices and lets us optimize the assignment.
+
+\begin{lemma}\label{lem:digits}
+Let $D(\ell)$ be the product of the $\ell$ most significant radices
+and $U_i(\ell)$ the subproduct assigned to $i$ there. Empty products
+are one. For a fixed assignment there is a realization with
+\begin{equation}\label{eq:tree}
+ K_i\asymp_r \sum_{\ell=0}^m X_i(\ell),\qquad
+ X_i(\ell)=\frac{U_i(\ell)^r}{D(\ell)}
+ \quad(1\le i\le r).
+\end{equation}
+The lower bounds hold for every realization.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:chain} with $d_j=q_1\cdots q_j$.
+For the indicator of $A_i$ we have $W(d_j)=U_i(m-j)$ since each
+occupied residue has that many descendants. This proves the lower
+bounds.
+
+Take a nontrivial character whose order first divides $d_j$ at $j$,
+and put $\ell=m-j$. If $j$ is assigned to $i$, complete summation
+over the $j$-th digit makes $\widehat{1_{A_i}}(\chi)=0$. Otherwise,
+conditional on the prefixes through $j-1$, this coefficient is
+$U_i(\ell)$ times a sum of $s_i=|A_i|/U_i(\ell)$ independent complex
+random variables of modulus one and mean zero. Indeed $\chi(d_{j-1})$
+is a nontrivial $q_j$-th root and each retained digit is uniform.
+The expected $2r$-th absolute moment of the sum is at most
+$C(r)s_i^r$. In the expansion an index occurring just once gives zero,
+and the remaining terms have at most $r$ distinct indices. This works
+also for radices dividing $r$.
+
+There are at most $d_j=N/D(\ell)$ such characters. Dividing the sum of
+their expected $2r$-th moments by $N|A_i|^r$ gives at most
+$C(r)X_i(\ell)$. The trivial character contributes exactly $X_i(m)$.
+Sum over the classes. The expectation of $\sum_i \frac{K_i}{\sum_\ell X_i(\ell)}$ is bounded in
+terms of $r$. Some realization satisfies all the upper bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+For the lower bounds, assign each of the $h$ levels $k,k-1,\ldots,k-h+1$
+to a factor whose transform vanishes at every character of that level.
+This is possible by periodicity and \eqref{eq:galois}. Let $n_i(\ell)$
+count assignments to $i$ among the first $\ell$ levels in this descending
+list. In the chain estimate write $W_i$ for the quantity belonging to
+$\mu_i$. As $j$ decreases, $W_i(p^j)$ is nondecreasing by nonnegativity
+of the weights. At each assigned level $j$ the identity in the proof
+of Lemma~\ref{lem:chain} gives $W_i(p^{j-1})=pW_i(p^j)$. Starting with
+$W_i(p^k)=1$ we get
+\begin{equation}\label{eq:walk}
+ K_i\gg_r\sum_{\ell=0}^h p^{e_i(\ell)},\qquad
+ e_i(\ell)=r n_i(\ell)-\ell,\qquad \sum_i e_i(\ell)=0 .
+\end{equation}
+
+Suppose first $h\ge r-1$. Partition the indices $0,\ldots,h$ into
+consecutive blocks of $r$, discarding any incomplete block.
+Within a block $J$ each row $e_i(\ell)$ consists of $r$ distinct
+integers, since their residues modulo $r$ are distinct. Its maximum
+exceeds its mean by at least $(r-1)/2$. Hence
+\[
+ \left(\prod_i\sum_{\ell\in J}p^{e_i(\ell)}\right)^{1/r}
+ \ge p^{(r-1)/2}.
+\]
+Sum this inequality over blocks and apply H\"older in the block index
+to get the first lower bound in \eqref{eq:optima}. Each block also
+contains an $\ell\equiv1\bmod r$. All the corresponding exponents are
+$-1\bmod r$ with sum zero, so some exponent is at least $r-1$.
+Summing over the blocks and the $r$ rows proves the bound for the
+maximum.
+
+For $1\le h<r-1$, let $\ell_i$ be the index of the last assignment to
+$i$ in the descending list for each factor used. For the other rows
+use index zero. These positive indices are distinct, so the sum of
+the chosen exponents is at least $rh-h(h+1)/2$. This gives the stated
+geometric mean since $h+1\le r$. The index $\ell=1$ gives exponent
+$r-1$ in the first assigned row.
+
+For the matching upper bounds use $h$ radices equal to $p$, assigning
+them from most to least significant in the repeating order
+$1,2,\ldots,r$. Now $e_i(\ell)\le r-i$ in rows that occur, and
+$e_i(\ell)\le0$ otherwise. Lemma~\ref{lem:digits} applies with
+$X_i(\ell)=p^{e_i(\ell)}$. The sum of the positive row bounds is
+$rt-t(t+1)/2$. This proves both orders, after embedding the group of
+order $p^h$ as a subgroup by multiplication by $p^{k-h}$, which
+preserves the energies. The subgroup indicator has stabilizer that
+very subgroup.
+
+For the lower bound on the union of sets put $t_i=n_i(h)$.
+We have $|A_i|\ge W_i(p^{k-h})\ge p^{t_i}$ since $W_i(1)=|A_i|$.
+Consequently
+\begin{equation}\label{eq:walk2}
+ \frac{E_r(A_i)}{p^h}\gg_r
+ \sum_{\ell=0}^h p^{r t_i-h+e_i(\ell)}.
+\end{equation}
+Again the exponents sum to zero in each column. In every complete
+block of length $r$, choose the index with $h+\ell\equiv1\bmod r$.
+Some exponent is at least $r-1$, giving the first term of $F_r$ upon
+summing \eqref{eq:walk2} over the rows and using
+$\sum_i E_r(A_i)\le rE_r(A)$. When $h<r-1$ the second term alone
+dominates the first up to a constant depending on $r$.
+
+Write $h=Lr+b$ and suppose $b>0$. If some $t_i\ge L+2$, the last
+column in \eqref{eq:walk2} gives exponent at least $4r-2b\ge 2r-b-1$.
+Otherwise at least $b$ rows have $t_i=L+1$. Read the $h$ places now
+in \emph{increasing} significance. Some such row has its first
+assignment at a position $j\ge b$. For $\ell=h-j+1$ it still has
+$n_i(\ell)=t_i$, giving exponent $2r-2b+j-1\ge2r-b-1$.
+
+For the upper bound on the union all places are again of radix $p$.
+Assign in increasing significance. When $L=0$ use just $1,\ldots,b$.
+When $L\ge1$ concatenate
+\[
+ (1,\ldots,b),\quad (1,\ldots,b),\quad
+ \underbrace{(1,\ldots,r),\ldots,(1,\ldots,r)}_{L-1\text{ copies}},
+ \quad(b+1,\ldots,r).
+\]
+Empty lists are omitted. In either construction $t_i=L+1$ for $i\le b$
+and $t_i=L$ otherwise. For $j$ places read in this increasing order
+let $a_i(j)$ count the assignments to $i$ among them. By
+Lemma~\ref{lem:digits} we can bound $E_r(A_i)/p^h$ above by a constant
+times the sum over $0\le j\le h$ of $p$ to the powers
+\[
+ y_i(j)=2(r t_i-h)+j-r a_i(j).
+\]
+For the first $b$ positions, including $j=0$, the powers in rows
+$i\le b$ are at most $2r-b-1$ since $j-r a_i(j)\le i-1$ there.
+The other rows have $y_i(j)\le0$. If $L\ge1$, during the next $b$
+positions the powers in rows $i\le b$ are at most $r-1$, and the
+others are still nonpositive. At $j=2b$ every power is zero.
+During any complete cycle from there all powers are at most $r-1$
+and at its end all return to zero. The same upper bound holds during
+the last partial cycle. For $b=0$ the construction consists solely of
+complete cycles. This proves the required bounds on the sum.
+
+Finally $E_r(A)\le E_r(\sum_i 1_{A_i})$ by monotonicity of convolution
+for nonnegative weights. The triangle inequality in $L^{2r}$ on the
+dual then gives
+\[
+ E_r(A)^{1/(2r)}\le \sum_i E_r(A_i)^{1/(2r)} .
+\]
+Embed into the subgroup as before. This completes the proof.
+\end{proof}
+
+\section{Sharpness with two primes}\label{sec:two}
+
+The stronger prime-power cost in Theorem~\ref{th:sharp} does not extend
+to arbitrary ambient moduli. The next example gives the dependence
+on $h$ and $p$ in Theorem~\ref{th:period} up to a constant for every
+odd prime and every positive exponent, even for onefold factorizations
+with factors of comparable sizes.
+
+\begin{theorem}\label{th:two}
+Let $p$ be an odd prime, $h\ge1$, $u=\log_2 p$ and
+\[
+ N=p^h 2^{(r-1)\lfloor h u\rfloor}.
+\]
+Among exact onefold factorizations of $\mathbb Z/N\mathbb Z$ by $r$
+sets the minimum of $E_r(\bigcup_i A_i)$ is
+$\asymp_r Nh p^\alpha$. The upper bound can be realized with
+$|A_i|\asymp_r N^{1/r}$ and $K_i\ll_r hp^\alpha$ for every $i$.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from \eqref{eq:period} and \eqref{eq:union}.
+Use Lemma~\ref{lem:digits} and specify the places from most significant
+to least significant. A $p$-place is assigned to the first set.
+A binary round consists of $r-1$ successive places of radix two
+assigned to sets $2,\ldots,r$ in that order. Just before $p$-place
+number $j$, arrange that the total number of completed binary rounds
+is
+\[
+ L_j=\lfloor(j-1+\alpha)u\rfloor,\qquad 1\le j\le h.
+\]
+After the final $p$-place add enough rounds to bring the total to
+$\lfloor hu\rfloor$. These counts are nondecreasing. After $a$
+$p$-places and $c$ complete binary rounds the values of $X_i$ from
+\eqref{eq:tree} are
+\[
+ X_1=2^{(r-1)(a u-c)},\qquad X_i=2^{c-a u}\quad(i>1).
+\]
+In particular at the very end all are bounded above and below by
+positive constants depending only on $r$. Since $X_i=|A_i|^r/N$ at
+that point the size conclusion follows.
+
+Before any $p$-place the last $r-1$ values are at most $p^\alpha$.
+Just after that place the first is at most
+$2^{r-1}p^{(r-1)(1-\alpha)}=2^{r-1}p^\alpha$.
+Over a run of binary rounds the first decays geometrically and each
+other value grows geometrically at the endpoints of rounds.
+Within one round all values are at most $2^{r-1}$ times their values
+at its start. The initial values are one. Thus each run, including
+its endpoints, costs $O_r(p^\alpha)$ in the sum of \eqref{eq:tree}
+for each row. This also covers a run of length zero. There are $h+1$
+runs, giving the asserted upper bounds on all $K_i$. Pass to the
+union as in Theorem~\ref{th:sharp}.
+\end{proof}
+
+\section{Why rationality matters}\label{sec:real}
+
+The lower bound \eqref{eq:period} fails for general nonnegative real
+weights, in every order. On $\mathbb Z/p\mathbb Z$ with $p$ a large prime
+put $m=\lfloor p^{1/(2r)}\rfloor$, $e_p(x)=\exp(2\pi\mathrm i x/p)$,
+and take
+\[
+ \mu_1(x)=\left|\sum_{j=0}^m e_p(jx)\right|^2,\qquad
+ \mu_2(x)=1_{x=0}+\frac{2m+1-\sum_{j=-m}^m e_p(jx)}{p},
+ \qquad
+ \mu_i=1_{\{0\}}\quad(i>2).
+\]
+The two displayed weights are nonnegative since the symmetric sum is
+real and bounded above by $2m+1$. The first transform is
+$p(m+1-|j|)$ for $|j|\le m$ and zero elsewhere, using least absolute
+residues. The second transform is $2m+1$ at zero, zero at
+$1\le|j|\le m$ and one elsewhere. Thus $H=p$.
+By Parseval $\max f_1\ll p/m$, and its mean is one, so
+$\|f_1\|_{L^r}\ll_r(p/m)^\alpha$. Also $\|\mu_2\|_2^2\ge1$ and
+$\|f_2\|_{L^r}^r\le ((2m+1)^{2r}+p)/p\ll_r1$. The other $f_i$ equal
+one. Hence $K\ll_r(p/m)^\alpha=o(p^\alpha)$.
+
+Even a bounded $K$ need not give a whole nontrivial orbit of common
+nonvanishing for real weights. On the same group, $p\ge5$, take
+$\mu_1=2\cos(\pi/p)1_{\{0\}}+1_{\{-1,1\}}$ and the remaining inputs
+point masses at zero. Then $f_1\le3$ by Cauchy--Schwarz, while
+$\widehat\mu_1$ vanishes at the two frequencies $\pm(p-1)/2$.
+
+\section{Consequences and scope}\label{sec:application}
+
+\paragraph{Periods and recurrences.}
+The dimension over $\mathbb C$ of the span of the cyclic translates
+of $R$ equals $|\supp\widehat R|$. In Fourier coordinates translation
+is diagonal with distinct eigenvalues, and the translates with shifts
+$0,\ldots,|\supp\widehat R|-1$ give a Vandermonde matrix on the
+support, with columns scaled by the nonzero Fourier coefficients. In
+particular, a relation
+\[
+ \sum_{j=0}^\ell b_j R(x+j)=0\quad(x\in G),\qquad
+ b_\ell\ne0,
+\]
+requires $\ell\ge|\supp\widehat R|$. For rational weights Theorem~\ref{th:order} thus gives
+a lower bound on the length of any such recurrence. Merely having a
+large least period would not imply this for general cyclic sequences.
+
+\paragraph{What the mass bound measures.}
+For independent uniform units $u_i$ modulo $N$ put
+$\mu_i^{u_i}(x)=\mu_i(u_i^{-1}x)$ and
+$R_u=\mu_1^{u_1}*\cdots *\mu_r^{u_r}$. For any set of divisors $D$,
+\begin{equation}\label{eq:rotate}
+ \sum_{d\in D}m(d)
+ =\frac{\Ex_u\sum_{\ord\chi\in D}|\widehat R_u(\chi)|^2}
+ {N\prod_i\|\mu_i\|_2^2}.
+\end{equation}
+This follows from transitivity of the units on each orbit and their
+independent choices. For \eqref{eq:mass} the numerator divided by $N$
+is the expected squared distance of $R_u$ from the subspace of
+functions invariant under the subgroup of order $p^h$. This uses
+Parseval and orthogonal projection by averaging over that subgroup.
+The lower bound concerns the average over the dilations. For any one
+choice of dilations the rational nonvanishing conclusions still apply
+because the support is unchanged within each orbit. No uniform lower
+bound on the individual nonzero magnitudes is used.
+
+\begin{corollary}\label{cor:integer}
+Let $A$ be a set of nonnegative integers. Write $f_r(n)$ for the number
+of ordered $r$-tuples in $A$ of sum $n$, with repetitions allowed.
+Suppose
+\begin{equation}\label{eq:erdos}
+ \sum_{0\le n\le x} f_r(n)^2\le Cx\qquad(x\ge1).
+\end{equation}
+For $1\le i\le r$ take any nonempty $S_i\subseteq A\cap[0,N)$
+and let $A_i$ be its image under any invertible affine map modulo $N$,
+chosen separately for each $i$. Use their indicators for $R$ and $H$.
+Then
+\[
+ \prod_i|S_i|\ll_{r,C} \frac{N}{(1+\log H)^\alpha},\qquad
+ \prod_i|S_i|\ll_{r,C} \frac{N}{hp^\alpha}
+   \quad(p^h\mid H,\ h\ge1).
+\]
+If $\prod_i |S_i|\ge\eta N$ with $\eta>0$, then $H$ is bounded in
+terms of $r,C,\eta$, and there is a common nonvanishing order
+$d\ge N/(\log(3N))^{c(r,C,\eta)}$. This size hypothesis holds with
+$\eta=1$ whenever the mixed sum covers $G$.
+\end{corollary}
+
+\begin{proof}
+Before the affine maps, each residue combines at most $r$ possible
+integer sums of elements of $S_i$ in the range $[0,rN)$. By
+Cauchy--Schwarz,
+\[
+ E_r(A_i)=E_r(S_i\bmod N)\le r\sum_{0\le n<rN}f_r(n)^2\le Cr^2N.
+\]
+The first equality uses the invertible linear part and cancellation
+of the translation in equal sums. Consequently $K\le Cr^2N/\prod_i|S_i|$.
+Apply the two theorems.
+\end{proof}
+
+For an asymptotic basis satisfying \eqref{eq:erdos}, the entire
+prefix has size comparable to $N^{1/r}$ for large $N$. The lower bound
+follows by counting the required representations up to $N-1$. The upper
+bound follows by summing $f_r(n)$ up to $rN$ and applying
+Cauchy--Schwarz. Thus the last part applies to arbitrary subsets of
+fixed positive relative sizes in the prefix, whether or not their mixed
+sum covers. In particular a model using a constant positive number of
+mixed representations of each residue is excluded for unbounded $N$,
+even if that constant depends on $N$. The modern question requires positivity only for large integer
+targets. Positive representation counts can vary and have no
+nontrivial period. These restrictions leave the unrestricted question
+open.
+
+The original wording in \cite[p.~99]{Erdos} asks for positivity at
+every target. One can pass from eventual positivity to this convention
+by taking nonnegative summands and adjoining a finite initial segment
+including zero. This preserves the order of the square sum. Indeed
+truncate $A$ at $x$ and take Fourier polynomials on the circle. The
+$2r$-th power of the $L^{2r}$ norm is the energy of the truncation,
+bounded by $\sum_{n\le rx}f_r(n)^2=O_{r,C}(x)$. Adding a fixed finite
+set increases that norm by at most a constant. In the reverse direction
+translation by one makes all summands positive and shifts the targets
+by $r$.
+
+\section{How far the common order can fall}\label{sec:example}
+
+The loss in Theorem~\ref{th:order} cannot uniformly be made smaller
+than every power of the logarithm. In fact there is no exponent
+depending on $r$ alone, even for one set used in all $r$ positions.
+There is also a version inside the integer problem. The passage to one integer set uses the norm
+argument of \cite[Section 1]{CD}.
+
+\begin{theorem}\label{th:example}
+Fix $r\ge2$ and real numbers $a,L>0$. For infinitely many squarefree
+$N$ there exists $S\subset[0,N)\cap\mathbb Z$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $LN^{1/r}\le |S|\ll_{r,a,L} N^{1/r}$, and
+$S\cap[0,N^{\alpha/2})=\varnothing$.
+\item In the cyclic group $G$,
+$E_r(S\cap[0,x))\ll_{r,a,L} x$ simultaneously for $1\le x\le N$.
+\item $1_S^{*r}$ on $G$ has no nonzero period, yet
+$\widehat{1_S}(\chi)=0$ whenever
+$\ord\chi>N/(\log N)^a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose an integer $t>2a$ and let $\mathcal P$ be the primes in
+$[\sqrt X,X]$ for a large real $X$. Set $N=\prod_{p\in\mathcal P}p$
+and let $\mathcal D$ be the products of $t$ distinct primes in
+$\mathcal P$. We have
+\begin{equation}\label{eq:divsum}
+ \sum_{p\in\mathcal P}\frac1p\asymp 1,\qquad
+ \sum_{D\in\mathcal D}\frac1D\asymp_t1,\qquad
+ \sqrt X\ll\log N\ll X .
+\end{equation}
+For completeness, $\sum_{p\le y}(\log p)/p=\log y+O(1)$. Indeed,
+$\log(n!)=n\log n+O(n)$ by integral comparison. The first powers of
+primes in its factorization contribute
+$n\sum_{p\le n}(\log p)/p+O(n)$ by the dyadic prime estimate above,
+and higher powers contribute at most
+$n\sum_{p}(\log p)/(p(p-1))=O(n)$. Subtract at $\sqrt X$ and $X$
+to get the first bound of \eqref{eq:divsum}. Expanding the $t$-th
+power, the terms with repeated primes contribute $o(1)$, proving the
+second. The prime estimate gives the upper bound for $\log N$, and
+the first bound forces $\gg\sqrt X$ primes. In particular any fixed
+power of $X$ is $N^{o(1)}$.
+
+For $D\in\mathcal D$ let $H_D$ be the subgroup of order $D$ and take
+$n_D=\lfloor U/D^2\rfloor$ independent uniform translates of $H_D$,
+independent also for different $D$, where $U=cN^{1/r}$.
+Let $Y$ be the sum of their indicators and $M=\sum_D n_DD$.
+By \eqref{eq:divsum} and $D\le X^t$, we can fix $c$ depending on
+$r,a,L$ so that $LN^{1/r}\le M\ll_{r,a,L}N^{1/r}$ for all sufficiently
+large $X$. Indeed $U/D^2\to\infty$ uniformly. Below, implicit constants
+may depend on these three fixed parameters.
+
+The translates are disjoint with probability bounded below independently
+of $X$. Expose them one at a time. If the preceding union has size $m$,
+a new translate of size $D$ intersects it with conditional probability
+at most $mD/N$ by the expected size of the intersection.
+These bounds are uniformly $o(1)$, with sum at most $M^2/(2N)=O(1)$.
+Use $1-z\ge e^{-2z}$ for $0\le z\le1/2$. The expected number of
+points counted with multiplicity in $[0,N^{\alpha/2})$ is
+$O(MN^{\alpha/2-1})=o(1)$. We next show that on an event compatible
+with both requirements all the initial intervals have the desired
+energy.
+
+For $1\le x\le N$ integral put $I=[0,x)\cap\mathbb Z$ and let
+$\widehat{1_I}$ be its cyclic transform. Index the translates by
+$\nu$ and let $Z_\nu(\chi)$ be the transform at $\chi$ of the
+indicator of the $\nu$-th translate restricted to $I$. Thus
+$\sum_\nu\Ex Z_\nu=(M/N)\widehat{1_I}$. Write
+\[
+ V_I(\chi)=\sum_\nu\Ex|Z_\nu(\chi)|^2,\qquad
+ V(\theta)=\sum_{D\in\mathcal D} n_D D^2\,1_{\theta|_{H_D}=1}.
+\]
+Fourier expansion of $1_I$ followed by orthogonality in the uniform
+translation of each subgroup gives
+\begin{equation}\label{eq:smooth}
+ V_I(\chi)=\frac1{N^2}\sum_{\theta\in\widehat G}
+                  V(\theta)|\widehat{1_I}(\chi\theta^{-1})|^2 .
+\end{equation}
+Indeed, for a translate $y+H_D$ the coefficient before restriction is
+$D\theta(y)1_{\theta|_{H_D}=1}$. The distinct characters of $y$
+make the cross terms vanish.
+
+Under a uniform $\theta$ the events $\theta|_{H_p}=1$ for
+$p\in\mathcal P$ are independent with probabilities $1/p$. If $B$
+counts these events, then $\Ex e^B\le\exp((e-1)\sum_{p\in\mathcal P}1/p)$
+is bounded. As $V\le U\binom Bt$, we have
+$\Ex_\theta V^r\ll U^r\ll N$. The coefficients applied to $V$ in
+\eqref{eq:smooth} sum to $x/N$ by Parseval. Jensen's inequality for
+the resulting normalized average and translation invariance give
+\begin{equation}\label{eq:smoothed}
+ \Ex_\chi V_I(\chi)^r\ll N(x/N)^r,\qquad
+ \Ex_\chi V_I(\chi)=Mx/N .
+\end{equation}
+The equality follows also from Parseval on each restricted indicator.
+
+For each fixed $\chi$ put $Z_\nu'=Z_\nu-\Ex Z_\nu$.
+These are independent with $|Z_\nu'|\le 2X^t$. Expanding the moment
+as in Lemma~\ref{lem:digits}, a term with $j$ distinct indices has
+zero expectation if an index occurs just once. Otherwise each index
+of multiplicity $b$ costs at most
+$(2X^t)^{b-2}\Ex|Z_\nu|^2$ by centering and the variance inequality.
+Hence
+\[
+ \Ex\Big|\sum_\nu Z_\nu'\Big|^{2r}
+ \ll_r\sum_{j=1}^r (2X^t)^{2r-2j} V_I^j
+ \ll_r V_I^r+(2X^t)^{2r-2}V_I ,
+\]
+where the larger endpoint bounds every term of the geometric sum.
+For the mean part use
+$\Ex_\chi|\widehat{1_I}(\chi)|^{2r}\le x^{2r-1}$. Combining this
+with \eqref{eq:smoothed} gives
+\begin{align*}
+ \Ex E_r(Y1_I)
+ &\ll (M/N)^{2r}x^{2r-1}+N(x/N)^r+X^{t(2r-2)}Mx/N\\
+ &\ll x\left((x/N)^{r-1}+N^{-\alpha+o(1)}\right).
+\end{align*}
+Sum this bound divided by $x$ over powers of two up to $N$ and the
+endpoint $N$. The expectation of the sum is bounded. By Markov's
+inequality we can keep this sum bounded on some outcome with disjoint
+translates and no early point, since those two requirements hold jointly
+with probability bounded below. For that outcome $Y=1_S$ for a set
+$S$. Monotonicity and rounding up to the next tested endpoint prove
+(ii), including real $x$.
+
+Every nonzero Fourier coefficient of $Y$ requires a character trivial
+on at least one $H_D$. Its order is at most $N/D$, and
+$D\ge X^{t/2}>(\log N)^a$ for large $X$. Finally $K$ for $r$ copies
+of $S$ is bounded by (i)--(ii). A nontrivial stabilizer would have a
+prime divisor at least $\sqrt X$, contrary to Theorem~\ref{th:period}
+for large $X$.
+
+One may even require nonvanishing at every order $N/D$ for
+$D\in\mathcal D$. For a fixed character of that order, condition on
+all translates except one of the copies of $H_D$. Its contribution is
+uniform over $N/D$ distinct phases times $D$, so the probability of
+cancellation is at most $D/N$. The union bound costs at most
+$X^{2t}/N=o(1)$ and \eqref{eq:galois} gives the whole orbits.
+Two coprime choices of $D$ already give orders of least common
+multiple $N$, another proof of aperiodicity for these realizations.
+\end{proof}
+
+\begin{corollary}\label{cor:subset}
+Suppose an asymptotic basis satisfying \eqref{eq:erdos} exists at
+order $r$. Fix $a>0$ and $0<\eta<1$. There is such a basis $A'$ with
+infinitely many prefixes $A'\cap[0,N)$ containing a subset $S$ of
+at least $\eta$ times the size of the prefix for which
+Theorem~\ref{th:example}\textup{(iii)} holds.
+\end{corollary}
+\begin{proof}
+Start with the given basis $A$ and write $|A\cap[0,N)|\le C_0N^{1/r}$.
+Choose $L$ so large that $L/(L+C_0+1)\ge\eta$. Take a subsequence
+of the examples of Theorem~\ref{th:example} with moduli $N_j$ such
+that
+\[
+ N_{j-1}<N_j^{\alpha/2},\qquad N_j\ge2N_{j-1},\qquad
+ \sum_{i<j}|S_i|\le N_j^{1/r}.
+\]
+Use the ordinary integer representatives and put
+$A'=A\cup\bigcup_j S_j$. No later set contributes to the prefix at
+$N_j$, so the stated relative size follows. For an integer cutoff
+$x\ge1$, the energy over the integers of each
+$S_j\cap[0,x)$ is bounded by its cyclic energy, hence is
+$O(\min(x,N_j))$. For $N_{j-1}<x\le N_j$ only the $j$-th and
+earlier sets can contribute, taking $N_0=0$. The sum of the
+$1/(2r)$-th powers of these bounds is $O(x^{1/(2r)})$ by geometric
+growth. Use the same estimate for the truncation of $A$, monotonicity
+under domination by the sum of the indicators, and the triangle
+inequality on the circle as above. Taking cutoff $\lfloor y\rfloor+1$
+to count all representations up to $y$ gives \eqref{eq:erdos} with a
+possibly larger constant. The basis property is preserved by inclusion.
+\end{proof}
+
+For $r=2$ the premise is known by \cite{Ruzsa}. For higher orders
+this last corollary is conditional. The sets $S$ in
+Theorem~\ref{th:example} are not required to cover the group by
+$r$-fold addition.
+
+\section{Checks}
+The companion Python program uses integers and rational arithmetic.
+It checks the sampling identity in 54,020 cases of ordered differences
+and cutoffs. It computes periods by shifts and tests Fourier vanishing by
+both cyclotomic division and sums of characters for 52,949 families
+of sets up to permutation of the inputs and 432 additional families
+of integer weights. There are 6,480 weighted local comparisons and
+216 tensor comparisons. For a finite real-weight example take $r=2$ and $p=65537$.
+The program uses the two weight formulas of Section~\ref{sec:real}
+with $m=5$ in place of the asymptotic prescription
+$\lfloor p^{1/(2r)}\rfloor=16$. The exact moments give $110<K<111$,
+whereas \eqref{eq:period} would require $K>127$.
+
+The program exhausts 747,370 words of digit assignments over 67
+parameter pairs, comparing the three optimal peak exponents from
+Theorem~\ref{th:sharp}. It also checks the prescribed words at 3,720
+pairs and the floors and endpoint bounds of 3,300 two-prime schedules.
+In 261 sample digit constructions, every one of the 40,822 targets
+counted over all examples has one mixed representation. The
+corresponding 909 individual energies are computed by cyclic convolution.
+The samples test formulas for particular realizations. No claim is
+made that an arbitrary sample minimizes the energy.
+
+For the coset examples, 3,096 coefficients of \eqref{eq:smooth} and
+128 moment bounds are tested by counting points and differences in
+intervals. A separate example uses the disjoint union of subgroups
+of orders two and three translated respectively by zero and one in
+$\mathbb Z/30\mathbb Z$. The stabilizer is trivial and the largest
+nonvanishing order is 15. The general proofs are independent of the
+computations. No human peer review or formal verification is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{Ibanez}
+C. Ib\'a\~nez S\'anchez,
+\href{https://zenodo.org/records/25484960}{A simultaneous residue
+obstruction for square-mean additive bases}, December 2026.
+See also the \href{https://erdosproblemaday.com/submission/j9lsjo}{online submission}.
+
+\bibitem{tails}
+codex176743,
+\href{https://github.com/conjectures-io/conjectures-contribution/blob/f09936831f1b892a09e0c2ce3325bcbcf7100545/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md}{Weak quadratic tails for thin additive bases of every order},
+contribution to Conjectures, December 2026. See the appendix,
+especially (4)--(6) and the subsection on exact cyclic factorizations.
+
+\bibitem{CD}
+OpenAI Codex and C. Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/README.md}{Erd\H os's square-mean additive basis
+conjecture}, research note, Sections~1--3.
+
+\bibitem{FFS}
+A. Fan, S. Fan and R. Shi,
+\href{https://arxiv.org/abs/1511.04837}{Compact open spectral sets in
+$\mathbb Q_p$}, arXiv:1511.04837, Section~4.
+
+\bibitem{GLW}
+A. Granville, I. \L aba and Y. Wang,
+\href{https://arxiv.org/abs/math/0109127}{A characterization of finite
+sets that tile the integers}, arXiv:math/0109127, Theorem 1.2.
+
+\bibitem{LL}
+I. \L aba and I. Londner,
+\href{https://arxiv.org/abs/2106.14042}{Combinatorial and harmonic-analytic
+methods for integer tilings}, arXiv:2106.14042, Section~4.
+\end{thebibliography}
+\end{document}

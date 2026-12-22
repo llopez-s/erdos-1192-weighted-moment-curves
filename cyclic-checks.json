@@ -1,0 +1,169 @@
+{
+  "cosets": {
+    "aperiodic_example_modulus": 30,
+    "coefficient_comparisons": 3096,
+    "moment_comparisons": 128,
+    "subgroup_shifts_counted_with_multiplicity": 17568
+  },
+  "digit_trees": {
+    "sample": [
+      {
+        "energies": [
+          8192,
+          5120,
+          3824
+        ],
+        "n": 512,
+        "r": 3,
+        "rows": "123123123",
+        "sizes": [
+          8,
+          8,
+          8
+        ],
+        "union": 470958
+      },
+      {
+        "energies": [
+          5264,
+          5120,
+          8192
+        ],
+        "n": 512,
+        "r": 3,
+        "rows": "321321321",
+        "sizes": [
+          8,
+          8,
+          8
+        ],
+        "union": 471390
+      },
+      {
+        "energies": [
+          22599,
+          9981,
+          141
+        ],
+        "n": 243,
+        "r": 3,
+        "rows": "12312",
+        "sizes": [
+          9,
+          9,
+          3
+        ],
+        "union": 339332
+      },
+      {
+        "energies": [
+          7023,
+          12735,
+          243
+        ],
+        "n": 243,
+        "r": 3,
+        "rows": "32121",
+        "sizes": [
+          9,
+          9,
+          3
+        ],
+        "union": 391187
+      },
+      {
+        "energies": [
+          1721875,
+          971,
+          545
+        ],
+        "n": 625,
+        "r": 3,
+        "rows": "1231",
+        "sizes": [
+          25,
+          5,
+          5
+        ],
+        "union": 3483567
+      },
+      {
+        "energies": [
+          476227,
+          851,
+          3125
+        ],
+        "n": 625,
+        "r": 3,
+        "rows": "3211",
+        "sizes": [
+          25,
+          5,
+          5
+        ],
+        "union": 2660068
+      }
+    ],
+    "totals": {
+      "individual_energies": 909,
+      "projection_counts": 3556,
+      "targets": 40822,
+      "trees": 261,
+      "with_composite_radix": 96,
+      "with_radix_dividing_r": 121
+    }
+  },
+  "integer_weights": {
+    "aperiodic_full_order_absent": 0,
+    "constant": 84,
+    "families": 432,
+    "families_with_dilation_checks": 15,
+    "full_order_absent": 288,
+    "prime_power_periods": 520,
+    "proper_nontrivial_period": 204,
+    "relative_dilations": 524,
+    "windows": 1260
+  },
+  "local": {
+    "local_laws": 108,
+    "unweighted_comparisons": 1620,
+    "weighted_comparisons": 6480
+  },
+  "prime_power": {
+    "assignment_words": 747370,
+    "constructed_pairs": 3720,
+    "exhausted_pairs": 67
+  },
+  "products": {
+    "tensor_comparisons": 216,
+    "tensor_laws": 36
+  },
+  "real_weight_example": {
+    "k_squared": "560217020591782621/45930955914722",
+    "m": 5,
+    "p": 65537,
+    "r": 2
+  },
+  "sampler": {
+    "cases": 54020,
+    "ordered_difference_tuples": 14276,
+    "positive": 8655,
+    "zero": 45365
+  },
+  "subsets": {
+    "aperiodic_full_order_absent": 0,
+    "constant": 3123,
+    "families": 52949,
+    "families_with_dilation_checks": 4213,
+    "full_order_absent": 7096,
+    "prime_power_periods": 10573,
+    "proper_nontrivial_period": 3973,
+    "relative_dilations": 29543,
+    "windows": 124105
+  },
+  "two_primes": {
+    "binary_runs": 54450,
+    "empty_runs": 1169,
+    "schedules": 3300
+  }
+}
