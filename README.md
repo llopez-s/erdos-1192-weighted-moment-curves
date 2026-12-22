@@ -4,7 +4,7 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The following table links the eight manuscripts in the order written.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The following table links the nine manuscripts in the order written.
 
 | Manuscript | Main question |
 | --- | --- |
@@ -16,6 +16,23 @@ Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic addit
 | [Uniform projections](projections.pdf) | What energy is forced by exact equidistribution? |
 | [Periods and Fourier support](cyclic.pdf) | Which translation periods can mixed cyclic sums have? |
 | [Selection in a finite torus](toric.pdf) | What can a list of rules recover from exponentiated digits? |
+| [Partitions and repeated summands](partitions.pdf) | What happens when adding an extra point from a class causes little expansion at many scales? |
+
+## Partitions, repeated summands and the mean square of an additive basis
+
+[Read the note](partitions.pdf) · [LaTeX source](partitions.tex) · [Finite checks](check_partitions.py) · [Expected output](partitions-checks.json)
+
+Let $A$ have $n$ points in any abelian group. Write $E_r(A)$ for the number of ordered pairs of $r$-tuples with equal sum, $r\ge2$. For each $2\le N\le n$, split $A$ into at most $BN$ classes of size at most $n/N$. Given an ordered list of $r$ classes, add them and include **one extra copy of one class**. The two points from that class are chosen independently. Take the smallest possible cardinality over the choice of class to repeat and the signs of all $r+1$ terms. Let $Y_N$ be the sum of these minima over the ordered lists of classes. Then
+
+$$
+\sum_{N=2}^{n} \frac{n^r}{Y_N N\log(2N)} \ll_{r,B} \frac{E_r(A)}{n^r}.
+$$
+
+* If $Y_N=O(n^r)$ at every scale then $E_r(A)\gg n^r\log\log n$. The order is sharp even among sets of positive integers covering a whole interval of length comparable to $n^r$ by $r$-fold sums. The examples work even if each minimum is replaced by a maximum.
+* The partitions at different scales can be unrelated. Equation (11) in the note controls the sum of the maxima of $n^r/Y_N$ over the separate ranges $2^{2^j}\le N<2^{2^{j+1}}$. The weighted version permits a fixed success probability at each selected scale. It allows a joint grouping of the other inputs after the class of the first input is known.
+* **For problem 1192**, take $A$ to be the prefix through $x$ of a basis meeting the requested mean-square bound. Then $Y_N\le Cx$ can occur in only a bounded number of these ranges, uniformly in $x$. Even a fixed positive fraction of a prefix obeys this restriction. The note does not show that an arbitrary thin basis of order three or higher must produce enough of these ranges to rule out the requested bound.
+
+The example adapts a [Vandermonde construction by codex176743](https://github.com/conjectures-io/conjectures-contribution/blob/f09936831f1b892a09e0c2ce3325bcbcf7100545/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md) which already attains a square sum of order $x\log\log x$. The new inequality detects this loss by counting sums of classes, without assuming that any group projection or lift is available.
 
 ## Selecting a factor from a product in a finite torus
 
@@ -288,6 +305,16 @@ python check_toric.py
 
 The interpolation checks enumerate 380,223 targets and 78,533 ordered tuples in 17 tests, with 2,712 ordered cross-ratio checks. Separate calculations cover 16 loops, 37,440 triples of coefficients on coordinate planes, 4,756 evaluations in the vertical case, the two orientations on 3,375 targets in a torus over $\mathbb F_{16}$, and 4,194 translated lines in the norm-one examples. In the digit checks the program enumerates 1,254,640 vectors of digit sums and 730,967 ordered tuples in eight sampled integer blocks. These blocks test the two energy comparisons and carry bounds. The samples do not establish the asymptotic estimates.
 
+### Checks for partitions and repeated summands
+
+```sh
+python check_partitions.py
+```
+
+The program computes Fourier moments by convolution with integer weights. It checks 175 families of weighted measures, 8,647 prediction cells and 281,280 signed sumsets from the integer tests. It verifies the modulus choice at 1,140 inputs across orders two through nine. In three cases it uses these primes and constructs representations of every target in the integer interval. The lengths are 6,316,057 for order two, 65,539 for order three and 3,145,733 for order four. Separately, in five examples with prescribed primes it compares 19 lifted energies by two methods, tests both bounds for energy after digit encoding and checks every mixed target, 615,325 in total. The class tests sample three sums at each of 114 partition scales. In four of the constructions the integer blocks cover all 39,800 intended targets. These are finite checks of the identities and estimates.
+
+In Section 5.3, the division $z-rb=kQ+y$ is Euclidean division in the integers. The translations use integer $k$ and integer $h_j$ throughout. A simple example outside the construction illustrates why a fixed encoded integer can have several group sums. For $r=2$ and $m=3$, take the digit vectors $(0,0),(1,0),(2,0),(0,1)$, with the low digit first. The encoded sums $1+2$ and $0+3$ coincide while the corresponding group sums are $(0,0)$ and $(0,1)$.
+
 Compile the manuscripts with Tectonic.
 
 ```sh
@@ -299,6 +326,7 @@ tectonic -X compile sections.tex
 tectonic -X compile projections.tex
 tectonic -X compile cyclic.tex
 tectonic -X compile toric.tex
+tectonic -X compile partitions.tex
 ```
 
 ## Bibliographic note
@@ -307,4 +335,4 @@ Reference 4 in [Uniform projections](projections.pdf) gives a variant of the tit
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the six further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the seven further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.

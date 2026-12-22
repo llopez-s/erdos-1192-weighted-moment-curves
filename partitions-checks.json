@@ -1,0 +1,20 @@
+{
+  "bands": 875,
+  "energy_comparisons": 38,
+  "families": 175,
+  "integer_families": 15,
+  "integer_targets": 39800,
+  "lifted_energies": 19,
+  "mixed_targets": 615325,
+  "partition_scales": 114,
+  "prediction_cells": 8647,
+  "prime_steps": 1411,
+  "prime_targets": 1140,
+  "recursive_blocks": 3,
+  "recursive_lifts": 4,
+  "recursive_targets": 9527329,
+  "sampled_classes": 342,
+  "sign_checks": 69176,
+  "signed_sumsets": 281280,
+  "variable_cells": 2750
+}

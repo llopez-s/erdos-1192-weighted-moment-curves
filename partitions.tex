@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Partitions, repeated summands and the mean square of an additive basis},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\mass}{\operatorname{mass}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Partitions, repeated summands and the mean square of an additive basis}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the argument and prepared the text and code. The scope
+of the checks is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an integer $r\ge2$. Let $A$ have $n$ elements in an abelian
+group. Partition $A$ into $O(N)$ classes of size at most
+$n/N$. For each ordered list of $r$ classes, form the sumset
+with an extra copy of one class. The two choices of a point
+from that class are independent.
+The repeated class and all signs may vary with the selection.
+If the sum of the resulting cardinalities is $O(n^r)$ at every
+integer scale $2\le N\le n$, then $E_r(A)\gg n^r\log\log n$.
+The partitions can be unrelated. The bound is sharp even for
+sets of positive integers whose $r$-fold sum contains an interval
+of length comparable to $n^r$. We prove a weighted inequality in
+which the other $r-1$ inputs may be grouped jointly after the
+class of the first input is known. The conclusion persists when
+only a fixed positive fraction of the original tuple mass
+lands in the prescribed sets at each scale, summed over its
+cells. These results restrict constructions for Erd\H os
+problem 1192. The unrestricted existence problem in orders
+three and above remains open.
+\end{abstract}
+
+\section{The cost of repeating one class}
+
+Throughout, $r\ge2$ is an integer. Write $E_r(A)$ for the number of ordered pairs of
+$r$-tuples in $A^r$ having the same sum, repetitions allowed.
+For a set $A$ of positive integers put
+\[
+ f_r(m)=|\{(a_1,\ldots,a_r)\in A^r:a_1+\cdots+a_r=m\}|.
+\]
+Following \cite{Bloom}, we ask for each $r$ separately whether
+there is an $A=A_r$ with $f_r(m)>0$ for all large $m$ and
+\begin{equation}\label{eq:goal}
+ \sum_{m\le x} f_r(m)^2=O_r(x).
+\end{equation}
+The initial-interval convention in \cite[p.~99]{Erdos} makes
+no difference here. To cover every nonnegative integer, adjoin
+zero and a sufficiently long finite initial segment. The norm
+inequality \eqref{eq:union} below applied to the prefix through
+$x$, whose energy is bounded by the sum in \eqref{eq:goal}
+through $rx$, preserves the order of the bound. A translation
+by $+1$ converts a nonnegative basis into a positive
+asymptotic basis.
+
+Ruzsa \cite{Ruzsa} proved this in order two. For every order
+codex176743 \cite{Codex} gives a basis with square sum of
+order $x\log\log x$ and proves both bounds for that construction.
+We identify a partition property forcing this loss and verify
+it at every scale in an adaptation of the Vandermonde lift
+from that work.
+
+Let $G$ be a discrete abelian group, written additively. All
+measures and the sets used in finite energy estimates have
+finite support. For a
+list of nonempty sets $C=(C_1,\ldots,C_r)$ define
+\begin{equation}\label{eq:s}
+ D(C)=\min_{\substack{1\le i\le r\\ \epsilon_1,\ldots,\epsilon_{r+1}\in\{-1,1\}}}
+ \big|\epsilon_1 C_1+\cdots+\epsilon_r C_r+
+            \epsilon_{r+1} C_i\big|.
+\end{equation}
+The two choices from $C_i$ are independent. In particular
+$C_i+C_i$ includes sums of distinct elements as well as doubles. For a partition $\cP$
+of $A$ put
+\[
+  Y(\cP)=\sum_{C\in\cP^r}D(C).
+\]
+Without the last term in \eqref{eq:s}, the corresponding sum
+is always at most $|A|^r$, simply by counting tuples.
+
+\begin{theorem}\label{th:main}
+Fix $r\ge2$, $B\ge1$. Let $|A|=n\ge2$. For any subset
+$\mathcal N\subseteq\{2,\ldots,n\}$ choose, for each $N\in
+\mathcal N$, a partition $\cP_N$ of $A$ into at most $BN$
+nonempty classes, each of size at most $n/N$. Then
+\begin{equation}\label{eq:main}
+ \sum_{N\in\mathcal N}
+   \frac{1}{N\log(2N)}\frac{n^r}{Y(\cP_N)}
+ \ \ll_{r,B}\ \frac{E_r(A)}{n^r}.
+\end{equation}
+In particular $Y(\cP_N)\le C n^r$ at all $2\le N\le n$
+forces $E_r(A)\gg_{r,B,C}n^r\log\log n$ as $n\to\infty$.
+\end{theorem}
+
+We allow nonnested partitions, different partitions in each
+position and a new choice of signs and repeated position in
+each summand. In fact the estimate controls a weighted mean of
+reciprocals before any summation of the cardinalities. The
+mass version in Section~\ref{sec:weighted} also permits losses
+in the description of the sumsets.
+
+\begin{theorem}\label{th:sharp}
+For each fixed $r\ge2$ and every sufficiently large integer $X$
+there is $A_X\subseteq [X/(4r),3X]\cap\Z$ with
+$n=|A_X|\asymp_r X^{1/r}$ such that
+\begin{align*}
+ [X,2X)\cap\Z&\subseteq rA_X, &
+ E_r(A_X)&\asymp_r X\log\log X.
+\end{align*}
+For every $2\le N\le n$, $A_X$ has a partition as in
+Theorem~\ref{th:main} with $B=O_r(1)$ and $Y(\cP_N)\ll_r X$.
+This last assertion holds even if one takes the maximum
+in \eqref{eq:s}. The dyadic union is a basis with
+$\sum_{m\le x} f_r(m)^2\asymp_r x\log\log x$ for large $x$.
+\end{theorem}
+
+Here and below $rA$ denotes a sum of $r$ copies. In the example
+the classes can have different directions. In particular, if
+each $C_i$ lies in a coset of a subgroup $H_i$, then
+$D(C)\le |H_1+\cdots+H_r|$, regardless of how the subgroups
+depend on the class. More generally, if $S=C_1+\cdots+C_r$,
+then $D(C)\le\min(|S+S|,|S-S|)$ by fixing one element of each
+of $r-1$ classes in the second copy. Bounds on the total
+sizes of such enclosing sets suffice in Theorem~\ref{th:main}.
+
+Earlier obstructions include the Fourier bound for projections
+with arbitrary fibre sizes and the estimates for chains of
+projections in \cite{Codex}, and the simultaneous
+residue estimates of Ib\'a\~nez S\'anchez \cite{Ibanez}. Those
+results control genuine quotient maps and can give stronger
+conclusions in their settings. Here a partition need not arise
+from a map between groups. The proof uses the sizes of its
+parts to localize a fourth power of the Fourier transforms.
+After a cutoff, the retained values at a given frequency decay
+geometrically along each of four subsequences.
+
+\section{A Fourier estimate for small parts}
+
+Use counting measure on $G$ and probability Haar measure on its
+dual. For a nonnegative measure $\mu$ of finite support put
+\[
+  \widehat\mu(\chi)=\sum_x\mu(x)\overline{\chi(x)},\qquad
+  \cE_r(\mu)=\sum_x(\mu^{*r}(x))^2
+             =\int |\widehat\mu|^{2r}.
+\]
+It suffices to work in a finitely generated subgroup containing
+the supports. The integral identity follows from character
+orthogonality. Write $\widetilde\mu(x)=\mu(-x)$. Products of
+functions $|\widehat\nu|^2$ have nonnegative inverse transforms
+since each is the transform of $\nu*\widetilde\nu$. All measures
+used in such products are nonnegative.
+
+For $j=0,1,\ldots$ set
+\[
+ M_j=2^{2^j},\qquad I_j=(M_j^{-2},M_j^{-1}].
+\]
+
+\begin{lemma}\label{lem:fourier}
+Let $\mu$ be a probability measure. At each $j$ take finitely many
+measures $\nu_{ja}$ with masses $w_{ja}\in I_j$, such that
+$\sum_a\nu_{ja}\le\mu$. The collections are empty except for
+finitely many $j$. For any $r\ge2$,
+\begin{equation}\label{eq:fourier}
+ \left\|\sum_{j,a}\frac{|\widehat\nu_{ja}|^4}{w_{ja}^2}
+                   \right\|_{L^r}
+       \le 6\,\cE_r(\mu)^{1/r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $E=\cE_r(\mu)$, $F=|\widehat\mu|^2$, and define
+\[
+  v_j=\sum_a\frac{|\widehat\nu_{ja}|^4}{w_{ja}^2},
+  \qquad u_j=\sum_a|\widehat\nu_{ja}|^2 .
+\]
+The bound $|\widehat\nu_{ja}|\le w_{ja}$ gives
+$0\le v_j\le u_j\le\sum_a w_{ja}^2\le M_j^{-1}$.
+Although $u_j$ need not be bounded pointwise by $F$, the
+inverse transform of $F-u_j$ is nonnegative. Indeed, expand
+$\mu*\widetilde\mu$ after writing $\mu$ as the sum of the
+parts and a nonnegative remainder. The inverse transform of
+$v_j^{r-1}$ is also nonnegative. Taking the coefficient at zero
+gives
+\begin{equation}\label{eq:replace}
+ \int v_j^r\le\int u_jv_j^{r-1}\le\int Fv_j^{r-1}.
+\end{equation}
+
+The elementary estimate $\sum_a\cE_r(\nu_{ja})\le E$
+follows by counting the terms with all $2r$ entries in the same
+part in the multilinear expansion. By convexity with weights
+$w_{ja}$, adding weight at zero to reach total weight one,
+\[
+ \int v_j^{r/2}
+ \le \sum_a w_{ja}^{1-3r/2} \int |\widehat\nu_{ja}|^{2r}
+ \le M_j^{3r-2} E .
+\]
+Consequently $b_j=v_j\,\one_{\{v_j<M_j^{-8}\}}$ satisfies
+\begin{equation}\label{eq:small}
+ \int b_j^r\le M_j^{-4r}\int v_j^{r/2}\le M_j^{-r-2}E.
+\end{equation}
+Here $\one$ denotes an indicator function.
+
+Write $g_j=v_j-b_j$. Split the indices into the four residue
+classes modulo four. If $j<k$ in one such class have $g_j,g_k>0$
+at the same frequency, then
+\[
+  g_k\le M_k^{-1}\le M_j^{-16}\le 2^{-8}g_j.
+\]
+Thus for each residue class $J$ and each $a\ge1$ we have pointwise
+\begin{equation}\label{eq:decay}
+ \sum_{j\in J}g_j^a\le L\max_{j\in J} g_j^a,
+ \qquad L=101/100,
+\end{equation}
+by summing a geometric series. The maximum is zero if there
+are no nonzero terms. Define
+\[
+ T_J=\left(E^{-1}\sum_{j\in J}\int v_j^r\right)^{1/r},
+ \qquad B_J=\sum_{j\in J}M_j^{-1}.
+\]
+We have $\sum_J B_J\le 1/2+1/4+1/15<5/6$.
+
+Sum \eqref{eq:replace} over $J$ and use H\"older with exponents
+$r$ and $r/(r-1)$. By \eqref{eq:decay} the norm of
+$\sum_{j\in J}g_j^{r-1}$ in the second space is bounded by
+$L(T_J^rE)^{(r-1)/r}$. The corresponding norm for $b_j^{r-1}$
+is at most $M_j^{-1}E^{(r-1)/r}$ by \eqref{eq:small}.
+Since $v_j^{r-1}=g_j^{r-1}+b_j^{r-1}$, we obtain
+\[
+ T_J^r\le L T_J^{r-1}+B_J,\qquad T_J\le L+B_J.
+\]
+The second bound follows by division when $T_J\ge1$ and is
+automatic otherwise. By \eqref{eq:decay} again,
+$\|\sum_{j\in J} g_j\|_r\le L T_J E^{1/r}$. Adding the small
+parts by \eqref{eq:small} and summing over the four classes
+bounds the left side of \eqref{eq:fourier} by
+\[
+ \left(4L^2+(L+1)\tfrac56\right)E^{1/r}<6E^{1/r}.
+\]
+\end{proof}
+
+\begin{remark}
+The constant cannot be reduced to one. In $\Z/3\Z$ let
+$\mu=(\delta_0+\delta_1)/2$. At $j=0$ take its two atoms
+as parts and at $j=1$ split each into two parts of mass $1/4$.
+All other collections are empty. Then $v_0+v_1=3/4$
+identically, while $\cE_2(\mu)=3/8$, giving ratio
+$\sqrt{3/2}$. More generally, for each $0\le j\le J$ split
+each atom into $M_j/2$ equal parts of mass $1/M_j$.
+Then $v_j=1/M_j$ identically. Letting $J$ grow shows that a
+constant valid for all finite families must be at least
+$\sqrt{8/3}\sum_{j\ge0}M_j^{-1}>1.333$. Also, replacing \eqref{eq:replace} by pointwise
+domination would fail already with two atoms of mass $1/2$
+on $\Z/2\Z$ at the nontrivial character.
+\end{remark}
+
+\section{Predictions based on a class}\label{sec:weighted}
+
+Let $\mu_1,\ldots,\mu_r$ be probability measures on $G$. Set
+\[
+ \rho=\mu_2*\cdots*\mu_r,\qquad
+ \cK=\left(\prod_{i=1}^r\cE_r(\mu_i)\right)^{1/r}.
+\]
+At level $j$ select parts $\nu_{ja}$ of $\mu_1$ as in
+Lemma~\ref{lem:fourier}. For each $j,a$ separately take any
+finite family of nonnegative measures $\rho_{jab}$ with
+$\sum_b\rho_{jab}\le\rho$. They may be obtained by grouping
+the remaining tuples in a way that depends on $j,a$. In
+particular they need not factor as convolutions. Denote the
+mass of $\rho_{jab}$ by $u_{jab}$ and omit zero terms.
+
+\begin{theorem}\label{th:weighted}
+For each cell $(j,a,b)$ draw $U,U'$ independently with law
+$\nu_{ja}/w_{ja}$ and independently draw $V$ with law
+$\rho_{jab}/u_{jab}$. For any finite nonempty $D_{jab}\subset G$
+put
+\[
+ \gamma_{jab}=\Pr(U+U'+V\in D_{jab}).
+\]
+Then
+\begin{equation}\label{eq:prediction}
+  \sum_{j,a,b}
+   \frac{(w_{ja}u_{jab}\gamma_{jab})^2}{|D_{jab}|}
+        \le 6\cK.
+\end{equation}
+One may change the signs of $U$, $U'$ and $V$ separately for
+each cell, treating $V$ as a whole in a joint grouping.
+If the remaining inputs have been partitioned
+separately so each $\rho_{jab}$ is a convolution of their
+corresponding parts, each of those inputs can likewise have
+its own sign. In particular with $P_j=\sum_{a,b}w_{ja}u_{jab}
+\gamma_{jab}$ and $Y_j=\sum_{a,b}|D_{jab}|$, one has
+\begin{equation}\label{eq:volume}
+ \sum_{j:Y_j>0}\frac{P_j^2}{Y_j}\le 6\cK.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For one cell suppress the indices. The convolution
+$\sigma=\nu*\nu*\rho_{jab}$ has mass $w^2u\gamma$ on $D$.
+Cauchy--Schwarz and Parseval give
+\[
+ \frac{(wu\gamma)^2}{|D|}
+ \le w^{-2}\|\sigma\|_2^2
+ =\int \frac{|\widehat\nu|^4}{w^2}
+               |\widehat\rho_{jab}|^2 .
+\]
+Reflection of any one convolution factor leaves the integral
+unchanged. For each fixed $j,a$ the sum over $b$ of the integrals
+is bounded by the same integral with $\rho$ in place of
+$\rho_{jab}$. Indeed the convolution with $\rho$ dominates
+the sum of the nonnegative convolutions with the parts, and
+the square of that sum dominates their sum of squares. This
+comparison is made after restoring all positive signs.
+Summing and applying H\"older with $r$ factors, the first
+estimated by \eqref{eq:fourier}, gives
+\[
+ \int \left(\sum_{j,a}\frac{|\widehat\nu_{ja}|^4}{w_{ja}^2}
+      \right)\prod_{i=2}^r|\widehat\mu_i|^2
+ \le 6\cK.
+\]
+Cauchy--Schwarz over the cells of each level proves
+\eqref{eq:volume}.
+\end{proof}
+
+\begin{corollary}\label{cor:variable}
+Suppose that, for each $i,j$, $\mu_i$ is partitioned into
+finitely many nonzero parts, allowing a discarded remainder. For a tuple $C$ of
+parts at level $j$ let $p(C)$ be their product of masses.
+Choose any one part whose mass belongs to $I_j$ and repeat
+it, or omit the tuple. Choose signs and a finite nonempty
+set $D_{j,C}$ for the resulting sum. Let $\gamma_{j,C}$ be
+the conditional probability of landing in that set, taking
+independent draws from the normalized parts, including the
+extra draw. With sums over the retained tuples,
+\begin{equation}\label{eq:variable}
+ \sum_j
+ \frac{\left(\sum_C p(C)\gamma_{j,C}\right)^2}
+      {\sum_C |D_{j,C}|}
+ \le \sum_{j,C}\frac{p(C)^2\gamma_{j,C}^2}{|D_{j,C}|}
+ \le 6r\cK.
+\end{equation}
+Empty levels are omitted. For infinitely many levels the bound
+follows by applying the finite result to each initial segment.
+\end{corollary}
+\begin{proof}
+Use Cauchy--Schwarz on the left. For the other inequality,
+group by the repeated position and apply
+Theorem~\ref{th:weighted} once for each of the $r$ positions.
+\end{proof}
+
+For the uniform measure on a set $A$ of size $n$ we have
+$\cE_r(\mu)=E_r(A)/n^{2r}$. In particular, if all positions
+use this measure and $C=(C_i)$ is a tuple of ordinary classes,
+the summand in the middle of \eqref{eq:variable}, multiplied
+by $n^r$, can be written as
+\[
+ p(C)\,\gamma_{j,C}^2\,\frac{\prod_i |C_i|}{|D_{j,C}|}.
+\]
+The ratio tests expansion relative to the number of choices
+before the extra draw. It is averaged with the probabilities
+of the original tuples.
+
+\section{Consequences at integer scales}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We prove the stronger bound
+\begin{equation}\label{eq:band}
+ \sum_{j\ge0}\max_{\substack{N\in\mathcal N\\ M_j\le N<M_j^2}}
+       \frac{n^r}{Y(\cP_N)}
+ \ll_{r,B} \frac{E_r(A)}{n^r},
+\end{equation}
+where an empty maximum is zero. Choose one maximizing $N_j$
+in every nonempty range. Use uniform probability on $A$ in
+each position. In the partition at $N_j$, each class has mass
+at most $1/M_j$, and the classes of mass at most $M_j^{-4}$
+together have mass at most $B N_j M_j^{-4}\le B/M_j^2$.
+If $M_j^2\ge 2rB$, the tuples using none of those small
+classes have total mass at least $1/2$.
+
+For each such tuple choose a sum attaining \eqref{eq:s},
+using the full sumset for $D_{j,C}$, so $\gamma_{j,C}=1$.
+The repeated class has mass in $I_j$ or $I_{j+1}$. In the
+latter case reindex that collection by $j+1$. Apply
+Corollary~\ref{cor:variable} separately to the two collections.
+Using the middle expression of \eqref{eq:variable} and
+Cauchy--Schwarz at each original $j$, we get
+\[
+  \sum_{j:M_j^2\ge 2rB}\frac{1}{4Y(\cP_{N_j})}
+        \le 12r\,\frac{E_r(A)}{n^{2r}},
+\]
+omitting empty ranges. A single-scale estimate handles the
+bounded number of remaining indices. For each cell with parts
+$\nu_i$ of masses $w_i$ write $\tau=\nu_1*\cdots*\nu_r$.
+For any repeated position, signs and prediction set $D$ with
+conditional success $\gamma$, one has
+\[
+ \frac{(\gamma\prod_i w_i)^2}{|D|}\le \|\tau\|_2^2.
+\]
+Indeed the signed convolution of the $r$ parts with the extra
+\emph{normalized} factor has mass $\gamma\prod_i w_i$ on $D$.
+Its squared norm is at most $\|\tau\|_2^2$ by Parseval, since
+the extra transform has modulus at most one. Apply Cauchy--Schwarz
+on $D$. Restoring positive signs, the squared norms of $\tau$
+sum to at most $E_r(A)/n^{2r}$ over the cells. With full sumsets
+another Cauchy--Schwarz gives $E_r(A)\ge n^{2r}/Y(\cP_N)$.
+This proves \eqref{eq:band}. Since
+$\sum_{M\le N<M^2}1/(N\log(2N))=O(1)$ for $M\ge2$,
+we obtain \eqref{eq:main}. Finally the sum of these weights up
+to $n$ is $\log\log n+O(1)$, by the integral test.
+\end{proof}
+
+A version with large subsets will be useful. Suppose at some
+scales $N$ we are given $A_{i,N}\subseteq A$ with
+$|A_{i,N}|\ge\delta n$ for $1\le i\le r$, where $\delta>0$
+is fixed. Partition each into at most $BN$ classes of size at
+most $n/N$ and use the product of the $r$ partitions in $Y_N$.
+Then \eqref{eq:band} holds with $Y_N$ and with a constant also
+depending on $\delta$. Indeed, keep uniform measure on $A$,
+so the total product mass is at least $\delta^r$. The same
+argument retains at least $\delta^r/2$ when
+$M_j^2\ge 2rB/\delta^r$. At smaller $j$ the total count of
+tuples available to Cauchy--Schwarz is at least $\delta^r n^r$.
+More generally, suppose the sum of prediction probabilities
+weighted as in \eqref{eq:variable} is at least $\eta>0$ at
+each selected scale. Use uniform probability on all of $A$ in
+each position, even for the parts drawn from a subset. Take
+$Y_N$ to be the sum of the cardinalities of the prediction
+sets. At $M_j^2\ge 2rB/\eta$, removing tuples with a small
+class costs at most $\eta/2$ in total success. The last
+single-scale argument handles the other indices. Thus
+\eqref{eq:band} holds with a constant depending on $r,B,\eta$.
+
+\begin{corollary}\label{cor:integer}
+Suppose $A$ is an asymptotic basis satisfying \eqref{eq:goal}.
+Write $A(x)=A\cap[1,x]$. For any fixed $B,C,\delta>0$ the
+number of indices $j$ for which \emph{some} integer
+$N\in[M_j,M_j^2)$ admits the large-subset partitions just
+described for $A(x)$ with $Y_N\le Cx$ is $O_{A,r,B,C,\delta}(1)$,
+uniformly for large $x$. The same conclusion holds for the
+prediction variant with at most $BN$ classes per position
+of size at most $n/N$, where $n=|A(x)|$. Require at each
+qualifying scale a sum of prediction set sizes at most $Cx$
+and aggregate success at least $\eta>0$ under $r$ independent
+uniform draws from all of $A(x)$ followed by the independent
+extra draw from the chosen class. Omitted tuples contribute
+zero success. The bound can then depend on $\eta$.
+\end{corollary}
+
+\begin{proof}
+With $n=|A(x)|$ we have $n^r\gg x$ by coverage,
+$E_r(A(x))\le\sum_{m\le rx} f_r(m)^2\ll_{A,r}x$, and
+$n^r\le E_r(A(x))$ by the diagonal. Apply the preceding estimates.
+\end{proof}
+
+In particular a basis satisfying \eqref{eq:goal} cannot at
+arbitrarily large $x$ contain a positive fraction of its prefix
+organized into such classes with $Y_N=O(x)$ throughout a range
+$2\le N\le L(x)$ tending to infinity. The fraction can be
+chosen afresh at each scale. The conclusion depends on the
+size of the sums of classes after one additional draw. It does
+not follow merely from the possibility of decoding an input
+tuple from its sum.
+
+\section{The matching construction}
+
+We include the details to verify coverage and the sizes of
+the sums simultaneously. The lift, the recursive choice of the
+modulus and the dyadic sequence of integer blocks are adapted
+from \cite[Part I]{Codex}. We use separate tags for the positions
+and subdivide the last relevant line at each intermediate scale.
+
+\subsection{Mixed representations and energy}
+Write $G_m=(\Z/m\Z)^r$. Start at $m=1$ with $r$ copies of
+the singleton. At any stage we have $B_i\subseteq G_m$ of
+size $m$ such that addition bijects $\prod_i B_i$ onto $G_m$.
+Choose a prime $p>rm$, and assign distinct tags $t_{i,b}\in\F_p$
+to all $rm$ labelled points $(i,b)$. Write
+$w(t)=(1,t,\ldots,t^{r-1})$. Replace each $B_i$ by
+\[
+ B'_i=\{(b,vw(t_{i,b})):\ b\in B_i,\ v\in\F_p\}
+      \subseteq G_m\times\F_p^r\simeq G_{mp}.
+\]
+The Chinese remainder theorem applies since $p>m$. First the
+old sum determines the $b_i$. Then the $r$ columns have nonzero
+Vandermonde determinant, so the new sum determines the $r$
+scalars. This proves the bijection at the next stage.
+
+For a fixed $B_i$ let $T_d$ count pairs of $r$-tuples with
+the same old sum using $d$ different points between them.
+Such a pair has $p^{2r-\min(r,d)}$ lifts with equal sums because
+the signed columns have rank $\min(r,d)$. Thus
+\begin{equation}\label{eq:lift}
+ \frac{E_r(B'_i)}{(mp)^r}=\frac{E_r(B_i)}{m^r}
+       +\sum_{d=1}^{r-1}\frac{T_d}{m^r}(p^{r-d}-1).
+\end{equation}
+For $d<r$ the bound $T_d\le m^d d^{2r}$ implies an increase
+$O_r(1)$ if $p/m=O_r(1)$.
+
+For any real target $T\ge1$ we can reach $T/(4r)\le m\le T$
+in $O_r(1+\log\log(3T))$ lifts with $p/m$ bounded in terms of
+$r$ at every step (here the ratio uses the old modulus). If
+$T\le4r$, use $1$. Otherwise recurse at $u=\sqrt{T/(4r)}$.
+With $u/(4r)\le m\le u$, choose a prime
+$T/(2m)<p\le T/m$ by Bertrand's postulate, applied to the
+integer part of $T/(2m)$. Then $p>rm$, $p/m\le(4r)^3$ and
+$T/2<mp\le T$. At each recursion $\log(4rT)$ is halved.
+In particular the final sets satisfy
+\begin{equation}\label{eq:upper}
+ E_r(B_i)\ll_r m^r(1+\log\log(3m)).
+\end{equation}
+
+\subsection{Partitions at every size}
+
+Write the successive moduli as $1=m_0,m_1,\ldots,m_\ell=m$,
+where $m_{t+1}=p_{t+1}m_t$. For any $2\le N\le m$ choose $t$
+with $m_t<N\le m_{t+1}$. A point of $B_i$ is specified by the
+successive scalars of its lifts. Fix its first $t$ scalars, and
+divide the representatives $0,\ldots,p_{t+1}-1$ of the next
+scalar into consecutive intervals of length
+\[
+ L=\lfloor m_{t+1}/N\rfloor
+\]
+with a possible shorter last interval. Let the remaining scalars
+vary freely. Each class has at most $Lm/m_{t+1}\le m/N$ points.
+The number of classes is at most
+$m_t(1+p_{t+1}/L)\le 3N$, since $L\ge m_{t+1}/(2N)$.
+
+Take any $r$ such classes from any of the sets $B_i$, allowing
+repetitions and arbitrary signs. Add a further signed copy of
+one of the classes. The components up through $t$ are fixed.
+At stage $t+1$ the repeated class uses the same direction twice
+and its two scalars combine into at most $2L$ values. Thus
+there are at most $2L^r$ possible sums at this stage. All the
+later components together have at most $(m/m_{t+1})^r$ values.
+Consequently \emph{every} such sumset has size at most
+\begin{equation}\label{eq:class}
+ 2L^r(m/m_{t+1})^r\le 2(m/N)^r.
+\end{equation}
+This holds also when directions from different classes happen
+to coincide. In particular these examples work with
+the maximum in \eqref{eq:s}.
+
+\subsection{Integers, carries and the dyadic union}
+
+For large $X$ take $T=(X/(8r+8))^{1/r}$, the above terminal
+$m$, and $Q=m^r\asymp_r X$. With digit representatives
+$0\le a_j<m$ define
+\[
+ \phi(a)=\sum_{j=0}^{r-1}a_jm^j,\qquad
+ D=\bigcup_{i=1}^r\phi(B_i).
+\]
+For a signed sum of at most $r+1$ points the value in $G_m$
+fixes every signed coordinate total modulo $m$. Each total
+belongs to $[-(r+1)m,(r+1)m]$, so the encoded integer sum has
+at most $(2r+3)^r$ possible values over a fixed group sum.
+This transfers \eqref{eq:class} to the integers up to a
+constant depending only on $r$.
+
+For energy we need the reverse comparison. An integer sum of
+$r$ points determines the residues of their coordinate totals
+up to the carries in the ordinary base-$m$ algorithm, each in
+$\{0,\ldots,r-1\}$. Thus at most $r^r$ group sums can yield
+a given integer. Cauchy--Schwarz on these possibilities and
+then summation over the integer totals give
+$E_r(\phi(B_i))\le r^r E_r(B_i)$. For clarity, for a fixed
+group sum the sum of squares of the counts split by integer
+total is at most the square of their sum.
+
+Set $b=\lfloor X/(2r)\rfloor$. For $X\le z<2X$ write
+$z-rb=kQ+y$ with $0\le y<Q$. Represent the digit vector of
+$y$ by the mixed sum. The encoded total is $y+h$ where
+\[
+ h=\sum_{j=0}^{r-1} h_jm^{j+1},\qquad 0\le h_j\le r-1.
+\]
+Indeed each raw coordinate total is its residue digit plus
+$h_j m$. In particular $0\le h\le2(r-1)Q$. Since
+$kQ\ge X/2-Q$ and $Q\le X/(8r+8)$, we have $kQ-h\ge0$.
+Take $A_X$ to be $b+D$ together with the translates
+$b+D+kQ-h$ for $0\le kQ\le 2X$ and the displayed choices of
+$h$ with $kQ-h\ge0$. There are $O_r(1)$ translates. Adding
+the correction to the first summand proves coverage. All
+points lie between $X/(4r)$ and $3X$ for large $X$, and
+$m\le n=|A_X|\ll_r m$.
+
+For a union of integer sets $U=\bigcup_i U_i$ we have
+\begin{equation}\label{eq:union}
+ E_r(U)^{1/(2r)}\le \sum_i E_r(U_i)^{1/(2r)}.
+\end{equation}
+Disjointify first, using monotonicity of energy under taking
+subsets. Then apply the triangle inequality to the Fourier
+transforms in $L^{2r}$. Hence \eqref{eq:upper} gives
+$E_r(A_X)\ll_r X\log\log X$.
+
+For $2\le N\le m$, partition each translated copy of
+$\phi(B_i)$ by the preceding rule, remove overlaps in any fixed
+order and discard empty classes. The class sizes are at most
+$m/N\le n/N$ and the number of classes is $O_r(N)$. The
+signed sumsets, including the extra copy of any chosen class,
+only shrink upon removing points. By \eqref{eq:class} and the
+first carry comparison their total size over the ordered
+selections is $O_r(N^r(m/N)^r)=O_r(X)$. For $m<N\le n$
+use singletons, since then $n\ll_r N$. Theorem~\ref{th:main}
+now gives $E_r(A_X)\gg_r X\log\log X$.
+
+Finally let $A$ be the union of the $A_{2^j}$ over all
+sufficiently large $j$. For $m\le x$ only sets with
+$2^j\le 4rx$ can contribute to $f_r(m)$. The geometric sum
+of their bounds in \eqref{eq:union} is
+$O_r((x\log\log x)^{1/(2r)})$. Conversely choose a dyadic $X$
+with $x/(6r)<X\le x/(3r)$. All $r$-sums from $A_X$ are
+at most $x$, so their energy gives the matching lower bound.
+This completes the proof of Theorem~\ref{th:sharp}.
+
+As a check, the direct argument of \cite{Codex} also gives the
+lower bound in this example. In \eqref{eq:lift}, $T_1=m$, so each
+step adds at least $(p^{r-1}-1)/m^{r-1}\ge r^{r-1}-1$.
+Since the successive moduli obey $m_{t+1}\le(4r)^3m_t^2$,
+there are $\gg_r\log\log m$ steps. The first carry comparison
+and Cauchy--Schwarz give
+$E_r(B_i)\le(2r+3)^r E_r(\phi(B_i))$ by splitting counts
+first by group sum, then by integer sum. The copy
+$b+\phi(B_i)\subseteq A_X$ supplies the claimed lower bound.
+Theorem~\ref{th:main} treats arbitrary sets with the stated
+partition property, without a lift recurrence.
+
+\section{Scope and reproducibility}
+
+The partitions in Theorem~\ref{th:sharp} are explicit, and
+\eqref{eq:band} rules out a bounded normalized energy when
+this type of small expansion occurs across unboundedly many
+of the indicated ranges. We have no deduction that an
+arbitrary basis must exhibit such partitions.
+
+The companion Python program uses counting and exact rational
+arithmetic. It checks 175 families of weighted measures, 8,647
+prediction cells and 281,280 signed sumsets from the integer
+tests. It checks the modulus selection for 1,140 input sizes
+counted across orders two to nine. For three of them it follows
+the construction through to integer representations of all
+9,527,329 targets in the three blocks. Separately, for five
+towers with prescribed primes it verifies 19 lifted energies by
+two methods, checks both carry bounds on energy, enumerates
+615,325 mixed targets and samples 342 class sums at 114
+partition scales. It checks 39,800 integer targets in the four
+smaller prescribed examples. All asymptotic arguments are
+independent of these calculations. OpenAI Codex (GPT-6) was used for the
+research, writing, computations and separate adversarial checks.
+No human peer review, formal verification or certification of
+priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{Codex}
+codex176743,
+\href{https://github.com/conjectures-io/conjectures-contribution/blob/f09936831f1b892a09e0c2ce3325bcbcf7100545/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md}{Weak quadratic tails for thin additive bases of every order},
+contribution to Conjectures, December 2026. See Part I, Sections~1--4,
+the discussion ``Why repeated lifts leave a loss'' and the notes
+on Fourier bounds for finite projections.
+
+\bibitem{Ibanez}
+C. Ib\'a\~nez S\'anchez,
+\href{https://zenodo.org/records/25484960}{A simultaneous residue
+obstruction for square-mean additive bases}, 2026.
+See also the \href{https://erdosproblemaday.com/submission/j9lsjo}
+{online submission and review}, 21 December 2026.
+\end{thebibliography}
+\end{document}
