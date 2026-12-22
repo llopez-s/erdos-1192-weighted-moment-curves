@@ -1,0 +1,1708 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Selecting a factor from a product in a finite torus},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\AS}{\wp}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\one}{\mathrm{1}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Selecting a factor from a product in a finite torus}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the argument and prepared the text and code. The scope
+of the checks is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B\subseteq(\F_q^\times)^r$, $r\ge3$, have $O(q^r)$ pairs of
+ordered $r$-tuples with equal product. A rational rule, given a
+target, tries to output one member of $B$ in some representation
+of the target as a product of $r$ members of $B$. Even allowing
+the representation and the choice of rule to depend on the target,
+covering every target requires
+$\gg\log q/\log(2D)$ rules of degree at most $D$.
+A fixed list of bounded degree misses a positive proportion.
+With complex $Q$th roots of unity instead of $\F_q^\times$,
+a nonconstant bounded-degree rational function of the product
+equals a prescribed scalar label of the first factor on only
+$O(Q^{r-(r-1)/(2r)})$ tuples for energy $O(Q^r)$. This power
+is best possible even for injective labels and distinct targets.
+The upper bounds on successful selections apply to arbitrary
+integer bases in Erd\H os problem 1192 upon encoding digits
+by powers of a generator. The integer sharpness example
+requires only bounded mean square and uses a sequence of
+radices. Making it a basis is conditional on existence. We classify the identities allowing
+selection of a factor and prove a uniform counting result for
+arbitrary subsets of the resulting lines. In particular we need
+no hypothesis that $B$ lies on algebraic curves.
+\end{abstract}
+
+\section{The selection problem}
+
+Write $k=\F_q$, $K=\bk$ and $\TT=(\mathbb G_m)^r$.
+We also use homogeneous coordinates, identifying $\TT$ with
+the open torus of $\PP^r$ by $x\mapsto[1:x_1:\dots:x_r]$.
+For $B\subseteq \TT(k)$ put
+\[
+ E_r(B)=\#\{(x,y)\in B^r\times B^r:\ \prod_i x_i=\prod_i y_i\}.
+\]
+A rule $R$ has $r$ coordinates given by fractions over $K$ with
+numerators and denominators of total degree at most $D$ in $r$
+variables. It succeeds at $P$ if its denominators are nonzero and
+\begin{equation}\label{eq:success}
+ P=x_1\cdots x_r,\qquad R(P)=x_1,\qquad x_1,\ldots,x_r\in B .
+\end{equation}
+Only one representation need work. Order is immaterial in this
+definition, since the factors can be permuted.
+
+\begin{theorem}\label{th:main}
+Fix $r\ge3$ and $C>0$.
+There are $c>0$ and $L>0$ depending only on $r,C$ such that
+for $q$ sufficiently large and $E_r(B)\le Cq^r$, any list of
+$m\ge1$ rules with respective degree bounds $D_1,\ldots,D_m\ge1$
+satisfying
+\[
+ \sum_{j=1}^m \log(2D_j)\le c\log q
+\]
+misses at least $q^r\exp(-L m)$ targets in $\TT(k)$.
+\end{theorem}
+
+A single rule of degree one can succeed on a positive proportion.
+The obstruction is to approaching full coverage. The dependence
+on $m$ in the theorem is an upper bound on the cost in the exponent.
+We do not know its optimal order.
+
+\begin{corollary}\label{cor:integer}
+Fix $r\ge3$. Let $A\subseteq\mathbb Z_{\ge0}$ and let $f_r(t)$ count ordered
+representations of $t$ by $r$ members of $A$, allowing repetitions.
+Assume $\sum_{0\le t\le X} f_r(t)^2=O_A(X)$ for large $X$.
+Take $Q=q-1$, a generator $g$ of $k^\times$, and encode
+$0\le t<Q^r$ by
+\[
+ [t]=(g^{t_0},\ldots,g^{t_{r-1}}),\qquad
+ t=\sum_{j=0}^{r-1} t_j Q^j,\quad 0\le t_j<Q.
+\]
+Let a rule at $[t]$ try to return $[a_1]$ for any
+$t=a_1+\cdots+a_r$ with $a_i\in A$. The conclusion of
+Theorem~\ref{th:main} holds for these integer targets, with
+constants depending on $r,A$. For a basis with eventual coverage,
+the number of rules of degree $\le D$ needed to handle every
+sufficiently large target in the interval is
+$\gg_{r,A}\log q/\log(2D)$, with the starting threshold
+fixed.
+\end{corollary}
+\begin{proof}
+Put $B=\{[a]:a\in A,\ a<Q^r\}$. For a fixed product of encodings
+the digit sums before carries have at most $r^r$ possibilities.
+Thus $E_r(B)\le r^r\sum_{t\le rQ^r} f_r(t)^2$ by Cauchy--Schwarz,
+since partitioning the tuples for any given integer sum by
+their product can only lower the sum of squares. An integer
+representation gives $[t]=u\prod [a_i]$ for one of at most
+$r^{r-1}$ vectors $u$ of incoming carries encoded by $g$.
+Replace $B$ by $B\cup\bigcup_u uB$ and absorb the carry into
+the \emph{second} factor to keep the target and output fixed.
+For a union of $h$ translates the representation function
+is bounded above by a sum of $h^r$ translates of the original
+function. By the triangle inequality in $\ell^2$ the energy
+is at most $h^{2r}E_r(B)$ and remains $O_{r,A}(q^r)$.
+Now apply the theorem. Shrink $c$ so that
+the gap tends to infinity.
+\end{proof}
+
+In the asymptotic formulation \cite{Bloom} of the question
+of Erd\H os \cite[p.~99, (10)]{Erdos}, for each $r\ge2$ one
+seeks a set $A_r$ with the energy bound and $f_r(t)>0$ for
+all sufficiently large $t$. To require coverage from the
+start one may adjoin zero and a finite initial interval,
+working with nonnegative integers. The energy bound survives
+by the Fourier norm argument used in Corollary~\ref{cor:sharp}
+below. Ruzsa
+proved the order-two case \cite{Ruzsa}. Corollary~\ref{cor:integer}
+gives a necessary condition in higher orders. It leaves the
+existence question open.
+
+Theorem~\ref{th:circle} and Theorem~\ref{th:optimal} below give a different conclusion when
+the digits are encoded by complex roots of unity, or by the
+norm-one group of a quadratic extension of finite fields.
+In either case there is a power saving for one scalar output.
+For contrast, the split torus permits the positive-proportion
+example after \eqref{eq:form}.
+
+The extraction argument and the question about one output
+are motivated by our work on additive digits \cite{recovery}.
+Here even small characteristic is allowed. OpenAI Codex and Davis
+\cite{Davis} studied signed translates of a common line. DotCSV
+\cite{Dot} allows unrelated varieties in a common projective chart.
+We use the comparison of adjacent orderings from that work.
+In this paper different tests can choose different monomial
+coordinates. More importantly the points of $B$ may be distributed
+arbitrarily over many different lines and over the individual
+parameters on each line. We will condition on missing some of
+the tests and then estimate the remaining ones on arbitrary
+subsets of their parameters.
+
+Here is the structure of the proof. A successful identity on a
+product of nondegenerate varieties forces one reciprocal line
+and $r-1$ translates of a common line. Their product map
+amounts to ordering the roots of a binary form. We group these
+maps by the divisor of repeated roots. A group has boundedly
+many types, even when the coordinates can change. Distinct groups
+supply independent extensions. To control arbitrary subsets we
+need independence also for four copies with shared variables.
+The proof of that step includes a separate argument in
+characteristic two. We then extract the identities and balance the costs.
+The final theorem on conjugation and inversion only needs
+the classification and extraction parts of the argument.
+
+\section{What can be selected identically?}
+
+The geometric arguments in this section and the interpolation
+in the next work over any algebraically closed field $K$.
+Call an irreducible closed subset $X\subseteq\TT_K$
+nondegenerate if no nonconstant character is constant on it.
+A chart is an automorphism of the torus given by $r$ monomials
+whose exponent rows form a basis of $\mathbb Z^r$. By a line
+we mean the torus part of a projective line on which the $r+1$
+coordinate linear forms are pairwise nonproportional and nonzero.
+A reciprocal line is its image under inversion.
+
+\begin{proposition}\label{pr:geom}
+Let $X_1,\ldots,X_r$ be nondegenerate. A rational map
+$R:\TT_K\dashrightarrow\TT_K$ satisfying
+\[
+ R(x_1\cdots x_r)=x_1
+\]
+generically on their product exists precisely when in some chart
+$X_1$ is a reciprocal line and $X_2,\ldots,X_r$ are translates
+of a common line. The line underlying the first factor can be
+different. Generically there are exactly $(r-1)!$ ordered
+solutions and only the first factor can be selected if $r\ge3$.
+If $R$ has degree bound $D$, the chart and its inverse may be
+taken with entries bounded by $(2rD)^{O_r(1)}$.
+\end{proposition}
+
+\begin{proof}
+Multiplication of a nonempty irreducible variety $Z$ by a
+nondegenerate $X$ increases dimension unless $Z$ is dense.
+Indeed equality would make all translates of $\overline Z$
+by $X$ equal, and the subgroup generated by $XX^{-1}$ is dense.
+For the latter assertion, a proper closed subgroup of the
+torus has a nonzero character relation. One can see this by
+taking a shortest linear dependence of distinct characters
+restricted to the subgroup and translating it. In particular
+the full product dominates the torus.
+
+Let $H=\overline{X_2\cdots X_r}$ inside $\TT_K$.
+The map $X_1\times H\to\TT_K$ is birational, with inverse
+$(R(P),P/R(P))$. Thus $X_1$ is a curve and $H$ a hypersurface.
+Let $h=\sum_{u\in S} c_u x^u$ be its irreducible Laurent
+equation, multiplied by a monomial so that $0\in S$. The
+lattice spanned by $S$ has rank $r$. Otherwise the characters
+in a basis of this lattice define a quotient map to a torus
+of dimension $\le r-1$ on which the images of $X_i$ remain
+nondegenerate. The product of the last $r-1$ images dominates
+that torus, contradicting $h=0$.
+
+On the nonsingular complete model of $X_1$ consider
+\[
+ h(P/x)=\sum_{u\in S} c_u P^u x^{-u}
+\]
+over $K(P)$ for $P$ generic. At each point of the model defined
+over $K$ the order equals the minimum order of the terms,
+since the monomials $P^u$ are distinct. In particular no such
+point is a zero, as $0\in S$. On the smooth torus part the
+zero scheme is the generic fibre of $X_1\times H\to\TT_K$.
+It is one reduced point by birationality. The omitted points
+are constant. The pole divisor therefore consists of one
+simple pole. Every $x^{-u}$, $u\in S$, has poles bounded by it.
+A nonconstant one gives a degree-one coordinate $t$ on the
+model, so each nonconstant member is a multiple of $t-a_i$.
+No two are proportional by nondegeneracy. Their orders at the
+distinct finite zeros show that there are at most $r$ of them
+and, by full rank, exactly $r$. The integral valuation matrix
+at these zeros supplies a left or right inverse over $\mathbb Z$
+to the exponent matrix. Thus $u_1,\ldots,u_r$ for the nonzero
+members of $S$ give a chart. In this chart $X_1$ is a
+reciprocal line and $H$ is a hyperplane with no zero coefficient.
+
+We give the linear algebra for the other factors. Write $W_i$
+for the span in $K^{r+1}$ of representatives of $X_i$, $i\ge2$,
+after translating each to contain the all-ones vector.
+Every two coordinate functionals on $W_i$ are independent.
+A generic vector of $W_i$ therefore has pairwise distinct entries.
+If a proper subspace $W$ containing the all-ones vector is
+multiplied coordinatewise by $W_i$, the span grows by at least
+one dimension. Otherwise $W$ is invariant under the diagonal
+matrix of that generic vector and contains all its powers, which
+span by Vandermonde. The product of the $r-1$ spaces lies in a
+hyperplane by multilinearity. Starting in any order proves
+$\dim W_i=2$. Hence all these factors are lines.
+
+For two such lines choose any four coordinates. In each of the
+remaining $r-3$ factors take a vector vanishing at a different
+coordinate outside the four. The hyperplane relation then gives
+a dependence with nonzero coefficients among the four tensors
+of paired coordinate functionals on the two lines. Their
+points on the two projective parameter lines have equal
+cross-ratios. Indeed a bilinear form vanishes on the four pairs
+by the dependence. Its rank cannot be one since the points on
+each side are distinct, so the pairs lie on the graph of a
+projectivity. Keeping three labels fixed shows the same
+projectivity works on every label. This proves equality up to
+translation. With only one such line no comparison is required.
+
+For the height assertion, the image of $R$ is dense in $X_1$.
+Restrict $R$ to an affine line on which it is nonconstant.
+Its coordinates have rational degrees at most $D$ there.
+The inverse chart entries, up to sign, are orders of the
+original coordinates at the $r$ finite zeros above. Pulling
+back to the parameter line multiplies each order by a positive
+integer, so their absolute values are $\le D$. Cofactors give
+the assertion for the chart. The converse and fibre count
+follow from the interpolation below. Interchanging two freely
+chosen parameters from the common line preserves the product
+and changes the corresponding translated factors generically.
+\end{proof}
+
+\section{Interpolation and the branch divisor}
+
+Set $n=r-1$, $I=\{0,\ldots,r\}$. In chart coordinates $Y$ the
+maps supplied by Proposition~\ref{pr:geom} take the form
+\begin{equation}\label{eq:test}
+ Y_i=d_i\,\frac{\prod_{j=1}^n(s_j-b_i)}{t-a_i}
+ \quad(i\in I),\qquad d_i\ne0,
+\end{equation}
+up to common scaling. Both lists $a,b$ have distinct entries
+within the list. We choose coordinates so all labels are finite.
+The parameters range over projective lines with their labels
+deleted, and at infinity the corresponding factors are $1$.
+Such a map, including the change of chart, will be called a test.
+For the counting results the chart and all data are defined over
+$k$. Set $V_i=\prod_{\ell\ne i}(b_i-b_\ell)$, $h_i=(d_i V_i)^{-1}$
+and
+\begin{align}
+ A&=\sum h_iY_i,\qquad B_0=\sum a_i h_i Y_i,\qquad
+ t=[B_0:A],\nonumber\\
+ Z_i&=h_iY_i(B_0-a_i A),\qquad
+ f(X)=\sum_{i\in I} Z_i\prod_{\ell\ne i}(X-b_\ell).
+ \label{eq:form}
+\end{align}
+Since $\sum Z_i=0$, the last polynomial has degree at most $n$.
+Use its homogenization as a binary form of degree $n$, counting
+roots at infinity. Evaluation at the $b_i$ identifies the
+hyperplane $\sum Z_i=0$ projectively with the space of these
+forms, by $f(b_i)=V_iZ_i$.
+
+On a dense open set the target thus gives the independent
+parameters $t,[f]$. Indeed $Y_i=Z_i/(h_i(t-a_i))$ in an
+affine parameter, and $\sum Z_i/(t-a_i)$ is generically
+nonzero by its distinct poles. Conversely at an image in
+\eqref{eq:test} the relation $\sum h_iY_i(t-a_i)=0$
+recovers $t$ when $(B_0,A)\ne(0,0)$ and $f$ then has roots
+$s_1,\ldots,s_n$. This proves the converse of
+Proposition~\ref{pr:geom} and shows that the extension
+given by ordered parameters is Galois with group $S_n$ over
+both $k(Y)$ and $K(Y)$. Indeed the parameters $s_j$ are
+independent and all permutations act, and the degree is
+at most $n!$.
+
+\begin{remark}
+To verify the positive proportion example following the theorem,
+take the union of the reciprocal line and the common line, in
+the original projective coordinates with each translation fixed.
+Each has energy $O_r(q^r)$, since an $r$-fold product on a single
+line determines the degree-$r$ binary form by its values at $r+1$
+labels, hence has at most $r!$ ordered representations.
+Inversion preserves energy. For any choices of $r$ sets
+$A_i$, Plancherel and H\"older give
+\[
+ \|\one_{A_1}*\cdots*\one_{A_r}\|_2^2
+       \le\prod_{i=1}^r E_r(A_i)^{1/r}.
+\]
+Applying the triangle inequality over the $2^r$ choices of
+lines gives the same order of energy for the union. On the regular open set the
+reciprocal line point has coordinates given by ratios of
+linear forms in $Y$ by \eqref{eq:form}. The test has
+$(q-r)^r$ input tuples and outside a bounded-degree proper
+exceptional set of inputs the fibres have size at most $n!$.
+\end{remark}
+
+From here through the proof of Theorem~\ref{th:main} assume $r\ge3$.
+Write $F=\disc(f)$ for the binary discriminant, of degree
+$d=2(n-1)$ in the coefficients. In characteristic two use
+$F_{\rm red}=\sqrt F$ and otherwise $F_{\rm red}=F$, up to a
+constant. Put $e=n-1$ in characteristic two and $e=d$ otherwise.
+The equation of forms with repeated roots is irreducible
+with this reduced convention. To recall why, its locus is
+parametrized by a squared linear factor times a form of degree
+$n-2$. Upon pulling back a monic form to its ordered roots the
+discriminant becomes the squared Vandermonde product.
+Every factor pulled back from coefficient space has equal
+multiplicity along all root diagonals by symmetry. A single
+Vandermonde is symmetric precisely in characteristic two.
+The leading coefficient is no extra factor, since forms with
+one simple root at infinity can have distinct roots.
+
+\begin{lemma}\label{lem:newton}
+After \eqref{eq:form}, $F_{\rm red}$ is irreducible over $K$.
+It defines the only possible branch divisor in this $\PP^r$
+of the splitting field. Its Newton polytope in homogeneous
+coordinates is
+\begin{equation}\label{eq:polytope}
+ e\Delta_2,\qquad
+ \Delta_2=\operatorname{conv}\{\epsilon_i+\epsilon_j:i<j,\ i,j\in I\},
+\end{equation}
+where $\epsilon_i$ are the unit vectors. We call the corresponding
+divisor in the original torus $\dd$.
+\end{lemma}
+\begin{proof}
+The terms of each $Z_i$ are multiples of $Y_iY_j$, $j\ne i$.
+With only $Y_i,Y_j$ present, $f$ is a nonzero constant times
+$Y_iY_j\prod_{\ell\ne i,j}(X-b_\ell)$, which has distinct roots
+for $Y_iY_j\ne0$. All vertices in \eqref{eq:polytope} occur.
+In particular no coordinate hyperplane is a component.
+
+On the open set with $t\ne a_i$ for all $i$ and $(B_0,A)\ne(0,0)$
+the change of variables to $t,[f]$ is an isomorphism onto an
+open set. This open set meets the generic discriminant since
+a form with one double root can avoid all $b_i$ and
+$\sum Z_i/(t-a_i)$ is nonzero for generic $t$.
+The base $A=B_0=0$ has codimension two. Each hyperplane
+$B_0=a_i A$ maps dominantly to $Z_i=0$ in $\sum Z_j=0$,
+as one sees by choosing the other $Y_j$ proportionally to
+$Z_j/(h_j(a_i-a_j))$ and leaving $Y_i$ free.
+The generic form there has a simple root at $b_i$ and no
+repeated root. This gives irreducibility. Away from the
+discriminant the form has distinct projective roots, so ordering
+them gives a finite \'etale cover. This also handles a root
+at infinity by changing parameter.
+\end{proof}
+
+We use the following elementary fact about unramified extensions
+over $K$. A finite separable extension of $K(\PP^r)$ unramified
+at every prime divisor of $\PP^r$ is trivial. Here unramified
+includes separability of the residue extensions. Indeed the
+finite normalization is \'etale outside a closed set of
+codimension at least two. Take the generic line through a
+$K$-point of that open set. It avoids the closed set by the
+dimension bound on the directions meeting it. Over the field
+of directions the cover on this projective line is finite \'etale
+and split above the chosen point. It is trivial, by
+Riemann--Hurwitz over an algebraic closure and descent using
+the split fibre, which labels all the degree-one components.
+The line with its direction parameters gives the original
+function field. In particular the possible divisor in
+Lemma~\ref{lem:newton} is an actual branch divisor.
+
+\begin{lemma}\label{lem:bundle}
+Group tests by equality of $\dd$ over $K$. Within any one
+group the charts agree up to coordinate permutation and,
+only for $r=3$, possible inversion of all coordinates.
+Moreover there are at most $J_r$ different tests per group
+up to reparametrization, for a constant depending only on $r$.
+Here translations of the individual factors enter a test
+only through their product.
+\end{lemma}
+\begin{proof}
+On the torus the Newton polytope of an irreducible equation is
+defined up to translation. Chart changes act unimodularly on
+the lattice of differences $\sum u_i=0$.
+The directions of edges of $\Delta_2$ are exactly the lines
+through $\epsilon_i-\epsilon_j$. Indeed pairs sharing an index
+form an edge, whereas the midpoint for disjoint pairs has
+a second decomposition. A unimodular map preserving the
+directions sends primitive roots to roots. To see the possibilities
+apply it to $\epsilon_i-\epsilon_0$, $1\le i\le r$. Their
+images have pairwise differences that are roots. Hence the
+ordered pairs specifying the images have either a common first
+index or a common second index, as can be checked first on two
+pairs and then on each further pair. Thus the map is a
+permutation up to sign. Central inversion can preserve
+$\Delta_2$ up to translation only when $r+1=4$, by considering
+the minima and maxima of each coordinate.
+
+Fix a chart. The coefficient $w_{ij}$ of $(Y_iY_j)^d$ in
+the full discriminant is
+\[
+ \big(h_i h_j(a_i-a_j)(b_i-b_j)\big)^d
+ \prod_{\substack{u<v\\u,v\notin\{i,j\}}}(b_u-b_v)^2 ,
+\]
+up to a common nonzero factor. The full discriminant is
+specified projectively by $\dd$ since the Newton polytope
+is fixed and no coordinate divides it. For four distinct
+labels $i,j,k,\ell$, write
+\[
+ x=\frac{(a_i-a_j)(a_k-a_\ell)}
+          {(a_i-a_k)(a_j-a_\ell)},\qquad
+ y=\frac{(b_i-b_j)(b_k-b_\ell)}
+          {(b_i-b_k)(b_j-b_\ell)}.
+\]
+Then $w_{ij}w_{k\ell}/(w_{ik}w_{j\ell})=x^d y^{d+2}$.
+Interchanging $j,\ell$ gives $(1-x)^d(1-y)^{d+2}$.
+Two specified nonzero values allow $O_r(1)$ pairs $x,y$
+by B\'ezout. Indeed on a common curve component $x$ would
+be nonconstant, and a zero of $x$ on a complete model
+would give a pole of $y$, contradicting the second equation.
+
+Fix three labels on each parameter line by projectivities,
+allowing infinity temporarily. There are boundedly many
+possibilities for the other labels by the cross-ratios. Choose
+one representative with finite labels for each configuration.
+Changing parameters only requires adjusting the constants
+$d_i$ in addition to the labels.
+The vertex coefficients now determine the ratios of the
+$h_i$ up to $d$th roots of unity by comparing pairs with a
+common index. This bounds the number of tests. For example one can take
+\[
+ J_r=2(r+1)!(2d+2)^{2(r-2)}d^r,
+\]
+using B\'ezout for $r-2$ pairs of cross-ratios and allowing
+both orientations. For tests over
+$k$, projectivities matching labelled triples over $k$ are
+defined over $k$, so collapsing reparametrizations also preserves
+the test images on rational points.
+\end{proof}
+
+\section{A simultaneous obstruction for a group of tests}
+
+For a group of tests in Lemma~\ref{lem:bundle}, take the
+compositum of their ordered-root fields inside a common
+separable closure of $k(\TT)$. A regular Galois extension here
+means one with constant field $k$, so its geometric and
+arithmetic groups agree.
+
+\begin{lemma}\label{lem:group}
+Each such compositum is regular with a Galois group of order
+at most $(n!)^{J_r}$. This group contains an element which is
+nonidentity on the roots of every test in the group. Distinct
+groups of tests have jointly linearly disjoint composita over
+$K(\TT)$, and their full compositum over $k(\TT)$ is regular.
+\end{lemma}
+\begin{proof}
+Fix one group and a common chart. We give the ordering
+argument of \cite[Sections~3--5]{Dot} in the line case needed
+here. Every test is the product of signed lines, with $p=1$
+negative slot and $r-1$ positive slots, or $p=r-1$ in the
+inverted case at $r=3$. The symbol $p$ here is a position,
+independent of the characteristic. Absorb translations into
+the lines.
+
+Order the coordinate labels as $\tau_0,\ldots,\tau_r$.
+Use independent target coordinates $z_j=Y_{\tau_{j+1}}/Y_{\tau_j}$
+for $0\le j<r$ in the common chart. Assign the positions
+$i<p$ bijectively to the negative slots and those $i>p$ to
+the positive slots. At $z=0$ put the parameter of each slot
+at the zero of its assigned coordinate. With
+$\eta_i=\operatorname{sgn}(i-p)$, let
+$L_{u,i}=X_{u,\tau_i}/X_{u,\tau_p}$ on the unsigned line in
+slot $u$, and let $\sigma_u$ be its sign. For $i\ne p$ the
+equation is
+\begin{equation}\label{eq:path}
+ \prod_{\min(i,p)\le j<\max(i,p)} z_j
+    =\prod_u L_{u,i}^{\sigma_u\eta_i}.
+\end{equation}
+All denominators are units near this assignment. On the right
+the assigned slot has a simple zero and all others are units.
+The formal implicit function theorem therefore gives one
+solution over $k[[z_0,\ldots,z_{r-1}]]$ in local parameters.
+All $n!$ assignments are distinct and exhaust the solutions.
+In particular the entire compositum embeds in the fraction
+field of this power series ring, which has no constants
+algebraic over $k$ outside $k$, as is also seen in an iterated
+Laurent series field. This proves regularity.
+
+For clarity we describe how to identify these simultaneous
+lists under exchange of two adjacent positions $j,j+1$.
+Keep $u=z_j$ transcendental and complete in all other variables
+over $k(u)$. The new $z'_j=1/u$, and adjacent variables are
+multiplied by $u$. If the exchange avoids $p$, the left sides
+still vanish when the other variables are zero. The same
+assigned coordinate zeros give the unique lifts, exchanging
+the two numerical positions in the assignments. If the exchange
+touches $p$, only one left side survives, equal to $u$.
+All other assigned zeros stay fixed. In the moving slot the
+ratio of the two relevant coordinates is a nonconstant
+fractional linear function, specified up to a nonzero constant
+by $u$. Its inverse gives a unique point over $k(u)$ and
+has nonzero differential. It specializes to the old assigned
+zero at $u=0$ and to the new one at $u=\infty$. The other
+coordinates there are generically nonzero. The Jacobian is
+invertible, by the other simple zeros and this one differential.
+Thus the same lift works in both orderings, after changing the
+denominator coordinate. Its expansions at the two ends agree
+with the respective original lifts by uniqueness over the two
+Laurent fields. All slots keep their numerical positions in
+this case. These simultaneous identifications preserve every
+rational relation over the target field, since both expansions
+come from the same lifts over $k(u)$ in the remaining variables.
+Indeed, writing these variables as $w$, both embeddings of
+$k(u)[[w]]$ into the corresponding rings over $k((u))$ and
+$k((1/u))$ are injective, including the indicated changes
+of neighboring variables by units. Clear denominators to test
+relations in this common ring.
+
+Let $s_j$ denote such a neighboring exchange. The loop
+$(s_1s_2)^3$ returns to the original ordering and transposes
+positions $2,3$ at $p=1$. At $p=2$ it acts trivially.
+For $r=3$ also use $(s_0s_1)^3$, trivial at $p=1$ and
+transposing positions $0,1$ at $p=2$. Take the \emph{product} of the two loops when $r=3$.
+The resulting path gives an automorphism because the full solution lists generate the
+splitting fields and the identification preserves relations.
+It changes the assignments in every test. In particular the
+resulting element is nonidentity in every root action.
+
+For different groups work first over $K$. A group field
+is unramified at every divisor in its projective chart except
+possibly its own $\dd$, since simultaneous inversion can be
+handled as follows. In that case $r=3$, and the coefficients
+of the form after inversion are obtained by replacing each
+$Y_iY_j$ by the complementary pair product, clearing a common
+factor. The reduced discriminant acquires no coordinate factor
+by the same vertex calculation. At $\dd$ every other group
+is unramified, since it is an interior divisor distinct from
+theirs. The intersection with the compositum of any number
+of other groups is thus unramified at every divisor of the
+chosen projective space and is trivial. Equivalently, the
+normal subgroup generated by inertia at $\dd$ is the entire
+group of this field. The geometric degrees consequently
+multiply. They already equal the individual arithmetic degrees,
+so the full arithmetic degree equals the geometric degree too.
+\end{proof}
+
+\section{Four products with shared parameters}
+
+Fix a new test $\Phi$ and any finite collection of groups
+of old tests. Assume the new divisor differs from every old
+one. Work over $K$ until stated otherwise. The field of the
+new ordered parameters is written $K(s,u)$, where $s=s_1$
+and $u=(t,s_2,\ldots,s_n)$. Let $G$ denote the product of the
+old Galois groups. Pull their joint field back along $\Phi$.
+It still has group $G$ by Lemma~\ref{lem:group}. We need
+the following stronger assertion.
+
+\begin{proposition}\label{pr:four}
+Over $K(s,s',u,u')$, with all indicated variables independent,
+the four pullbacks under
+\[
+ \Phi(s,u),\qquad \Phi(s,u'),\qquad
+ \Phi(s',u),\qquad \Phi(s',u')
+\]
+have joint Galois group $G^4$.
+\end{proposition}
+
+\subsection{Divisors involving both sets of variables}
+
+Fix an old divisor $\dd$ in the new chart. It is not contained
+in the base $A=B_0=0$ of \eqref{eq:form}. It cannot be a
+hyperplane of the form $B_0=cA$ or $A=0$, since the latter
+have at most $r+1$ monomials whereas the Newton polytope of
+$\dd$ has $\binom{r+1}2$ vertices. It is not the new
+discriminant. Hence at its generic point the new ordered
+parameters lie in the open part of the product of the
+parameter lines and form a finite \'etale cover there.
+Each prime over $\dd$ there gives a hypersurface of this
+parameter product, with separable residue extension and
+ramification index one.
+
+If such a hypersurface depends on at least two parameters
+and one is positive, permute the positive slots so that it
+involves $s$ and part of $u$. Its pullback for the first
+copy in the proposition is then a divisor where the other
+three copies are unramified. Indeed their bad sets depend on
+only one or neither of $s,u$ after adjoining the independent
+primed variables, whereas the irreducible equation in question
+involves both. The inertia in the first copy projects onto
+the old inertia over $\dd$, since the ordered-parameter
+extension is unramified there. This is the usual inertia
+property under unramified base change, or follows by passing
+to a strict henselization of the discrete valuation ring.
+The inertia of the joint field maps onto that of this copy
+as both are images of the same absolute inertia group.
+Equivalently, lift to the decomposition group first, then
+correct the action on the residue field in the upper step
+of the tower by \cite{Stacks}, which also works for imperfect
+residue fields.
+Adding independent variables preserves inertia under the
+Gauss extension of the valuation, with a purely transcendental
+extension of residue fields. In the
+joint group these inertia elements are supported on just
+this old group in this copy. Conjugation, using the full
+projection there, supplies the whole factor by
+Lemma~\ref{lem:group}. The argument works in each copy.
+
+A hypersurface above $\dd$ involving only $t$ was excluded
+by the hyperplane argument. If it involves only $s_j$,
+it is $s_j=c$ for some nonpuncture $c$ over $K$. Its image
+lies in $f(c)=0$, interpreting infinity homogeneously.
+That equation is a nonzero combination of squarefree pair
+products in the new coordinates. In fact for finite $c$
+the weights of $Z_i$ are proportional to $1/(c-b_i)$
+and are distinct. At infinity they are $b_i$ up to adding
+a constant, by \eqref{eq:form}. Thus the coordinate widths
+of its Newton polytope are one, also on setting $Y_0=1$.
+Newton polytopes add under multiplication, by taking leading
+terms in every direction. If $\dd$ divides this equation,
+$e\le1$ by Lemma~\ref{lem:newton}, since any unimodular image
+of the full-dimensional lattice polytope $\Delta_2$ in
+difference coordinates has width at least one in each
+coordinate. Consequently the proposition is proved unless
+$r=3$ in characteristic two.
+
+\subsection{The double pole in characteristic two}
+
+Take $r=3$ and $\operatorname{char} k=2$.
+Write $\AS(z)=z^2+z$. In the chart of an old group its
+common reduced discriminant is an irreducible quadric $D_0$
+with all six squarefree pair coefficients nonzero.
+Given $f=aX^2+bX+c$, its ordered-root extension is represented
+by the Artin--Schreier class of $ac/b^2$, by multiplying
+a root by $a/b$. Here $b$ is proportional to $D_0$.
+This also holds for inverted tests in the common chart,
+by complementing pairs as above.
+The group is elementary abelian of exponent two. Every
+quadratic subextension is represented by a sum of the classes,
+since every linear functional on this subgroup of a product
+of copies of $\F_2$ extends to the product. Such a sum has
+a representative
+\begin{equation}\label{eq:as}
+ P/D_0^2,\qquad P\text{ homogeneous of degree four}.
+\end{equation}
+
+\begin{lemma}\label{lem:wild}
+For a nontrivial sum of the ordered-root classes of tests
+sharing this divisor, written as in \eqref{eq:as}, the
+leading coefficient
+at its double pole is nonsquare in $K(\dd)$. One can compute
+it on any affine patch using any uniformizer.
+\end{lemma}
+\begin{proof}
+Suppose this coefficient is square. Then $P$ modulo $D_0$ is
+a square in the fraction field of the homogeneous coordinate
+ring of the cone, by homogenizing with the square of a coordinate.
+This ring is normal. Indeed the singular locus of an irreducible
+quadric in four variables over $K$ has codimension at least
+two on the affine cone. To see this in characteristic two, the
+polar form has rank four or two. In rank two the quadratic
+form cannot vanish identically on the radical, for then
+it would factor through two variables and be reducible.
+Thus the singular locus has dimension at most one. A hypersurface
+is Cohen--Macaulay, so Serre's normality criterion applies.
+It follows by integrality that the square root is in the
+ring, necessarily homogeneous of degree two. Lift it to $H$.
+Adding $\AS(H/D_0)$ to \eqref{eq:as} gives $L/D_0$ with $L$
+a quadratic form.
+
+We may specialize an equality of classes at any prime where
+both representatives are regular. Indeed if $\AS(z)$ is
+regular there then so is $z$, since a pole would double
+in order. Restrict to a coordinate plane, say $Y_0=0$. All classes
+from tests with the original orientation are trivial there.
+Their forms have the known root $b_0$ in the notation of
+\eqref{eq:form} and generically distinct roots, and so split.
+A binary quadratic with a known root and nonzero middle
+coefficient gives a trivial class also when its leading or
+constant coefficient vanishes. For the inverted tests use
+the projective variables
+\[
+ X_1=Y_2Y_3,\qquad X_2=Y_1Y_3,\qquad X_3=Y_1Y_2 .
+\]
+They give a birational change on the plane. Only the original
+pairs involving index $0$ survive after complementing.
+Specifically the transformed coordinates for $i\ne0$
+are $\widehat Z_i=h_i h_0(a_0-a_i)X_i$ after relabelling.
+The remaining class is therefore represented by
+$P_2(X)/\ell(X)^2$ with $P_2$ quadratic and $\ell$ linear
+with all coefficients nonzero. Moreover on each line
+$X_i=0$ this expression is Artin--Schreier trivial. In
+each test the corresponding $Z_i$ is zero, so a root is
+known and the middle coefficient is generically nonzero.
+Permutations of labels just rename the known root.
+
+Since the class on the plane is also represented by
+$L/D_0$, it has a representative with pole of order at
+most one along $\ell=0$. The birational change is an
+isomorphism near the generic point of this line. Hence
+$P_2$ is square modulo $\ell$ in the function field there,
+by comparing the double pole of a possible $\AS$-term.
+As above, or directly in the polynomial ring modulo $\ell$,
+subtracting an $\AS$-term with linear numerator over $\ell$
+leaves $L_1/\ell$ with $L_1$ linear. On each coordinate
+line this is still trivial. A nonconstant ratio of linear
+forms on a projective line has a simple pole, impossible
+for $\AS$ of a rational function. Thus $L_1$ is proportional
+to $\ell$ on every coordinate line, hence globally, and
+the class is trivial on the plane since $K$ is algebraically
+closed.
+
+Consequently $L/D_0$ is trivial on each of the four original
+coordinate planes. The restriction of $D_0$ to any one is an
+irreducible conic, as the three pair coefficients are nonzero.
+A simple pole is again impossible. Thus $L$ is proportional
+to $D_0$ on each plane. The constants agree by the common
+nonzero pair coefficients, and every quadratic monomial
+occurs on some plane. This proves global triviality,
+the required contradiction. Changing uniformizer or patch
+multiplies the leading coefficient by a square.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{pr:four}]
+In the remaining case a proper subgroup of $G^4$ would give
+a nonzero linear relation among the quadratic classes from
+the four copies and the old groups. Choose a nontrivial
+contribution, say in the first copy over $\dd$.
+The two-variable divisor argument already excludes this
+if there is a component involving both sets of variables.
+Otherwise choose a prime above $\dd$ of the form $s=c$,
+permuting the two positive parameters if necessary. In fact the generic target there determines both $t$ and
+the other positive parameter, by division by the known
+linear factor of the quadratic, including at infinity.
+In particular its residue extension is separable, so the nonsquare in
+Lemma~\ref{lem:wild} stays nonsquare. In local parameter
+$s-c$ (or $1/s$ at infinity) the leading coefficient is
+therefore a nonsquare in $K(u)$.
+
+No other old group in the same copy can ramify here.
+The two copies using $s'$ are unramified and can be represented
+locally by integral Artin--Schreier classes. More explicitly
+their coefficients are independent of $s$. For the copy
+$(s,u')$ only the same $\dd$ can contribute a pole, since
+$s=c$ again maps dominantly to $\dd$. Its possible double-pole
+coefficient is in $K(u')$. The sum of a nonsquare in $K(u)$
+and an element of $K(u')$ cannot be a square in
+$K(s',u,u')$. Some partial derivative in $u$ is nonzero
+because $K$ is perfect. But a double pole of $\AS$ has
+square leading coefficient. This contradiction proves the
+proposition.
+\end{proof}
+
+\begin{remark}
+A vertical prime really can occur. In characteristic two
+and order three use the test with labels $a_i,\sqrt{b_i}$
+and constants $d_i$ as the old one and $a_i,b_i,d_i$ as
+the new one. On $s_1=\infty$ the new product with $s_2=v$
+is the old product with both positive parameters $\sqrt v$.
+The old discriminant thus contains the image, a divisor since
+$t$ and $v$ are recovered generically. The new form generically
+has distinct roots there. This is precisely a case where
+the two-variable divisor argument alone would not suffice.
+\end{remark}
+
+\section{Counting after exclusions}
+
+We record uniformity in the number of groups and in the height
+of the charts. Height at most $H\ge2$ will mean that entries
+of both the chart and its inverse are bounded by $H$ in absolute
+value. All implied constants in this section depend only on $r$.
+Write $g$ for the number of old groups and $G$ for their joint
+group as above. In each choose a conjugacy class as in
+Lemma~\ref{lem:group}, acting nontrivially in every test.
+Let $\Omega\subset G$ be their product and set
+$\delta=|\Omega|/|G|\ge\exp(-O_r(g))$.
+Before taking open sets retain one representative of each
+type up to the reparametrizations of Lemma~\ref{lem:bundle},
+which preserve the entire image over $k$.
+Let $\mathcal M\subseteq\TT(k)$ consist of targets on the
+regular open sets of all old tests at which Frobenius belongs
+to $\Omega$. Use the open defined by nonvanishing of
+$\prod_i(B_0-a_iA)$ and the discriminant in each test,
+allowing a simple root at infinity. No target in
+$\mathcal M$ is represented by rational parameters in an old
+test, by \eqref{eq:form}. With no old tests take the whole
+torus and $\delta=1$.
+
+\begin{lemma}\label{lem:mix}
+Let $H_i\ge2$ bound the heights in old group $i$ and
+$H_*\ge2$ bound the height of a new test, using $H_*=2$
+when none is needed. Put
+\[
+  W_0=(2H_*)\prod_{i=1}^g (2H_i),\qquad M=W_0^{C_1}
+\]
+for a sufficiently large $C_1=C_1(r)$. If $M\le q^{1/4}$, then
+\begin{equation}\label{eq:size}
+ |\mathcal M|=\delta q^r+O_r(Mq^{r-1/2}).
+\end{equation}
+For a new test $\Phi$ of height bounded as above with divisor distinct
+from the old ones, and arbitrary subsets $U_0,U_1,\ldots,U_n$
+of the permitted rational parameters, we have
+\begin{equation}\label{eq:mix}
+ \#\{(t,s_1,\ldots,s_n)\in\prod_{j=0}^n U_j:
+         \Phi(t,s_1,\ldots,s_n)\in\mathcal M\}
+ =\delta\prod_{j=0}^n |U_j|+O_r(Mq^{r-1/8}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here are details of the point count, to account for varying
+degrees. We need the original target space of dimension $r$
+and the affine space of independent variables $s,s',u,u'$
+of dimension $2r$, with any nonempty subset of the four
+target maps from Proposition~\ref{pr:four}. Denote the base
+dimension by $l$ and the number of maps by $j$ (one on
+the original space). Ignore infinite parameter values at
+a cost $O_r(q^{l-1})$. In either case the geometric group
+is $G^j$. The arithmetic group is the same since it is
+contained in the product of the original arithmetic groups.
+All maps to the target used here are dominant.
+
+Over a common open set take ordered lists of the $n$ roots
+of each form, excluding infinity and repetitions. The open
+set can be defined by excluding $O_r(g+1)$ proper hypersurfaces
+of degrees at most $W_0^{O_r(1)}$ by clearing denominators
+in \eqref{eq:test} and \eqref{eq:form}. The chart monomials
+in a map have absolute exponents bounded by its height and
+we compose at most two such changes per test. We may include
+the leading coefficient in the exclusions since the generic
+form has degree $n$. These exclusions cost at most
+$W_0^{O_r(1)}q^{l-1}$ points.
+
+To bound the degree of the covering, retain the $j$ targets
+as intermediate variables. For each of the at most four
+maps the equations expressing the target in terms of the
+base variables have degrees $(2H_*)^{O_r(1)}$ and their
+number is bounded in terms of $r$. Each old group $i$
+requires only $O_r(1)$ equations for the individual roots
+in terms of these targets, each of degree $(2H_i)^{O_r(1)}$.
+On the stated open set the target variables are unique,
+and adjoining distinct ordered roots defines a finite
+\'etale covering. Thus the closure of a component obtained
+by choosing simultaneous orderings over the generic point
+has dimension $l$ and degree
+\[
+ d_0\le W_0^{O_r(1)}
+\]
+by B\'ezout, taking the product of the individual degrees.
+Its function field is the joint splitting field. It is
+geometrically irreducible by regularity. Over the open set
+each geometric fibre is a free transitive $G^j$-set, by
+the permutation action on the lists. In particular restricting
+to this component makes no independence assumption on
+different tests within a group.
+
+For completeness, to count a Frobenius condition, twist this
+component by each element $\pi\in G^j$. In a cycle of length
+$a$ on list entries, write the first root variable as a linear
+combination of $a$ scalar variables with coefficients a $k$-basis
+of $\F_{q^a}$, and the remaining entries using successive
+conjugates of that basis. This invertible linear change over
+$K$ turns the condition that $q$-Frobenius permute entries by
+$\pi$ into ordinary rationality. The transformed component
+is defined over $k$ since the original component is stable
+under Frobenius and its list permutations in $G^j$.
+One may reverse the cycles to use the opposite convention.
+For each twist the effective Lang--Weil bound
+\cite[Theorem~7.1]{CM} gives
+\[
+ q^l+O(d_0^2 q^{l-1/2}+d_0^{13/3} q^{l-1})
+ \qquad(q>2(l+1)d_0^2).
+\]
+Removing the excluded sections, including coincidences of
+roots, costs at most $W_0^{O_r(1)}q^{l-1}$ by B\'ezout
+and \cite[Lemma~2.1]{CM}. For a section over $K$ take a
+scalar component over $k$ nonzero on the variety.
+Our size assumption ensures the displayed field-size
+condition with $C_1$ sufficiently large.
+
+Sum over $\pi\in\Omega^j$ and divide by $|G|^j$.
+Indeed each accepted target of the base has exactly $|G|^j$
+ordered lifts on the component, each with a unique Frobenius
+permutation, and membership is conjugacy invariant. This gives
+$\delta^j q^l+O_r(Mq^{l-1/2})$ for simultaneous membership
+in $\mathcal M$. This includes \eqref{eq:size}.
+For $g=0$ the assertions also follow directly.
+
+On the affine parameter space put
+$W(s,u)=\one_{\mathcal M}(\Phi(s,u))-\delta$, assigning
+bounded values on deleted hyperplanes. On expanding and using
+the counts for the subsets of the four maps, we get
+\[
+ 0\le\EE_{s,s',u,u'} W(s,u)W(s',u)W(s,u')W(s',u')
+      \ll_r M q^{-1/2}.
+\]
+The expectation uses independent uniform coordinates in $k$.
+The main terms cancel. By two applications of Cauchy--Schwarz
+this average bounds $|\EE_{s,u} W(s,u)v(s)w(u)|^4$ whenever
+$|v|,|w|\le1$. Use the indicator of $U_1$ and the product
+of the other indicators. Restoring the possible infinite
+parameters costs $O_r(q^{r-1})$, giving \eqref{eq:mix}.
+\end{proof}
+
+\section{From arbitrary sets to tests}
+
+We use degrees of closures in affine coordinates, dehomogenizing
+by the first coordinate in the original torus. By Cauchy--Schwarz,
+$N=|B|\le C^{1/(2r)}q$. We can assume $N\ge q/2$, since otherwise
+there are at most $(q/2)^r$ represented targets. All subsequent
+implicit constants may depend on $r,C$. Put
+\[
+ \eta=1/(100r^2),\qquad \theta=q^{-\eta},\qquad
+ \mu(S)=|B\cap S|/N .
+\]
+
+\begin{lemma}\label{lem:extract}
+One can partition $B$ into at most $1+\theta^{-(r-1)}$ pieces,
+each assigned an irreducible variety of the torus containing it.
+Every proper assigned variety $X$ has dimension $j\ge1$ and
+its piece has mass $>\deg(X)\theta^{r-j}$.
+For any rule of degree at most $D$, all but
+$O((D+1)\theta+q^{-1}\theta^{-(r-1)(2r-1)})$ of the probability
+mass of $B^r$ satisfying \eqref{eq:success} lies in products
+of pieces for which the assigned varieties are nondegenerate
+and satisfy the selection identity generically.
+\end{lemma}
+\begin{proof}
+Use the extraction in \cite{recovery}, in the section on passing from many
+successes to an identity, with the following
+details. Starting with $B$, remove the residual points on
+an irreducible closed variety $X$ in the torus of least
+dimension $j<r$ for which the residual mass exceeds
+$\deg(X)\theta^{r-j}$. Repeat while possible. Assign the
+remaining points to the whole torus. Points cannot qualify
+since $N^{-1}\le\theta^r$ for large $q$. The number of
+pieces follows.
+
+On each product of pieces clear the denominators of the
+equations $R(\prod x_i)=x_1$. Each equation has degree at
+most $D+1$ in each block separately. For any one block
+and any fixed values of the others, consider the cost
+of successes without the equations being identities on
+the assigned variety of this block. If an equation does
+not vanish identically on a proper assigned variety $X$,
+its zero set there has components of dimensions $\le j-1$
+and total degree at most $(D+1)\deg X$ by B\'ezout
+\cite[Eq.~(2.1)]{GM}. Minimality at removal bounds their
+total residual mass by $(D+1)\deg(X)\theta^{r-j+1}$,
+at most $(D+1)\theta$ times the mass removed.
+On the final remainder the stopping condition gives
+at most $(D+1)\theta$ in absolute mass. This bound applies
+to systems of arbitrary length by choosing just one failing
+equation for each variety. After replacing the equations by
+identities in this block, expand their monomials in a basis
+of their finite span on the variety. The coefficients are
+equations in the remaining blocks with the same block degrees.
+Iterating, averaging over the earlier piece choices, costs
+at most $2r(D+1)\theta$ in total.
+
+For a degenerate assigned variety $X$ of degree $a$, the
+closure of its $r$-fold product under multiplication has
+dimension at most $r-1$, by the character relation, and
+degree $O_r(a^r)$. Indeed the Cartesian product has degree
+at most $a^r$ by intersecting cylinders, and taking the
+graph of coordinate products costs a bounded factor by
+B\'ezout. Linear projection does not increase degree of
+the image closure. These degree arguments also follow
+by taking general linear sections, cutting any excess
+generic fibre dimension on the source first. The number
+of rational points in the image is $O_r(a^r q^{r-1})$
+by the affine degree bound, valid also for components
+over $K$ by the same slicing argument as
+\cite[Lemma~2.1]{CM}. Indeed for an irreducible positive-dimensional
+component cut by the $q$ values in $k$ of a nonconstant
+coordinate. Each slice has smaller dimension and total degree
+at most that of the component. Induction from dimension zero
+gives the bound. Write $\rho_i$ for the
+mass of a degenerate piece, $a_i$ for its degree. Its
+energy is at least $(N\rho_i)^{2r}/(O_r(a_i^r)q^{r-1})$.
+The pairs counted on distinct pieces are disjoint, hence
+\[
+ q^{-1}\gg\sum_i \rho_i^{2r}/a_i^r
+       \ge\theta^{(r-1)(2r-1)}\sum_i\rho_i ,
+\]
+using $\rho_i>a_i\theta^{r-1}$. Discard tuples meeting
+these pieces. On the remaining products dominance ensures
+that the cleared denominators are generically nonzero.
+\end{proof}
+
+All assigned varieties contributing to the identities in
+Lemma~\ref{lem:extract} are curves by Proposition~\ref{pr:geom}.
+Such a curve has degree at most $\theta^{-(r-1)}$ and contains
+more than $N\theta^{r-1}$ rational points. It is defined over
+$k$, since a different Frobenius conjugate intersects it in at
+most $\theta^{-2(r-1)}$ points by B\'ezout. Its line after the
+prescribed chart and possible inversion is therefore defined
+over $k$. The coordinate labels and translations can be
+taken rational by parametrizing the line over $k$.
+
+\subsection{The choices left by one rule}
+
+Fix a rule having at least one such identity. Its first
+variety is fixed, being the closure of the image of $R$ in
+the torus. So is the hypersurface of the remaining factors,
+the closure of the image of $P/R(P)$. Choose the chart
+from just one identity. In this fixed chart every other
+identity for this rule has the same reciprocal line and
+the same hyperplane. The product-space argument of
+Proposition~\ref{pr:geom} applies directly to the other
+factors in this chart, so they too must be translates of
+a common line. The height is at most $(2D)^{O_r(1)}$.
+
+Choose fixed constants $\alpha_i$ and finite $a_i$ so the
+first factor is $[\alpha_i/(t-a_i)]_i$. Write the hyperplane
+of the other factors as $\sum \lambda_i X_i=0$. Group
+the positive lines by translation equivalence. There are
+at most $1+\theta^{-(r-1)}$ such classes for this rule.
+For any one class choose common finite labels $b_i$.
+Each individual line in it is then
+$[\beta_i(s-b_i)]_i$, with the $\beta_i$ depending on
+the line. A projectivity matching three labels is unique.
+Consequently the parameters of points on all those
+lines can be read using these same labels. For a participating
+tuple of $n$ such lines the product of their translation
+constants is fixed up to common scaling, since
+\[
+ \lambda_i \prod_{j=1}^n \beta_{j,i}
+                \quad\text{is proportional as a vector to}\quad
+ 1/V_i .
+\]
+This follows by interpolation or the unique hyperplane
+spanned by the products. Thus for this rule and this class
+there is just one test \eqref{eq:test}, with
+$d_i=\alpha_i/(\lambda_i V_i)$ up to scale.
+
+Translation equivalence is independent of the rule. For all
+curves assigned to pieces of $B$ use the same relation,
+translation by an element of $\TT(k)$ in the original torus.
+It is unchanged by any chart. The positive lines of each
+identity do belong to a single such class by the rationality
+of the projectivity matching three labels. For each rule
+and each global positive class the calculation above therefore
+gives at most one test. Choose the same chart throughout each
+rule.
+
+\subsection{Proof of Theorem~\ref{th:main}}
+
+For each piece $B_i$ write $v_i=|B_i|/q$.
+For each global translation class $J$ of assigned curves
+write $w_J=\sum_{i\in J}v_i$, where indices refer to pieces.
+Put $C_0=C^{1/(2r)}$. We have $\sum_J w_J\le\sum_i v_i\le C_0$.
+Mark a class if
+\[
+  w_J\ge\lambda,\qquad
+  \lambda=\min\{1,(8C_0^2)^{-1/(n-1)}\}.
+\]
+Include as old the tests from every rule with marked
+positive class and all tests from our list sharing their
+divisors. There are at most $C_0/\lambda$ marked classes,
+so the number $g$ of old groups satisfies
+$g\le m C_0/\lambda=O(m)$. Lemma~\ref{lem:bundle} bounds
+the number of different tests per group. Take $\mathcal M$
+as in Lemma~\ref{lem:mix}.
+
+We count the remaining contributions by ordered tuples of
+pieces, without summing a separate estimate for each rule.
+If a tuple of pieces carries an identity for any rule,
+choose one such rule for that tuple. This suffices even
+when some denominators vanish at individual points, since
+we upper bound the entire product image of the pieces.
+If its test is old, that image misses $\mathcal M$.
+Otherwise its last $n$ pieces all have the same unmarked
+positive class $J$. On its fixed translated lines the sets
+of parameters of the individual pieces have cardinalities
+$|B_{i_1}|,\ldots,|B_{i_r}|$ by injectivity. Thus
+\eqref{eq:mix} bounds the number of targets in
+$\mathcal M$ from this tuple by
+\[
+ \delta q^r\prod_{\ell=1}^r v_{i_\ell}
+       +O(Mq^{r-1/8}).
+\]
+Summing the main terms over these ordered tuples costs at most
+\[
+ \delta q^r \left(\sum_i v_i\right)
+          \sum_{J:\,w_J<\lambda} w_J^n
+    \le \delta q^r C_0^2\lambda^{n-1}
+    \le \delta q^r/8 .
+\]
+This is where $n\ge2$ and the relative main term for arbitrary
+subsets after the old exclusions are both used.
+
+Write $D=\max_j D_j$. For counting take the height bound of
+each group from one of its marking rules (of degree $D_j$).
+All charts in that group have height at most $(2D_j)^{O_r(1)}$
+by Lemma~\ref{lem:bundle}, since the possible coordinate
+permutations and inversion have bounded matrices and inverses.
+There are $O_{r,C}(1)$ groups charged to each rule. For
+a new test the height is at most $(2D)^{O_r(1)}$.
+Thus $M\le(\prod_j(2D_j))^{O_{r,C}(1)}$ and
+$\delta\ge\exp(-O_{r,C}(m))$. Take $c$ small enough
+in the theorem to ensure $M\le q^{\eta/4}$, $D\le q^{\eta/4}$
+and $\delta\ge q^{-\eta/4}$. The error in the count of
+$\mathcal M$ and all the mixed errors together are
+\[
+ O\left(Mq^{r-1/2}
+     +(1+\theta^{-(r-1)})^r M q^{r-1/8}\right)
+   =o(\delta q^r).
+\]
+Finally the discarded successes in Lemma~\ref{lem:extract}
+over all rules contribute at most
+\[
+ O\left(m N^r\big((D+1)\theta+
+                  q^{-1}\theta^{-(r-1)(2r-1)}\big)\right)
+       =o(\delta q^r)
+\]
+targets, since $m=O(\log q)$. This leaves at least
+$\delta q^r/2$ targets without success and proves the theorem.
+\hfill$\square$
+
+
+\section{Conjugation and inversion}
+
+A different encoding gives a power saving for predicting even
+a scalar label, with no restriction that the label be algebraic.
+Here $r\ge2$ suffices. Use either of the following fields $K$
+and automorphisms $\sigma$.
+\begin{itemize}
+\item $K=\mathbb C$, $Q\ge2$ arbitrary, $\sigma$ complex conjugation.
+\item $K=\overline{\F}_q$, $Q=q+1$, $\sigma(z)=z^q$.
+\end{itemize}
+Write $\mu_Q$ for the $Q$th roots of unity. Every point
+of $\mu_Q^r$ is fixed by $x\mapsto\sigma(x)^{-1}$.
+
+\begin{theorem}\label{th:circle}
+Suppose $B\subseteq\mu_Q^r$, $E_r(B)\le C Q^r$, and
+$R=P_1/P_2$ is a \emph{nonconstant} scalar rational function
+of total numerator and denominator degrees at most $D\ge1$.
+For any function $\ell:B\to K$, the number of ordered tuples
+in $B^r$ for which $R(x_1\cdots x_r)$ is defined and equals
+$\ell(x_1)$ is
+\begin{equation}\label{eq:circle}
+ O_{r,C}\big(D^{1-\gamma} Q^{r-\gamma}\big),\qquad
+ \gamma=\frac{1}{1+(r-1)(2r-1)} .
+\end{equation}
+\end{theorem}
+
+For instance encode ordinary radix-$Q$ digits as in
+Corollary~\ref{cor:integer}, using a primitive complex $Q$th
+root of unity. Under the same mean-square assumption, for
+\emph{every} $Q$ the number of integer targets below $Q^r$
+on which one rational rule predicts even an injective scalar
+label of one summand is bounded by \eqref{eq:circle}, with
+constants also depending on $A$. Indeed fix the carries and
+absorb their translation into the argument of the fraction,
+counting tuples for an upper bound. If the rule is constant,
+injectivity leaves only one first summand, at a cost
+$O_{r,A}(Q^{r-1})$. For an actual digit vector use one
+nonconstant coordinate if available, with its possibly
+noninjective label. Complex conjugates of input coordinates
+are also allowed at the cost of a factor depending on $r$
+in degree, by inversion and clearing monomials. Nonconstancy
+for arbitrary labels must then be checked \emph{after}
+substituting $\overline z_i=z_i^{-1}$.
+
+
+\subsection{Translates on a rational level}
+
+The following version of the argument for selecting a factor
+will also control hypersurfaces that use only some of the
+characters. For a Laurent polynomial $h$ with support $S$
+multiply by a monomial so that $0\in S$, and let $\Lambda$
+be the lattice generated by $S$. Its rank is denoted by $s$.
+
+\begin{lemma}\label{lem:scalar}
+Let $H=\{h=0\}$ be an irreducible hypersurface of $\TT_K$
+with irreducible Laurent equation $h$, $0\in S$. Suppose
+$X\subseteq\TT_K$ is irreducible and, for $x$ varying in $X$,
+the restrictions of $P_1(xz)$ and $P_2(xz)$ to $z\in H$
+are linearly dependent as functions of $z$. Assume
+$R=P_1/P_2$ is nonconstant. Either all the $x^{-u}$,
+$u\in S$, are constant on $X$, or one of them is a
+nonconstant parameter $t$ in terms of which they are
+all affine linear. In the latter case the image of $X$
+under a basis of characters of $\Lambda$ has dimension one.
+\end{lemma}
+\begin{proof}
+Choose a basis of $\Lambda$ as the rows of a monomial map
+$\pi:\TT_K\to(\mathbb G_m)^s_K$. This map is surjective by
+integer diagonalization. There is an irreducible Laurent
+polynomial $h'$ with $h=h'\circ\pi$. Its support generates
+the entire character lattice of the smaller torus and
+contains $0$. Put $H'=\{h'=0\}$, so $H=\pi^{-1}H'$.
+
+Two translates $xH$ and $yH$ coincide exactly when
+$\pi(x)=\pi(y)$. Indeed their irreducible equations agree
+up to a Laurent unit precisely in that situation. The
+common finite support forces the monomial shift to be zero,
+and the constant coefficient fixes the scalar.
+Suppose $X'=\overline{\pi(X)}$ has positive dimension.
+Then $XH$ is dense since it contains infinitely many
+distinct hypersurfaces. In particular $P_2$ does not
+vanish identically on a general $xH$. By the hypothesis,
+$R(xz)=L(x)$ on $X\times H$ as rational functions, with
+$L$ nonconstant by dominance. On a dense open in $X$
+this equality holds generically on each $xH$.
+
+For a generic value $c$ of $L$, there are only finitely
+many different $xH$ arising on this open with $L(x)=c$,
+even over an algebraic closure of $K(c)$. They are
+components of $P_1-cP_2=0$. The irreducible factors over
+the algebraic closure of $K(c)$ stay irreducible in larger
+fields. Hence normalizing the equation of $xH$ by its constant
+coefficient gives coefficients algebraic over $K(c)$.
+Consequently the coordinates
+of $\pi(x)$ are algebraic over $K(L(x))$ at the generic
+point of $X$, by the translate criterion. Thus $X'$ is
+a curve.
+
+Take independent generic $x\in X$ and $z\in H$, and put
+$P=xz$. For any decomposition $\pi(P)=x'z'$ in
+$X'\times H'$, the pair $(x',z')$ is generic since $\pi(P)$
+is generic and the product has dimension $s$. Lift $x'$ to a
+point $y$ in the above open set of $X$, extending the ambient
+field if necessary. Then $P/y\in H$, and $R(P)=L(y)$ because
+$P_2(P)\ne0$ and the cleared identity holds on $yH$.
+Hence $\pi(y)=x'$ is algebraic over $K(L(x))$. The hypersurface
+$yH$ is defined over the algebraic closure of $K(x)$, since
+its equation uses just $\pi(y)$. But $P$ is generic on $xH$
+even over that algebraic closure, so $xH=yH$.
+This gives a unique geometric generic decomposition on
+$X'\times H'$.
+
+The product on $X'\times H'$ is separable. Translate tangent
+spaces to the identity and take a nonzero tangent vector $v$
+at the generic smooth point of $X'$ over $K(X')$. It cannot
+belong to the tangent hyperplane to $H'$ at an independent
+generic point. Otherwise $h'$ divides its logarithmic derivative
+$\sum c'_u \langle u,v\rangle x^u$. A nonzero such
+multiple with support contained in that of $h'$ would
+be a constant multiple by Newton polytopes. The constant
+term of the derivative vanishes. The derivative cannot
+vanish identically either, since the support generates the
+full lattice, also after reduction of its span in positive
+characteristic. The differential therefore has full rank.
+Generic uniqueness now gives birationality.
+
+Apply the simple-pole argument of Proposition~\ref{pr:geom}
+to $X'\times H'$ in dimension $s$. It only needs birationality
+and the normalization $0\in\operatorname{supp}h'$ to bound all
+the poles by a single simple pole. Some supported character
+is nonconstant on $X'$, since they generate the lattice.
+Choosing its inverse as parameter makes all the inverse
+characters affine linear, including any constants. Pulling
+back gives the conclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:grid}
+Fix $s$ independent vectors $u_1,\ldots,u_s$ in $S$. For
+$X$ as in Lemma~\ref{lem:scalar}, the points $x\in X\cap\mu_Q^r$
+have vectors $(x^{-u_i})_{i=1}^s$ in at most two translates
+of a group
+\[
+ \{(v^{\epsilon_1},\ldots,v^{\epsilon_s}):v\in\mu_Q\},
+ \qquad 0\ne\epsilon\in\{0,1\}^s .
+\]
+If $X$ is nondegenerate, $s\ge2$ and $\Lambda$ has full
+rank $r$, then $X$ is a curve and $X\cap\mu_Q^r$ has at
+most $2[\mathbb Z^r:\Lambda]$ points.
+\end{corollary}
+\begin{proof}
+Take the parameter $t$ of the lemma if any. At grid points
+$t\in\mu_Q$. If a supported inverse character is $at+b$
+with $ab\ne0$, its membership in $\mu_Q$ gives
+\[
+ (at+b)(\sigma(a)t^{-1}+\sigma(b))=1.
+\]
+There are at most two possible $t$ by the nonzero extreme
+coefficients. Otherwise every inverse character in the
+support is constant or proportional to $t$, proving the
+first assertion (a singleton may use any direction).
+For the second, $\pi$ is finite, and nondegeneracy excludes
+constants for nonzero exponents or proportionality for
+two distinct exponents. Thus there must be a character
+with $ab\ne0$, and $t$ determines all of $\pi(x)$.
+Each fibre has at most the lattice index many points by
+integer diagonalization.
+\end{proof}
+
+\subsection{Extraction for an arbitrary label}
+
+\begin{proof}[Proof of Theorem~\ref{th:circle}]
+Let $N=|B|$ and $b=(r-1)(2r-1)$. By Cauchy--Schwarz,
+$N\ll_{r,C} Q$. We may take $D<Q^{1/b}$, since otherwise
+the conclusion follows by counting all tuples. Use
+$\theta=(DQ)^{-\gamma}$, so that
+\[
+ D\theta=Q^{-1}\theta^{-b},\qquad \theta\ge Q^{-1/b}.
+\]
+Use the extraction of Lemma~\ref{lem:extract} with mass
+$|S\cap B|/Q$ in place of $|S\cap B|/N$ throughout. This
+mass has bounded total. Point varieties cannot qualify since
+$Q^{-1}\le\theta^r$ for large $Q$. The slicing argument
+works with the grid $\mu_Q$ in place of field elements, so
+the total mass of degenerate pieces is
+$O_{r,C}(Q^{-1}\theta^{-b})$, with the same calculation
+using $Q\rho_i$ points in a piece of mass $\rho_i$.
+
+First process the last $r-1$ blocks of
+\[
+ P_1(x_1\cdots x_r)=\ell(x_1)P_2(x_1\cdots x_r)
+\]
+as in the extraction, with $x_1$ fixed. For each fixed
+choice of their assigned varieties, expand $P_1,P_2$
+on their product in a common finite basis, leaving $x_1$
+as variable. The two coefficient vectors must be proportional
+at success after these replacements. Require the vanishing
+of their two-row minors, of degree at most $2D$ in $x_1$,
+and apply the extraction to this last block. The discarded
+mass is $O_{r,C}(D\theta+Q^{-1}\theta^{-b})$. On any resulting
+nondegenerate product the denominator is generically nonzero.
+A nonzero component of its coefficient vector shows that
+$R(x_1\cdots x_r)$ now depends rationally only on $x_1$.
+
+Let $H$ be the closure of the product of the last $r-1$
+varieties. By dimension growth it has dimension at least
+$r-1$, with equality because $R$ is nonconstant.
+Its equation has full lattice rank by the quotient argument
+in Proposition~\ref{pr:geom}. The first variety $X$ is
+therefore a curve by Lemma~\ref{lem:scalar}, since the
+associated monomial map is finite and $X$ is nondegenerate.
+Write $d_X$ for its degree. It contains more than
+$Qd_X\theta^{r-1}$ grid points and
+$d_X\ll_{r,C}\theta^{-(r-1)}$. If $\sigma(X)^{-1}\ne X$,
+all these points lie on the intersection of two distinct
+irreducible curves of degrees $d_X$ and $O_r(d_X)$,
+since inversion has bounded degree on the torus. This
+contradicts B\'ezout, as
+$Q\theta^{2(r-1)}\ge Q^{1-2/(2r-1)}\to\infty$.
+So $X=\sigma(X)^{-1}$.
+
+Take the inverse character $t$ in Lemma~\ref{lem:scalar}
+and a second one $at+b$ with $ab\ne0$, which exists by
+nondegeneracy and $r\ge2$. The set of pairs of their
+values is dense in the line $(t,at+b)$ and is invariant
+under conjugation followed by inversion using $\sigma$.
+Thus $\sigma(a)/t+\sigma(b)=1/(at+b)$ identically,
+which is impossible by $ab\ne0$.
+No such product of varieties remains. Multiplying
+the discarded mass by $Q^r$ proves \eqref{eq:circle}.
+\end{proof}
+
+
+\subsection{The optimal power for bounded degree}
+
+\begin{theorem}\label{th:optimal}
+Under the hypotheses of Theorem~\ref{th:circle}, the same
+number of tuples is bounded by
+\begin{equation}\label{eq:optimal}
+ O_{r,C}\big((2D)^{O_r(1)} Q^{r-(r-1)/(2r)}\big).
+\end{equation}
+For $D=1$ the power of $Q$ is optimal even for injective
+labels and when counting distinct products. This sharpness
+assertion is for the finite sets in the theorem.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+Write $\Gamma=\mu_Q^r$ and use complex Fourier analysis on this
+finite group, also in the finite-field case. Fix an abstract
+isomorphism $\mu_Q(K)\simeq\mu_Q(\mathbb C)$ when identifying
+characters by their exponent vectors. For a measure $\rho$
+write $\widehat\rho(\chi)=\sum_{x\in\Gamma}\rho(x)\overline{\chi(x)}$.
+Set $\rho=\one_B/Q$ and $\omega=\rho^{*(r-1)}$.
+The energy hypothesis is
+\begin{equation}\label{eq:moment}
+ \sum_{\chi}|\widehat\rho(\chi)|^{2r}
+       =Q^r E_r(B)/Q^{2r}\le C .
+\end{equation}
+In the proof $\ll_*$ allows a factor $O_{r,C}((2D)^{O_r(1)})$.
+Write $\omega(H)=\sum_{y\in\Gamma\cap H}\omega(y)$.
+
+For each $x\in B$, factor
+$P_1(xy)-\ell(x)P_2(xy)$ in $y$ over $K$, retaining its
+distinct irreducible hypersurfaces in the torus. The polynomial
+is nonzero since $R$ is nonconstant. It gives at most $D$
+hypersurfaces, each of degree at most $D$. Let $\mathcal H$
+be the set of all such hypersurfaces and
+\[
+ c_H=Q^{-1}\#\{x\in B:H\text{ is retained for }x\}.
+\]
+The number sought, divided by $Q^r$, is at most
+$\sum_{H\in\mathcal H} c_H\omega(H)$. We have
+$|\mathcal H|\le D|B|\ll_* Q$.
+
+Group these hypersurfaces by a choice of $s$ linearly
+independent exponents $u_1,\ldots,u_s$ in their normalized
+support $S$ that span $S$ over $\mathbb Q$. Here $1\le s\le r$
+and each exponent is a difference of two exponent vectors
+of total degree at most $D$. There are $\ll_*1$ groups.
+We show in each group $\mathcal L$ that
+\begin{equation}\label{eq:gram}
+ \sum_{H\in\mathcal L}\omega(H)^2\ll_* Q^{-(r-s)/r},
+ \qquad
+ \sum_{H\in\mathcal L} c_H^2\ll_* Q^{-(s-1)/r}.
+\end{equation}
+The two exponents add to $(r-1)/r$, so Cauchy--Schwarz
+then proves \eqref{eq:optimal}.
+
+For the first bound, let $V$ be the saturation in $\mathbb Z^r$
+of the span of the chosen vectors. Its image $V_Q$ in the
+character group has order $Q^s$ since $V$ is a direct summand.
+The indicator of every $H$ on the grid has Fourier support
+in $V_Q$, by invariance under the annihilator of $V_Q$.
+Project $\omega$ orthogonally to this common Fourier space,
+obtaining $\omega_0$. With counting measure, Parseval and
+H\"older give
+\[
+ \|\omega_0\|_2^2=Q^{-r}\sum_{\chi\in V_Q}
+                  |\widehat\rho(\chi)|^{2(r-1)}
+             \ll_{r,C} Q^{-r+s/r}.
+\]
+The Gram matrix of the indicators has diagonal entries
+$\le DQ^{r-1}$ by slicing on the grid. Distinct hypersurfaces
+have intersection of dimension at most $r-2$ and total
+degree at most $D^2$, hence off-diagonal entries
+$\le D^2 Q^{r-2}$. Its maximum row sum is $\ll_* Q^{r-1}$.
+This bounds the squared operator norm of the matrix with
+the indicators as rows. Applying it to $\omega_0$ proves
+the first bound in \eqref{eq:gram}.
+
+For the other bound, fix $H$ and consider the locus of $x$
+on which $P_1(xy),P_2(xy)$ are linearly dependent as functions
+of $y$ on $H$. Expanding both in a basis on $H$ gives
+equations of degree at most $2D$ in $x$ by two-row minors.
+This locus has $\ll_*1$ irreducible components. Indeed,
+intersect by a failing equation on each component where
+the system is not yet identically zero. Total degree at
+each step increases by a factor at most $2D$ and each
+path of proper cuts has length at most $r$. All $x$ counted
+in $c_H$ lie in this locus.
+
+By Corollary~\ref{cor:grid} their images under the fixed
+map $x\mapsto(x^{-u_i})_{i=1}^s$ lie in $\ll_*1$ cosets
+of the indicated diagonal groups. For each of the at most
+$2^s-1$ directions $\epsilon$, quotient by that diagonal
+group. In coordinates, take $j$ with $\epsilon_j=1$ and
+use $z_i/z_j^{\epsilon_i}$ for $i\ne j$. The composite
+map on $\Gamma$ has image $A_\epsilon$ of order
+$\gg_* Q^{s-1}$. Its exponent rows are independent, with
+entries bounded by $2D$. A nonsingular $(s-1)$-row minor
+has determinant bounded in terms of $r,D$, and integer
+diagonalization on these columns bounds its kernel modulo
+$Q$ by the absolute determinant. For $s=1$ use the trivial
+group. The projected measure $\rho_\epsilon$ satisfies
+\[
+ \sum_{a\in A_\epsilon}\rho_\epsilon(a)^2
+ \le C^{1/r}|A_\epsilon|^{-1/r}\ll_* Q^{-(s-1)/r}
+\]
+by Parseval, H\"older and \eqref{eq:moment}, since its
+characters pull back injectively.
+
+Assign each incidence $(x,H)$ to one allowed pair
+$(\epsilon,a)$ of direction and projected value. For each
+$H$ this splits $c_H$ into $\ll_*1$ nonnegative parts,
+so its square is bounded by $\ll_*1$ times the sum of their
+squares. For a fixed $(\epsilon,a)$ all assigned parts
+over $H$ sum to at most $D\rho_\epsilon(a)$, since each
+$x$ has at most $D$ incidences. Summing squares proves the
+second bound of \eqref{eq:gram}.
+
+For example, one can take the exponent on $2D$ in
+\eqref{eq:optimal} to be $r^2+r+4$. The first bound in
+\eqref{eq:gram} costs $O_{r,C}(D^3)$ in the row sums.
+The second costs $O_{r,C}(D^{r+2+(s-1)/r})$ from at most
+$2(2D)^r$ cosets per hypersurface, the squared incidence
+multiplicity and the minor bound $(s-1)!(2D)^{s-1}$.
+Take square roots and sum over at most
+$\sum_{s=1}^r (2D+1)^{rs}$ groups.
+\end{proof}
+
+
+\begin{proof}[Proof of sharpness]
+Put $M=\lfloor Q^{1-1/(2r)}\rfloor$ and $U=\mu_Q^{r-1}$.
+Take $M$ independent uniform samples from $U$, and let $B_0$
+be their support with an initial coordinate $1$ appended in
+front. Let $B_1$ consist of one point $(v,z_v)$ for every
+$v\in\mu_Q\setminus\{1\}$, with the $z_v$ independent
+uniform in $U$.
+
+For $a=r-1,r$ the expected $a$-energy of $B_0$ is at most
+\[
+ a!M^a+a^{r-1} M^{2a}/Q^{r-1}.
+\]
+Indeed use the samples with multiplicity for an upper bound.
+Pairs with matching index multisets give the first term.
+For every other pair, fix all but an index with nonzero
+multiplicity difference of absolute value $\le a$.
+An equation for that power has at most $a^{r-1}$ solutions
+in $U$, including for composite $Q$. For $B_1$ there are
+at most $Q^{2r-1}$ pairs satisfying equality in the first
+coordinate, and the same argument gives expected $r$-energy
+$O_r(Q^r)$. The expected number of equal sample pairs with
+different indices for $B_0$ is $o(M)$. Thus by Markov's
+inequality there are choices satisfying simultaneously
+\[
+ |B_0|\ge M/2,\qquad E_{r-1}(B_0)\ll_r M^{r-1},\qquad
+ E_r(B_0)+E_r(B_1)\ll_r Q^r .
+\]
+The union has $r$-energy $O_r(Q^r)$ by the mixed convolution
+bound used after \eqref{eq:form}. Give each point of $B_1$
+its first coordinate as label and choose distinct unused
+labels in $K$ on $B_0$. The rule $R(P)=P_1$ works when the
+first factor is in $B_1$ and the remaining $r-1$ factors
+are in $B_0$. Cauchy--Schwarz gives $\gg_r M^{r-1}$ distinct
+products of the latter. The $Q-1$ choices for the first
+factor give disjoint target sets by the first coordinate.
+This proves the claimed order $QM^{r-1}\asymp Q^{r-(r-1)/(2r)}$.
+To meet a prescribed small constant $C>0$, use
+$\lfloor\kappa M\rfloor$ samples and $\lfloor\kappa Q\rfloor$
+different first coordinates in $B_1$ with $0<\kappa<1$
+fixed sufficiently small in terms of $r,C$. The off-diagonal
+first-coordinate count for $B_1$ is at most
+$(\kappa Q)^{2r-1}$ by solving for the last coordinate.
+The expected energies of order $r$ are then
+$O_r(\kappa^r Q^r)$, and the same selection gives the
+required lower bound with a constant depending on $r,C$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:sharp}
+For complex radix-$Q$ encodings, the power in
+\eqref{eq:optimal} is also optimal for distinct integer targets
+under the mean-square condition, along a sequence of $Q$,
+with one fixed injective label function and the same rule. If a basis
+as in problem 1192 exists in this order, the example can
+be made a basis.
+\end{corollary}
+\begin{proof}
+Take $Q=4^j$ for all sufficiently large $j$. For $B_1$ keep
+only $v$ given by odd exponents, retaining $Q/2$ of the
+distinct first coordinates. Their labels have exact order
+$Q$. In both samples for the preceding construction
+restrict the most significant exponent digit to the interval
+$[Q/(4r),Q/(2r)]$, taking the first coordinate as the least
+significant. Uniform independent samples in this box still
+give the same estimates up to constants depending on $r$,
+since the maximum point probability in $U$ is $O_r(1/|U|)$.
+Lift each block to ordinary integers by the exponents in
+$[0,Q-1]$. They lie between $Q^r/(4r)$ and $Q^r/r$ for
+large $Q$, and their $r$-fold sums are below $Q^r$.
+Each integer sum comes from at most $r^{r-1}$ group
+products by the possible carries. Thus we still have
+$\gg_r Q^{r-(r-1)/(2r)}$ integer targets. The least significant
+coordinate receives no carry, so the first-coordinate rule
+predicts the assigned label of a $B_1$ term. The integer
+blocks are disjoint, and the prescribed labels are distinct
+across blocks by their exact orders. Thus one fixed injective
+function suffices, using distinct integers at least two
+for all remaining elements.
+
+The same bound on the number of products per integer sum,
+by Cauchy--Schwarz, bounds the integer energy of a block
+by $r^{r-1}$ times its group energy. On a prefix $[0,X]$
+only blocks with $Q^r\le4rX$ can contribute. By the
+triangle inequality for the $L^{2r}$ norm of the Fourier
+polynomial on the unit circle, the integer energy of the
+union on this prefix, to the power $1/(2r)$, is bounded by
+\[
+ O_r\left(\sum_{Q^r\le 4rX} Q^{1/2}\right)
+   =O_r(X^{1/(2r)}).
+\]
+This gives the required mean-square bound. If a basis with
+the bound exists, adjoin it to the union. Its prefix energy
+is at most its cumulative square sum up to $rX$, so the
+same inequality applies. The fixed labels of the selected $B_1$
+points can still be extended injectively in the same way.
+\end{proof}
+
+\section{Scope and finite checks}
+
+The file \emph{check\_toric.py} enumerates 380,223 targets
+and 78,533 ordered tuples for selected maps over small fields
+in orders three through six. It compares interpolation with
+direct multiplicities away from the base locus, tracks that
+locus separately, and checks 2,712 ordered cross-ratio
+identities. It also checks the position exchanges and a
+three-variable quadratic calculation on the coordinate planes
+over four fields of characteristic two. Additional checks
+include the vertical example in four fields, both orientations
+of one divisor in $\F_{16}$, norm-one intersections in two
+fields, and 1,254,640 vectors of digit sums. For eight
+sampled integer blocks the program compares integer and group
+energies and verifies the predicted products and carry bounds
+on 730,967 ordered tuples.
+These checks concern
+individual formulas and examples. They play no role in the
+asymptotic proof.
+
+This work concerns rational rules applied to exponentiated
+digits. An additive basis need not admit such rules.
+OpenAI Codex (GPT-6) was used for the research, writing,
+computations and separate adversarial checks. No human peer
+review, formal verification or certification of priority
+is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{recovery}
+L. L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/51e3dd29b4aec86e874bea5846c51ef5b2d4b527/recovery.pdf}{Low-degree recovery of summands in an additive basis},
+companion note, December 2026.
+
+\bibitem{Davis}
+OpenAI Codex and C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/}{The number of signed translates needed to cover a group},
+online research note, December 2026. See Theorems~1 and 2, and
+the additive moment-curve example.
+
+\bibitem{Dot}
+DotCSV,
+\href{https://erdosproblemaday.com/submission/32s2ce}{Products of
+unrelated varieties in finite tori and a restriction on additive bases}, online submission, 18 December 2026.
+See especially Sections~2--6.
+
+\bibitem{CM}
+A. Cafure and G. Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit estimates
+on the number of solutions of equations over a finite field},
+\emph{Finite Fields Appl.} \textbf{12} (2006), 155--185.
+
+\bibitem{GM}
+J. von zur Gathen and G. Matera,
+\href{https://arxiv.org/pdf/1812.07020\#page=4}{Shifted varieties
+and discrete neighborhoods around varieties}, arXiv:1812.07020v2
+(2019), Section~2.
+\bibitem{Stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/09ED}{Galois extensions and
+ramification, Lemma 15.114.4}, Tag 09ED.
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,30 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The other notes treat periodic counts and Fourier support in cyclic groups, uniform projections and energy, hyperplane sections and an order-three construction in dimension twelve, rational recovery of summands in all orders, and products of truncated units in all orders.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The following table links the eight manuscripts in the order written.
+
+| Manuscript | Main question |
+| --- | --- |
+| [Weighted sums](paper.pdf) | Can scalar copies of a cubic moment curve give an efficient basis? |
+| [Independent transformations](supplement.pdf) | What if each input uses its own affine map? |
+| [Recovery in additive digits](recovery.pdf) | How many summands can rational formulas select? |
+| [Truncated units](units.pdf) | Which small product spans force a loss of coverage? |
+| [Hyperplane sections](sections.pdf) | Can a construction using two columns on each line give full coverage? |
+| [Uniform projections](projections.pdf) | What energy is forced by exact equidistribution? |
+| [Periods and Fourier support](cyclic.pdf) | Which translation periods can mixed cyclic sums have? |
+| [Selection in a finite torus](toric.pdf) | What can a list of rules recover from exponentiated digits? |
+
+## Selecting a factor from a product in a finite torus
+
+[Read the note](toric.pdf) · [LaTeX source](toric.tex) · [Finite checks](check_toric.py) · [Expected output](toric-checks.json)
+
+Suppose that $B$ has $O(Q^r)$ pairs of ordered $r$-tuples with equal product in a product of $r$ cyclic groups of order $Q$. A rule at a target tries to return a factor in **some** representation by $r$ points of $B$. The representation and the choice of rule may vary with the target.
+
+* In $(\mathbb F_q^\times)^r$, with $Q=q-1$ and $r\ge3$, any list of $m$ rational rules with degree bounds $D_j$ misses at least $q^r\exp(-L m)$ targets if $\sum_j\log(2D_j)\le c\log q$. Here $c,L>0$ depend only on $r$ and the energy constant. In particular full coverage at bounded degree requires at least a constant times $\log q$ rules. A single degree-one rule can succeed on a positive proportion.
+* With complex $Q$th roots of unity for **any radix** $Q$, or over the norm-one group of order $q+1$ in a quadratic extension of finite fields, a nonconstant bounded-degree scalar rule can match a prescribed label of the first factor on at most $O(Q^{r-(r-1)/(2r)})$ tuples for $r\ge2$. The exponent is sharp even for injective labels and distinct products. For order three the exponent is $8/3$. The note also gives a bound for growing degrees.
+* The restrictions apply to integer digits encoded by powers of a generator. An integer example with linear mean square attains the stated order along the radices $Q=4^j$ using one fixed injective label function and the same degree-one rule. Making the examples bases is conditional on existence of a basis with the required mean square.
+
+The proof classifies rational selection on nondegenerate varieties. It groups product maps by their discriminant divisors and counts points after excluding other groups, including the case of characteristic two. For roots of unity, the sharp scalar estimate combines two bounds on incidences using Fourier projection and a description of translates on which a rational function is constant. The existence of a basis without such rules remains open.
 
 ## Periods and common Fourier support of mixed cyclic sums
 
@@ -257,6 +280,14 @@ This checks 54,020 choices of a local cutoff and ordered differences, 52,949 fam
 
 The program exhausts 747,370 assignments over 67 parameter pairs to check the optimal peak exponents. It verifies the prescribed prime-power assignments for 3,720 pairs and the binary schedules for 3,300 triples. In 261 sampled digit constructions there are 40,822 targets with one mixed representation each. The 909 individual energies are obtained by cyclic convolution. The sampled assignments in the JSON file are read from the most significant place. For the interval and coset argument the checks cover 3,096 coefficients and 128 moment inequalities. These tests are separate from the asymptotic proofs.
 
+### Checks for selection in a finite torus
+
+```sh
+python check_toric.py
+```
+
+The interpolation checks enumerate 380,223 targets and 78,533 ordered tuples in 17 tests, with 2,712 ordered cross-ratio checks. Separate calculations cover 16 loops, 37,440 triples of coefficients on coordinate planes, 4,756 evaluations in the vertical case, the two orientations on 3,375 targets in a torus over $\mathbb F_{16}$, and 4,194 translated lines in the norm-one examples. In the digit checks the program enumerates 1,254,640 vectors of digit sums and 730,967 ordered tuples in eight sampled integer blocks. These blocks test the two energy comparisons and carry bounds. The samples do not establish the asymptotic estimates.
+
 Compile the manuscripts with Tectonic.
 
 ```sh
@@ -267,6 +298,7 @@ tectonic -X compile units.tex
 tectonic -X compile sections.tex
 tectonic -X compile projections.tex
 tectonic -X compile cyclic.tex
+tectonic -X compile toric.tex
 ```
 
 ## Bibliographic note
@@ -275,4 +307,4 @@ Reference 4 in [Uniform projections](projections.pdf) gives a variant of the tit
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the five further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the six further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
