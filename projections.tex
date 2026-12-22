@@ -1,0 +1,1166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Uniform projections, additive energy and a bound in growing dimension},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\F}_p}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Uniform projections, additive energy\\and a bound in growing dimension}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the arguments and prepared the text and code. The scope of the
+checks is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S$ be a nonempty subset of $\F_p^n$ for a prime $p$. We bound the
+fraction of linear forms whose values on $S$ are exactly uniform. For
+$n,r\ge3$ and $r$-fold additive energy at most $Cp^r$, the fraction is
+at most $1000(C/p)^{1/3}$. For a candidate $A$ for Erd\H os
+problem 1192 this restricts every nonempty subset of the base-$p$
+digit vectors of $A\cap[0,p^r)$. The proof counts
+transverse pairs of points on curves with a prescribed secant direction.
+
+For $p$ points not contained in any affine plane, a fraction
+$\delta\ge1000p^{-1/3}$ forces a cover by at most $9/\delta$ lines
+through one point of the set. We also obtain
+Chen's sharp bound of $n!(p-1)^{n-1}/n^n$ bijective projections up to
+scaling for affinely spanning $p$-point sets, with the equality
+classification, uniformly for $3\le n\le\sqrt{(\log p)/25}$. The proof in growing dimension combines reduction of
+character relations modulo $p$ with a greedy choice of a flag.
+The same bound fails near the other end of the range. For
+$h=p-1-n$ between $1$ and $10^{-7}p$, the logarithm of the ratio of
+the true maximum to this bound is $\log p-h+O(h^2/p)$. We prove this
+using an estimate for linear restrictions on random permutations.
+\end{abstract}
+
+\section{Results}
+
+Let $V=\F_p^n$, with $p$ prime. Throughout we use sets. A form $\ell\in V^*$
+is \emph{good} for a nonempty $S\subseteq V$ when every element of $\F_p$
+has exactly $|S|/p$ preimages in $S$. Write
+\[
+  \cG(S)=\{\ell:\ell\text{ is good}\},\qquad
+  \delta(S)=p^{-n}|\cG(S)|.
+\]
+Thus zero is included in the sampling space and never good. Counting up
+to nonzero scalars gives $p^n\delta(S)/(p-1)$ projective forms. If a
+good form exists then $|S|=mp$ with $m$ a positive integer. Planes and
+lines in $V$ are affine unless otherwise specified.
+
+\begin{theorem}[Structure at decreasing density]\label{th:structure}
+Let $n\ge3$, $|S|=mp$ and $\delta=\delta(S)$. Suppose that
+\begin{equation}\label{eq:threshold}
+        \delta^3p\ge 10^9m^2.
+\end{equation}
+Then either some plane contains at least $p/2$ points of $S$, or $S$ is
+covered by at most $9m/\delta$ lines.
+
+For $m=1$, if $S$ is not contained in a plane, it is covered by at most
+$9/\delta$ distinct lines through a common point of $S$, each containing
+at least $\delta p/9$ points of $S$. This holds even if some plane
+contains more than half of $S$.
+\end{theorem}
+
+For $S$ in an abelian group let $E_r(S)$ count ordered solutions to
+$x_1+\cdots+x_r=y_1+\cdots+y_r$ in $S$, with repetitions allowed.
+
+\begin{theorem}[Small energy]\label{th:energy}
+For all integers $n,r\ge3$ and nonempty $S\subseteq\F_p^n$,
+\begin{equation}\label{eq:e}
+        E_r(S)\ge 10^{-9}\,\delta(S)^3 p^4 |S|^{r-3}.
+\end{equation}
+In particular $E_r(S)\le Cp^r$ implies
+$\delta(S)\le 1000(C/p)^{1/3}$.
+\end{theorem}
+
+\begin{theorem}[Growing dimension]\label{th:sharp}
+For every prime $p$ and all integers
+$n\ge3$ with $\log p\ge25n^2$, every affinely spanning $p$-point
+set $S\subseteq\F_p^n$ satisfies
+\begin{equation}\label{eq:sharp}
+     \frac{|\cG(S)|}{p-1}\le\frac{n!(p-1)^{n-1}}{n^n}.
+\end{equation}
+Equality holds exactly when $n\mid p-1$ and $S$ is affinely equivalent to
+\[
+       \{0\}\ \cup\ \bigcup_{i=1}^n H e_i ,
+       \qquad [\F_p^*:H]=n,
+\]
+where the $e_i$ are the standard basis vectors. All logarithms are natural.
+\end{theorem}
+
+At the other end of the range the inequality itself can fail.
+Write $M(p,n)$ for the maximum of $|\cG(S)|/(p-1)$ over affinely
+spanning $p$-point sets in $\F_p^n$, and $Q(p,n)$ for the right side
+of \eqref{eq:sharp}.
+
+\begin{theorem}[Dimensions close to the maximum]\label{th:high}
+Let $h=p-1-n$. For all primes $p\ge10^{12}$, uniformly for
+$1\le h\le 10^{-7}p$,
+\begin{equation}\label{eq:high}
+   n!\le M(p,n)\le n!\exp(400000h^2/p),\qquad
+   \log\frac{M(p,n)}{Q(p,n)}=\log p-h+O(h^2/p).
+\end{equation}
+In particular \eqref{eq:sharp} fails for every integer $1\le h\le\log p$.
+It holds strictly for
+$\log p+10^7(\log p)^2/p\le h\le10^{-7}p$.
+For every prime $p\ge5$, $M(p,p-2)=(p-2)!$, attained exactly when
+the sum of the $p$ points is zero.
+\end{theorem}
+
+\paragraph{Related work.}
+The projection problem has a long history, including
+Ball--G\'acs--Sziklai \cite{BGS} in dimension three and Lev \cite{Lev}
+in the plane. Chen \cite{Chen}, Theorems A and B, gives a much finer
+description for multisets of mass $mp$ when $m$ and the positive lower
+bound for the density are fixed, uniformly in the dimension. His
+density is conditional on $\ell\ne0$. His Theorem C proves
+\eqref{eq:sharp} and its equality statement in each fixed dimension,
+and explicitly raises the question of uniformity in growing dimension.
+Theorems~\ref{th:sharp} and \ref{th:high} give a growing range of
+validity and a transition near the maximum possible dimension. We
+leave intermediate dimensions open. Even where the bound holds,
+it need not be attained when $n\nmid p-1$.
+
+We recall the moments, plane interpolation and independent placement
+arguments with credit to \cite{Chen}. For the decreasing-density result
+we use a projection to three dimensions, a low-degree curve cover
+and a count of parallel secants. This avoids needing an estimate
+for the probability that a random line misses a plane curve of growing
+degree. To handle growing dimension we control the orders in the
+multiplicative Fourier supports even for dependent directions. We
+then estimate the chance of successful placements one dimension at a
+time, with a quantitative loss for any extra line.
+
+\section{Energy and the integer application}
+
+\begin{proof}[Proof of Theorem~\ref{th:energy} given Theorem~\ref{th:structure}]
+Suppose $\delta=\delta(S)>0$, so $|S|=mp\ge p$. The diagonal
+solutions give $E_3(S)\ge m^3p^3$, sufficient if
+$\delta^3p<10^9m^2$. Otherwise apply Theorem~\ref{th:structure}.
+For any nonempty $T\subseteq S$ we have $E_3(S)\ge |T|^6/|3T|$
+by Cauchy--Schwarz, where $3T$ is the threefold sumset. A plane
+with at least $p/2$ points therefore gives $E_3(S)\ge p^4/64$.
+In the other case some line contains at least $\delta p/9$ points,
+so
+\[
+      E_3(S)\ge (\delta p/9)^6/p
+        =\delta^3 p^4 \cdot(\delta^3p/9^6)\ge \delta^3p^4.
+\]
+Finally $E_r(S)\ge E_3(S)|S|^{r-3}$ by appending the same extra
+summands to both sides, proving both assertions.
+\end{proof}
+
+Erd\H os \cite{Erdos,Bloom} asks, for each fixed $r\ge2$, for an
+asymptotic basis $A$ of nonnegative integers such that
+\begin{equation}\label{eq:int}
+       \sum_{v\le X}f_r(v)^2=O_{A,r}(X),\qquad
+       f_r(v)=\#\{(a_1,\ldots,a_r)\in A^r:\textstyle\sum_i a_i=v\}.
+\end{equation}
+The basis condition is $f_r(v)>0$ for all sufficiently large $v$.
+Ruzsa \cite{Ruzsa} proved the case $r=2$. In contrast to restrictions
+on the \emph{size} of residue images in \cite{Ibanez}, here we measure
+how many linear combinations of digits have exactly uniform counts.
+
+\begin{corollary}[Simultaneous nonvanishing]\label{cor:digits}
+Let $r\ge3$, suppose $A$ satisfies \eqref{eq:int}, and let
+$D_p\subseteq\F_p^r$ consist of the base-$p$ digit vectors of
+$A\cap[0,p^r)$. Choose any nonempty subsets of $D_p$ and apply to
+each its own invertible affine map of $\F_p^r$, obtaining
+$S_1,\ldots,S_h$. At a proportion at least
+$1-O_{A,r}(hp^{-1/3})$ of all frequencies the Fourier coefficients of
+all $1_{S_i}$ are simultaneously nonzero. In particular,
+if $1_{S_1}*\cdots*1_{S_h}$ is constant then $h\gg_{A,r}p^{1/3}$.
+The analogous assertion holds for arbitrary nonempty
+$S_i\subseteq\F_p^r$ with $E_r(S_i)\le Cp^r$, with constants depending
+only on $C,r$.
+\end{corollary}
+
+\begin{proof}
+Equality of two sums of $r$ digit vectors modulo $p$ implies that
+the ordinary integer sums differ by one of the numbers
+$\sum_{j=0}^{r-1} c_jp^{j+1}$ with $|c_j|\le r-1$.
+For each of these at most $(2r-1)^r$ differences, Cauchy--Schwarz
+bounds the number of such pairs
+by the sum of squares of the truncated representation function,
+at most $\sum_{v\le rp^r} f_r(v)^2=O_{A,r}(p^r)$. Hence the bound
+also holds for $E_r(D_p)$ and for each $E_r(S_i)$. Indeed taking
+subsets cannot increase energy and applying $x\mapsto Mx+b$ with
+$M$ invertible preserves it, since the two shifts $rb$ cancel.
+
+Writing $\zeta=\exp(2\pi i/p)$, a sum
+$\sum_{x\in S}\zeta^{\ell(x)}$ vanishes precisely when $\ell$ is good,
+by the minimal polynomial $1+X+\cdots+X^{p-1}$ of $\zeta$.
+Use Theorem~\ref{th:energy} and the union bound. A constant
+convolution would have every nonzero frequency in the union of
+these zero sets.
+\end{proof}
+
+This rules out exact uniformity of mixed sums with few factors under
+the energy hypothesis. A positive representation function can vary
+with its argument. Also, reduction of digit sums discards carries.
+The existence problem for $r\ge3$ remains open.
+
+\section{From moments to curves}
+
+Write $K=\K$ and assume \eqref{eq:threshold}. Put
+\[
+  t=\lfloor\delta p/2\rfloor,\quad N=mp,\quad D=2N/t.
+\]
+We have $p\ge10^9m^2$, $\delta p/3\le t\le p-2$,
+$t\ge4\sqrt{2N}$ and
+\begin{equation}\label{eq:budget}
+      D\le6m/\delta,\qquad
+      \frac{D^2}{t}\le\frac{108m^2}{\delta^3p}<10^{-6}.
+\end{equation}
+
+\begin{lemma}[Moments, cf. {\cite[Lemma 3.1]{Chen}}]\label{le:mom}
+Every polynomial $f\in K[X_1,\ldots,X_n]$ of degree at most $t$
+satisfies $\sum_{x\in S} f(x)=0$ in $K$.
+\end{lemma}
+\begin{proof}
+For $0\le j\le t$ the polynomial $\sum_{x\in S}\ell(x)^j$ in the
+coefficients of $\ell$ vanishes for all good forms, since
+$\sum_{a\in\F_p}a^j=0$ in $K$ (take $a^0=1$). The number of
+good forms exceeds $j p^{n-1}$, the grid bound for a nonzero polynomial
+of degree at most $j$ on $\F_p^n$, obtained by induction in the variables.
+All coefficients vanish. The multinomial coefficients of order $j<p$
+are units, giving the result for each monomial.
+\end{proof}
+
+We give a short proof of the weaker version of the plane estimate of
+\cite[Proposition 2.1]{Chen} that we need. This will be applied several
+times, also to points with weights in $K$.
+
+\begin{lemma}[Plane interpolation]\label{le:plane}
+Let $Z$ be $a>0$ distinct points in $\A^2(K)$ with weights $w_z\in K^*$.
+Suppose $\sum_{z\in Z}w_z f(z)=0$ for all polynomials of degree at most
+$u$, where $u$ is an integer at least $3\sqrt{2a}$. The least degree
+$d$ of a nonzero polynomial $F$ vanishing on $Z$ satisfies
+$d\le 2a/u$. Moreover, $F$ is squarefree and for each irreducible
+factor $F_i$ of degree $d_i$ at least $d_i u/2$ points of $Z$ lie on
+$F_i$ and no other factor.
+\end{lemma}
+\begin{proof}
+First recall that on a finite subset of the common zeros of two coprime
+plane polynomials of positive degrees $b,c$, any prescribed values can
+be interpolated in degree at most $b+c-2$. Homogenize the polynomials
+to forms $P,Q$ and choose a linear form $L$ whose zero line misses their
+finite projective intersection. In the quotient by $L$ the two binary
+forms are coprime. In degree $s\ge b+c-1$ their multiples span the
+binary forms, by dimension count (their common multiples are multiples
+of the product). Thus modulo $(P,Q)$ every degree-$s$ form is a
+multiple of $L$. At any sufficiently high degree one can interpolate
+arbitrary values at chosen representatives of the points, by products
+of linear forms separating one point from each of the others. Multiply
+the desired values by the appropriate power of $L$ first and descend
+to degree $b+c-2$. Dehomogenization gives the assertion.
+
+By minimality $\binom{d+1}2\le a$ and $F$ has no repeated factors.
+The points exclusive to $F_i$ form a nonempty set $Z_i$.
+Multiply the weights by $F/F_i$ to see that on $Z_i$ they still
+annihilate all degrees through $u-d+d_i$. Put $v=u-d+2$. Restrictions
+of polynomials of degree at most $v$ to the irreducible curve $F_i=0$
+have dimension
+\[
+     \binom{v+2}2-\binom{v-d_i+2}2
+       = d_i(v+1)-\binom{d_i}2 \ \ge\ d_i u/2,
+\]
+since $d_i\le d\le u/3$. Fewer points in $Z_i$ would yield a
+polynomial of degree at most $v$ coprime to $F_i$ and vanishing
+on $Z_i$. Interpolation through degree $d_i+v-2=u-d+d_i$
+contradicts the nonzero weights. Summing the exclusive counts proves
+the lemma.
+\end{proof}
+
+\begin{lemma}[Space curves]\label{le:cover}
+There is a $K$-linear projection to $\A^3(K)$, injective on $V$ and
+preserving affine independence of any at most four points of $V$,
+with the following properties. Its image $Z$ of $S$ is covered by
+distinct irreducible affine curves $C_i$, of degrees $d_i$, with
+\begin{equation}\label{eq:exclusive}
+       a_i:=\#\bigl(Z\cap(C_i\setminus\textstyle\bigcup_{j\ne i}C_j)\bigr)
+           \ \ge\ d_i t/3,\qquad
+       \Delta:=\sum_i d_i\le 3N/t\le9m/\delta.
+\end{equation}
+Different $\F_p$-directions of nonzero vectors of $V$ give different
+projective directions after projection.
+\end{lemma}
+\begin{proof}
+Choose generic linear coordinates $(x,y,z)$ on projection from $K^n$,
+with $x$ alone separating the points of $V$. Finitely many nonvanishing
+conditions on minors suffice, since independence over $\F_p$ persists
+over $K$. This also preserves distinct directions by considering triples
+through the origin. Lemma~\ref{le:mom} applies after any such linear
+substitution.
+
+Take minimum-degree vanishing polynomials $F(x,y)$ and $G(x,z)$
+of the two corresponding plane images of $Z$. Lemma~\ref{le:plane}
+gives degrees at most $D$, and neither has a factor depending only
+on $x$, since such a factor would have at most one point. Thus they
+are coprime in $K[x,y,z]$. Their common affine zero set consists of
+curves of total degree at most $D^2$, by the dimension theorem and
+B\'ezout. Retain an inclusion-minimal subcollection covering $Z$.
+Each $C_i$ then has $a_i>0$.
+
+Project the retained curves generically to a plane. We recall why one
+can preserve all their degrees, distinguish the images, keep $Z$
+injective, and keep each exclusive point off the images of the other
+curves. Work with projective closures and a center in $\PP^3$ off the
+curves. The incidence of a pair of distinct points of the union and
+a center on the line through them has dimension at most three. Hence
+a generic center belongs to the lines of at most finitely many such
+pairs, by the fiber dimension theorem. For a specified point of $Z$
+the joins with any other component not containing it have dimension
+at most two. We can avoid all these joins and the finitely many lines
+of pairs from $Z$. Each curve maps generically one-to-one on geometric
+points, with different image curves. Its map degree times the image
+degree equals $d_i$ by pulling back a general line, so the map degree
+is less than $p$ by \eqref{eq:budget}. It is therefore separable and
+has degree one. Take the target line at infinity off the projected
+points of $Z$.
+
+For clarity, a projective projection here also preserves the weighted
+moment condition. On $Z$, let $L$ be the nonvanishing linear denominator
+of the two new affine coordinates. Give each projected point weight
+$L^t$ evaluated at the original affine representative. Multiplication by
+$L^t$ clears denominators of every polynomial of degree at most $t$,
+giving a polynomial on the original affine space of degree at most $t$.
+
+For a fixed $i$ multiply the weights by the defining equations of all
+other image curves. This leaves precisely the $a_i$ exclusive points
+with nonzero weights, annihilating degrees through
+$u_i=t-\sum_{j\ne i}d_j\ge0.99t\ge3\sqrt{2a_i}$. By
+Lemma~\ref{le:plane} a nonzero polynomial of degree at most
+$2a_i/u_i\le3a_i/t$ vanishes there. It must contain the projected
+$C_i$, since otherwise B\'ezout gives
+$a_i\le 3d_i a_i/t<a_i$. This proves \eqref{eq:exclusive}.
+\end{proof}
+
+In particular the curves need not descend to $\F_p$. For a line containing
+two projected points its preimage in $V$ is the rational line through
+the two original points.
+Similarly, at least three noncollinear projected points in one plane
+force all projected points in that plane to lift to the same rational
+plane. For a collinear subset any rational plane through the lifted
+line suffices.
+
+\section{Parallel secants}
+
+For a smooth point $x$ of a curve in affine three-space write $T_x$
+for any nonzero vector tangent to that curve. Call an ordered pair
+of smooth points of specified curves \emph{transverse} when
+\begin{equation}\label{eq:trans}
+          \det(x-y,T_x,T_y)\ne0.
+\end{equation}
+This excludes coincidence and means that the two affine tangent
+lines are skew.
+
+\begin{lemma}\label{le:transverse}
+Let $C$ be an irreducible affine curve of degree $d<p$ in $\A^3(K)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At most $2d^2$ points need be removed so that all remaining
+points are smooth with a nonzero polynomial tangent vector of degree
+at most $2d-2$.
+\item Fix a point $y$ with a specified nonzero vector $T_y$. If no
+plane through the line $L=y+KT_y$ contains $C$, all but at most
+$4d^2$ points $x$ of $C$ are smooth and satisfy \eqref{eq:trans}.
+\item For $C,C'$ of degrees $d,d'$ (possibly the same curve), the
+number of transverse ordered pairs on $C\times C'$ with a given
+projective direction $[x-y]$ is at most $dd'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose coordinates $(X,Y,Z)$ with $X$ nonconstant on $C$.
+The closures of the plane coordinate images have irreducible
+equations $P(X,Y)$ and $Q(X,Z)$ of degrees at most $d$ (intersect
+with a general line). Their partial derivatives $P_Y,Q_Z$ do
+not vanish identically on $C$, since both equations involve the
+second variable and have degree below $p$. Off their zero sets the
+two gradients are independent. Their intersection is locally a smooth
+curve there, and $C$ is smooth with tangent vector
+$\nabla P\times\nabla Q$. B\'ezout bounds the exceptional set by
+$2d(d-1)$.
+
+Take independent affine linear equations $U,W$ cutting out $L$. By
+hypothesis $[U:W]$ on $C$ is a nonconstant rational map to $\PP^1$.
+On the normalization of the projective closure its degree is at most
+$d$ by plane sections, hence it is separable. Its differential is
+generically nonzero. The numerator of the derivative of $U/W$ along
+the polynomial tangent vector from (i) is, up to a nonzero constant
+factor, the determinant in \eqref{eq:trans}, because the common kernel
+of the linear parts of $U,W$ is $KT_y$. Thus this determinant,
+of degree at most $2d-1$ in $x$, vanishes at no more than $2d^2$
+points of $C$. Together with (i) this proves (ii).
+
+For (iii), impose the two affine linear equations saying that
+$x-y$ is in the given one-dimensional subspace. At a transverse pair
+their differentials on the product surface have rank two, giving
+an isolated point of the intersection. The affine degree of the product
+is $dd'$ in the joint coordinates. Indeed, the generating function of
+the successive increments of its degree-filtered coordinate ring is
+the product of those for the two curves, by taking bases adapted to
+the filtrations. The increments for the two curves are eventually
+$d$ and $d'$ by their Hilbert polynomials, giving increments
+$dd's+O(1)$ in degree $s$ for the surface. If a transverse pair exists, the
+first hyperplane cuts the irreducible surface properly by the rank
+condition. Intersect successively with both hyperplanes and use B\'ezout. Any curve component left
+intact by the second hyperplane contributes no isolated points.
+\end{proof}
+
+Use the projection in Lemma~\ref{le:cover}. For any collection of $W_0>0$
+ordered pairs of distinct points of $Z$, let $w_v$ count pairs in each
+rational projective direction $v$ of the original differences. For
+uniform $\ell\in V^*$, let $X_\ell$ count pairs with equal values of
+$\ell$ on their original points. Distinct direction events are pairwise
+independent, including when $n>3$ where the projection is used only
+to count pairs. Hence
+\begin{equation}\label{eq:var}
+     \Ex X_\ell=W_0/p,\qquad
+     \Var X_\ell=\frac1p(1-1/p)\sum_v w_v^2
+                      \le (\max_v w_v)\,W_0/p.
+\end{equation}
+In particular when $m=1$, all good forms give $X_\ell=0$ and
+\begin{equation}\label{eq:gap}
+             \delta\le p\max_v w_v/W_0.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:structure}]
+First suppose no plane contains $p/2$ points. If a nonlinear
+$C_i$ occurs, take $x$ among its $a_i$ exclusive points. Assign each
+$y\in Z$ to a curve containing it and omit at most $2\Delta^2$
+exceptions to Lemma~\ref{le:transverse}(i). If $C_i$ is planar
+omit also all $y$ on its unique plane, fewer than $p/2$ points.
+The tangent line at each remaining $y$ cannot lie in a plane
+containing $C_i$. By (ii) the transverse pairs number at least
+\[
+  W_0\ge a_i(mp-p/2-2\Delta^2)-4d_i^2 mp
+       \ \ge\ a_i(mp-3p/4).
+\]
+Indeed $\Delta\le9m/\delta$ gives $2\Delta^2/p\le162/10^9$ and
+$4m d_i^2/a_i\le12m d_i/t\le324/10^9$ by
+\eqref{eq:threshold}. By (iii), $\max_v w_v\le d_i\Delta$.
+Each good form has $X_\ell\le(m-1)a_i$ since for each $x$ there
+are only $m-1$ other points with its value. Thus
+\[
+      \delta a_i^2/16 \ \le\ \Var X_\ell
+           \ \le\ m a_i d_i\Delta,\qquad
+      \delta \le 48m\Delta/t \ \le\ \frac{1296m^2}{\delta^2p}.
+\]
+This contradicts \eqref{eq:threshold}. All the curves are lines and
+\eqref{eq:exclusive} gives the first assertion.
+
+Now take $m=1$, allowing a plane to contain arbitrarily many points.
+Assume $S$ is not contained in any plane. The preceding argument excludes
+any nonplanar $C_i$, since for it there was no need to omit a plane.
+Suppose $C_i,C_j$ do not lie in a common plane. If either is nonlinear
+choose it as $C_i$. Take $x,y$ exclusive to $C_i,C_j$ respectively.
+In the nonlinear case the plane of $C_i$ contains at most $d_j$ points
+of $C_j$, and in the case of skew lines no omission of this kind
+is needed. Thus the number of transverse pairs is at least
+\[
+        (a_j-2d_j^2-d_j)(a_i-4d_i^2)\ \ge\ a_i a_j/2
+\]
+by \eqref{eq:budget} and \eqref{eq:exclusive}. Now
+\eqref{eq:gap} gives $\delta\le 2p d_i d_j/(a_i a_j)\le18p/t^2$,
+again contradicting \eqref{eq:threshold}. All the curves are pairwise
+coplanar. A nonlinear one would put the entire union in its plane,
+so all are lines.
+
+These lines lift to distinct rational lines through at least $t/3$
+points each. They are pairwise coplanar since the projection preserves
+affine independence of four points. They do not all lie in a plane.
+In the projective completion they must be concurrent. Indeed two span
+a plane and any line outside that plane meeting both goes through their
+intersection. Every line inside that plane must meet the outside line
+there as well.
+
+If they are parallel, quotient by their common direction. In the
+quotient, each of the $k\le9/\delta$ image points can be isolated
+by a polynomial of degree at most $k-1\le t$, a product of linear
+separators. Lemma~\ref{le:mom} would make each line count zero modulo
+$p$, impossible with $p$ points on more than one line.
+Thus the common center $z$ is finite and rational. Every good form
+is injective on the set, so its slope on each line is nonzero.
+The value $\ell(z)$ can only occur at $z$, and surjectivity forces
+$z\in S$. The point count follows from $t/3\ge\delta p/9$.
+\end{proof}
+
+\section{Restricting the multiplicative spectra}
+
+For the proof of Theorem~\ref{th:sharp} suppose that
+\begin{equation}\label{eq:almost}
+   \delta=\delta(S)\ge c_n(1-1/p)^n,\qquad c_n=n!/n^n.
+\end{equation}
+We have $\log p\ge25n^2$, $n\ge3$.
+Since $e^n c_n$ increases with $n$ by
+$c_{n+1}/c_n=(1+1/n)^{-n}$, we have
+$\delta\ge 4e^{-n}\ge1000p^{-1/3}$ using $c_3=2/9$ and
+$(1-1/p)^n\ge1-n/p$. By
+Theorem~\ref{th:structure} we may translate the center to zero and
+write
+\begin{equation}\label{eq:pencil}
+     S=\{0\}\cup\bigcup_{i=1}^k A_i v_i,\qquad
+     \varnothing\ne A_i\subseteq G:=\F_p^*,\qquad
+     \sum_i |A_i|=p-1,\qquad n\le k\le 9/\delta .
+\end{equation}
+The $v_i$ span $V$ and are pairwise nonproportional. A form is good
+precisely when $s_i=\ell(v_i)$ are nonzero and the sets $s_i A_i$
+partition $G$. Translation of the center does not change goodness.
+
+For a complex character $\chi$ of the multiplicative group $G$,
+we use Fourier coefficients
+$\widehat f(\chi)=|G|^{-1}\sum_{a\in G} f(a)\overline{\chi(a)}$.
+In the next lemma, the slopes can be highly dependent. Compare the
+independent translation argument in \cite[Section 7.2]{Chen}.
+
+\begin{lemma}[Orders in a pencil]\label{le:spectrum}
+For any pencil as in \eqref{eq:pencil} with pairwise nonproportional
+nonzero $v_i$, assume
+$k\le9/\delta$ and $\delta\ge1000p^{-1/3}$. Every character appearing
+with nonzero coefficient in some $1_{A_i}$ has order at most $1/\delta$.
+Thus all these supports lie in a common set $\Sigma$ of at most
+$(1+1/\delta)^2$ characters, including the trivial one.
+\end{lemma}
+\begin{proof}
+For order $d>1$, take a character $\chi$ such that
+$c_i=\sum_{a\in A_i}\chi(a)$ are not all zero. Complex conjugation
+preserves the order. The partition implies
+\[
+             \sum_i c_i\chi(\ell(v_i))=0\qquad(\ell\in\cG(S)).
+\]
+Consequently all maximal $k$-row minors of the matrix
+$(\chi(\ell(v_i)))_{\ell\in\cG(S),\,1\le i\le k}$ vanish. Fix a generator
+$g$ of $G$. Write each entry as a power of the primitive complex
+$d$-th root $\chi(g)$, using the discrete exponent of $\ell(v_i)$
+in base $g$. Every such determinant as an integer polynomial in this
+root is divisible by the cyclotomic polynomial $\Phi_d$. Put
+$b=(p-1)/d$. Reduction modulo $p$ and evaluation at the primitive
+$d$-th root $g^{ab}$ for any positive $a$ coprime to $d$ gives
+\[
+    \operatorname{rank}_{\F_p}
+    \big(\ell(v_i)^{ab}\big)_{\ell\in\cG(S),\,1\le i\le k}<k .
+\]
+Here $p\nmid d$, so the primitive roots are indeed roots of the
+reduced $\Phi_d$. The argument uses the minors to avoid any assumption
+about nonvanishing of the reduced coefficients $c_i$.
+
+Such dependence is impossible for $k-1\le l=ab<\delta p$. Indeed the
+grid bound would make a nontrivial linear combination of
+$\ell(v_i)^l$ vanish identically as a polynomial in $\ell$. Comparing
+coefficients as in Lemma~\ref{le:mom} gives the same relation on
+evaluating every homogeneous polynomial of degree $l$ at the $v_i$.
+A product of $k-1$ linear forms separates any one $v_i$ from all the
+others, and multiplication by powers of a linear form nonzero there
+raises the degree to $l$.
+
+If $b\ge k-1$, take $a=1$ to deduce $b\ge\delta p$, as required.
+If $b<k-1$, the interval
+\[
+      (k-1)/b\le a<\delta p/b
+\]
+has length at least $\delta p/(2k)\ge\delta^2 p/18>50000p^{1/3}$.
+For an interval of length $L$ the coprime count is
+$L\varphi(d)/d+O(2^{\omega(d)})$ by inclusion-exclusion, where
+$\varphi$ is Euler's totient and $\omega(d)$ counts distinct prime
+divisors. Since $\varphi(d)/d\ge 2^{-\omega(d)}$ and
+the inclusion-exclusion error is at most $2^{\omega(d)}$, it
+suffices that $L>4^{\omega(d)}$. This follows from
+\[
+  4^{\omega(d)}
+     \le d^{1/3}\prod_{\substack{q<64\\q\ {\rm prime}}}
+                          4q^{-1/3}
+     <1500p^{1/3},
+\]
+where the finite product is over the eighteen primes through $61$.
+Thus there is a coprime integer in the interval, a contradiction. Finally there are at most $d$ characters
+of each order $d$, giving the stated size bound.
+\end{proof}
+
+\section{A flag of directions}
+
+Give ray $i$ weight $b_i=|A_i|/(p-1)$. Starting with $V_0=0$,
+at stage $j$ choose a ray of largest weight outside $V_{j-1}$,
+and adjoin its vector $u_j$ to span $V_j$. The rays entering at
+stage $j$ are the vectors in $V_j\setminus V_{j-1}$ among the $v_i$.
+Write $m_j$ for their number and $B_j$ for the total weight of
+all rays in $V_j$. Thus $m_1=1$, $m_j\ge1$, $B_0=0$ and $B_n=1$.
+Define
+\[
+      P_j=\prod_{a=1}^j(1-B_{a-1})^{m_a},\qquad
+      F_j(x)=\prod_{i=1}^{j-1}(1-i x/j).
+\]
+The following inequality is purely numerical.
+
+\begin{lemma}[Cost of extra rays]\label{le:flag}
+For $1\le j\le n$, $P_j\le F_j(B_j)$. If $k>n$, then
+\[
+          P_n\le c_n\exp(-1/(3n^2)).
+\]
+\end{lemma}
+\begin{proof}
+The first step is equality. For $j\ge2$ write $r=j-1$, $m=m_j$
+and $x=B_j$. Each of the $r$ previously chosen rays is at least as
+heavy as each of the $m$ new rays. Therefore $B_{j-1}\ge rx/(r+m)$.
+By induction and monotonicity of $F_r$,
+\[
+   \log P_j\le g(m):=
+      \sum_{i=1}^{r-1}\log(1-i x/\lambda)
+                 +m\log(1-rx/\lambda),\qquad\lambda=r+m .
+\]
+For real $m\ge1$ put
+$C_0=\sum_{i=1}^{r-1}i x/(\lambda(\lambda-i x))$. Differentiation
+and rearrangement give
+\begin{align*}
+ g'(m)
+   &=C_0+\log(1-rx/\lambda)+\frac{mrx}{\lambda(\lambda-rx)}\\
+   &=\sum_{i=0}^{r-1}\frac{x}{\lambda-i x}+\log(1-rx/\lambda)
+       +(1-x)\left(C_0-\frac{r^2x}{\lambda(\lambda-rx)}\right)
+     \ \le\ -\frac{x^2r}{2\lambda^2}.
+\end{align*}
+Indeed the bracket is nonpositive, and the sum falls short of
+$\int_0^r x/(\lambda-sx)\,\dd s$ by at least $x^2/(2\lambda^2)$
+on each unit interval, by a lower bound on the derivative of the
+integrand. Now $g(1)=\log F_j(x)$.
+
+If $k>n$, choose the last $j$ with $m_j\ge2$. Each of the remaining
+$n-j$ rays has weight at most the average of the $j$ chosen rays
+through stage $j$, hence at most $x/j$. Thus $x\ge j/n$ and
+integrating the derivative bound on $[1,2]$ gives a loss in log of
+at least
+\[
+          \frac{x^2(j-1)}{2j(j+1)}\ge\frac1{3n^2}.
+\]
+The same inductive comparison preserves this multiplicative saving
+at every later stage. Finally $F_n(1)=c_n$.
+\end{proof}
+
+\begin{lemma}[Exposing one coordinate at a time]\label{le:prob}
+Under the assumptions of Theorem~\ref{th:sharp} and \eqref{eq:almost},
+\[
+          \delta\le P_n+(n-1)\varepsilon_n+k^2/p,\qquad
+          \varepsilon_n=2e^{-11n/5}+e^{-4n}.
+\]
+\end{lemma}
+\begin{proof}
+Expose the independent uniform values $\ell(u_j)$ in order.
+Success through stage $j$ requires nonzero slopes and disjoint
+images of all rays in $V_j$. Suppose a fixed history through stage
+$j-1$ is successful. Write $U\subseteq G$ for the union of images so far,
+and $B=B_{j-1}$. Its density in $G$ is $B$ and $1_U$ is a sum of
+dilates of the previous indicators. Lemma~\ref{le:spectrum} puts its
+Fourier support inside $\Sigma$. All coefficients have absolute value
+at most one, and their sum of absolute values is at most
+$(B|\Sigma|)^{1/2}$ by Parseval and Cauchy--Schwarz.
+
+Each new $v_i$ is $\lambda_i(u_j+w_i)$ with $w_i\in V_{j-1}$
+and $\lambda_i\ne0$. Thus the slopes are $\lambda_i(\xi+\alpha_i)$
+where $\xi=\ell(u_j)$ and $\alpha_i=\ell(w_i)$. For different new
+rays $w_i\ne w_{i'}$. For the moment exclude histories with equal
+shifts $\alpha_i=\alpha_{i'}$. Their total \emph{unconditional}
+probability, summed over all stages, is at most $k^2/p$.
+
+Choose one fixed witness $a_i\in A_i$ per new ray. For any $h\ge1$
+of the witnesses the probability, over $\xi\in\F_p$, that all their
+images lie in $U$ is
+\begin{equation}\label{eq:mixed}
+         B^h+\theta\,\frac{2h(B|\Sigma|)^{h/2}}{\sqrt p},
+            \qquad |\theta|\le1.
+\end{equation}
+To see this expand $\prod_i1_U(a_i\lambda_i(\xi+\alpha_i))$
+using characters extended by zero at zero, even for the trivial
+character. The all-trivial term contributes $B^h(1-h/p)$. For
+the others express all characters as powers of one primitive
+character of order $p-1$, with exponents between $0$ and $p-2$.
+Pull out the constant factors. If $q$ characters are nontrivial,
+the resulting monic polynomial has $q$ distinct roots, each of
+multiplicity between $1$ and $p-2$. The Weil bound \cite{Weil}
+in the distinct-root form of \cite[Theorem 5.41]{LN} bounds the
+complete sum by $(q-1)\sqrt p$. Omitting zeros of trivial factors
+costs at most $h-q$ further terms. Thus the normalized bound is
+at most $(h-1)/\sqrt p$. Multiplying by the product of Fourier
+coefficient sums and adding the trivial-term error yields
+\eqref{eq:mixed}. See also \cite[Lemma 4.1]{Chen}.
+
+The first stage costs at most one. For each later stage take
+\[
+           a=11n/5,\qquad s=\min(m_j,\lfloor a/B\rfloor),\qquad H=8n.
+\]
+Success requires no hit on $U$ by these $s$ witnesses.
+Use the Bonferroni upper bound through the even order $H$, or exact
+inclusion-exclusion if $s\le H$. By \eqref{eq:mixed}, replacing
+intersection probabilities by those of independent hits of probability
+$B$ costs at most
+\begin{align*}
+ \frac1{\sqrt p}\sum_{h=1}^H\frac{2h}{h!}
+       \left(s\sqrt{B|\Sigma|}\right)^h
+ &\le \frac{H(H+1)}{\sqrt p}\,\frac{(\sqrt n e^{3n/2})^H}{H!}\\
+ &\le H(H+1)\left(\frac{e}{8\sqrt n}\right)^{8n}\le e^{-4n}.
+\end{align*}
+Indeed $k\le3e^n$, $|\Sigma|^{1/2}\le1+e^n/4\le e^n/3$ and
+$s\sqrt B\le\sqrt{ak}$. The majorant $\sqrt n e^{3n/2}$ is at least
+$H$, so its powers divided by $h!$ increase through $H$.
+Use $H!\ge(H/e)^H$, $(\log p)/2\ge12n^2$ and $n\ge3$.
+
+The independent upper bound exceeds $(1-B)^s$ by at most
+\[
+        \binom{s}{H+1}B^{H+1}
+           \le\left(\frac{ae}{H+1}\right)^{H+1}
+           \le(11e/40)^{8n}<e^{-a}
+\]
+by the next Bonferroni bound and $sB\le a$. If $s<m_j$, we also
+have $(1-B)^s\le e^{-a}$ since
+$(a/B-1)(B+B^2/2)\ge a$ for $0<B<1$ and $a\ge3$.
+Thus for every nonexceptional successful history the conditional
+chance of continuing is at most $(1-B)^{m_j}+\varepsilon_n$.
+For the unconditional success probabilities $q_j$ through stage $j$
+and the shift coincidence event $D_j$,
+\[
+       q_j\le (1-B_{j-1})^{m_j}q_{j-1}+\varepsilon_n+\Prob(D_j)
+             \qquad(2\le j\le n).
+\]
+Iterating with each main factor at most one proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+Continue under \eqref{eq:almost}. If $k>n$, the last two lemmas give
+\[
+   \delta\le c_n e^{-1/(3n^2)}+(n-1)\varepsilon_n+k^2/p
+           < c_n(1-1/p)^n.
+\]
+For the strict inequality use $1-e^{-1/(3n^2)}\ge 3/(10n^2)$
+and the bounds $c_n\ge4 e^{-n}$, $k\le3e^n$, $\log p\ge25n^2$.
+Indeed
+\begin{align*}
+ n^2\left(\frac{(n-1)\varepsilon_n}{c_n}+\frac{k^2}{p c_n}
+                     +\frac np\right)
+ &\le \frac{n^2(n-1)}4(2e^{-6n/5}+e^{-3n})
+       +\frac{9n^2}{4}e^{3n-25n^2}+n^3e^{-25n^2}\\
+ &< 0.26.
+\end{align*}
+Each term decreases for $n\ge3$, and the displayed bound follows
+at $n=3$. This contradicts \eqref{eq:almost}.
+
+Thus $k=n$ and the rays are independent. For completeness use the
+placement argument of \cite[Lemma 7.1]{Chen}. All slopes are nonzero
+with probability $(1-1/p)^n$. Conditional on this they are independent
+uniform elements of $G$. Place the sets in nonincreasing order of
+weight. After $j$ disjoint placements their union has density at least
+$j/n$. A fixed point of the next set must avoid this union, with
+probability at most $1-j/n$. This gives the bound $c_n$ conditionally.
+
+Equality forces all weights to be $1/n$, so $n\mid p-1$, and the
+argument is tight for every ordering. For any two sets $A_i,A_j$
+placed first and second the forbidden relative scales form
+$A_i A_j^{-1}$, so
+$|A_i A_j^{-1}|=|A_i|=|A_j|$. All translates $A_i a^{-1}$
+for $a\in A_j$ must coincide. Thus the stabilizer of $A_i$ contains
+$A_j A_j^{-1}$ and has size at least $|A_j|$ and at most $|A_i|$.
+Both sets are cosets of this subgroup. The index-$n$ subgroup of
+$G$ is unique and the coset representatives can be absorbed into the
+basis vectors. Conversely for this example the $n$ independent nonzero
+slopes must choose distinct cosets, an event of probability $c_n$.
+\end{proof}
+
+\section{Linear restrictions on a permutation}\label{sec:permutation}
+
+We prove the estimate behind Theorem~\ref{th:high}. Here the number
+of points is $p$, the same as the alphabet size. Let
+$\mathcal H=\{x\in\F_p^p:\sum_i x_i=0\}$. A uniform random permutation
+$\pi$ of $\F_p$ is viewed as a vector in $\mathcal H$ for odd $p$.
+
+\begin{theorem}[Permutation bound]\label{th:perm}
+For primes $p\ge10^{12}$, a nonempty affine subspace of
+codimension $d$ in $\mathcal H$, $1\le d\le 10^{-7}p$, contains $\pi$
+with probability at most
+\[
+                        p^{-d}\exp(400000d^2/p).
+\]
+\end{theorem}
+
+The loss in the exponent is small compared with $d$ for $d=o(p)$.
+Averaging over the $p^d$ parallel translates shows that one cannot
+improve the leading factor for a uniform bound when $d=o(\sqrt p)$.
+We first control Fourier coefficients on a large alphabet with a
+small exceptional set of values removed. As in the permutation
+Fourier analysis of Eberhard, Manners and Mrazovi\'c
+\cite[Sections 3--4]{EMM}, repetitions among the frequencies matter.
+We will need a bound summable on a specific space of linear relations,
+even after conditioning on some values.
+
+\subsection{A product estimate for a large alphabet}
+
+Let $B\subseteq\F_p$ have size $b=p-s\ge9p/10$ and let $\sigma$ be a
+uniform bijection from $[b]=\{1,\ldots,b\}$ to $B$.
+For $a\in\F_p^b$ put
+\[
+  e_p(t)=\exp(2\pi i t/p),\quad
+  A_B(a)=\Ex e_p\left(\sum_i a_i\sigma(i)\right),\quad
+  u_t=p^{-1}\left|\sum_{x\in B} e_p(tx)\right|\quad(t\ne0).
+\]
+By orthogonality and completion to the full field,
+\begin{equation}\label{eq:u}
+          \sum_{t\ne0} u_t^2=bs/p^2\le s/p,\qquad
+          \max_{t\ne0}u_t\le s/p.
+\end{equation}
+The modulus of $A_B$ is unchanged by adding a constant vector to $a$.
+Choose a representative in which zero is a most frequent symbol.
+Write $f_t=\#\{i:a_i=t\}$ and $m=b-f_0$.
+
+\begin{lemma}\label{le:coeff}
+For $p\ge100$ and $\eta=1/4000$,
+\[
+   |A_B(a)|\le e^{-\eta m}
+     \prod_{\substack{t\ne0\\ f_t>0}}
+            \max\{\sqrt{f_t/p},u_t\}^{\eta f_t}.
+\]
+\end{lemma}
+\begin{proof}
+Assume $m>0$. Greedily pair positions of unequal symbols until
+all remaining symbols coincide. There are at least $m/2$ pairs
+since the number of unpaired positions is at most $f_0$.
+Retain $\lceil m/24\rceil$ of these pairs and independently swap
+the images within each with probability $1/2$. This preserves the
+uniform distribution. Taking the conditional expectation over the
+swaps and then absolute values bounds $|A_B(a)|$ by the expected
+product of factors
+\[
+        \left|\cos\left(\frac{\pi(a_i-a_j)(\sigma(i)-\sigma(j))}{p}\right)\right|.
+\]
+Here and below the absolute value makes the choice of integer lift
+irrelevant. Expose the image pairs successively. Fewer than $p/12$
+values were used before any pair. Given the first image, the chance
+that the least residue of $(a_i-a_j)(\sigma(i)-\sigma(j))$ lies
+in $[p/3,2p/3]$ is at least $1/10$. Indeed before exclusions there
+are at least $p/3-1$ possibilities for the second image and at most
+$s+p/12+1$ are excluded. On that event the factor is at most $1/2$.
+Each conditional expected factor is at most $1-1/20$, so
+\begin{equation}\label{eq:swap}
+                     |A_B(a)|\le e^{-m/480}.
+\end{equation}
+
+Write $J=\{t\ne0:f_t>0\}$, $z_t=\max\{\sqrt{f_t/p},u_t\}$
+and $r_t=f_t/(p z_t)$ for $t\in J$. The coefficient of
+$\prod_{t\in J} Z_t^{f_t}$ in
+\[
+              \prod_{x\in B}\left(1+\sum_{t\in J}Z_t e_p(tx)\right)
+\]
+is $A_B(a)(b)_m/\prod_{t\in J} f_t!$, where
+$(b)_m=b(b-1)\cdots(b-m+1)$. For $|Z_t|=r_t$ set
+$R_x=\sum_{t\in J} Z_t e_p(tx)$. We have
+\[
+       \left|\sum_{x\in B}R_x\right|\le p\sum_{t\in J}r_tu_t\le m,
+       \qquad
+       \sum_{x\in B}|R_x|^2\le p\sum_{t\in J}r_t^2\le m.
+\]
+Use $|1+R_x|\le\exp(\Re R_x+|R_x|^2/2)$ and Cauchy's coefficient
+bound on this product of circles. Since $(b)_m\ge (b/e)^m$
+by the geometric mean of the largest $m$ factors of $b!$,
+\[
+    |A_B(a)|\le \frac{e^{3m/2}}{(b)_m}
+            \prod_{t\in J} f_t!\,r_t^{-f_t}
+      \le e^{3m}\prod_{t\in J} z_t^{f_t}.
+\]
+Raise this bound to power $\eta$ and \eqref{eq:swap} to power
+$1-\eta$. The exponents satisfy $3\eta-(1-\eta)/480\le-\eta$.
+\end{proof}
+
+\subsection{Summation on a space of relations}
+
+For a subspace $W\subseteq\F_p^b$ and $I\subseteq[b]$ write $W_I$
+for its vectors supported on $I$, and $\iota$ for the all-ones
+vector. In this section fix
+\[
+              L=80000,\qquad \eta L=20.
+\]
+We use the following elementary finite form of an entropy inequality.
+
+\begin{lemma}\label{le:entropy}
+If $L\dim W_I\le |I|$ for all $I\subseteq[b]$, then for nonnegative
+weights $w_t$ indexed by $\F_p$,
+\[
+           \sum_{a\in W}\prod_{i=1}^b w_{a_i}
+                   \le\left(\sum_{t\in\F_p}w_t^L\right)^{b/L}.
+\]
+\end{lemma}
+\begin{proof}
+For a random vector $X$ on $W$ let $h_i$ be the Shannon entropy
+of coordinate $X_i$ in natural units. Order the coordinate functionals
+by increasing $h_i$ and greedily retain a basis of $W^*$.
+For every $u\ge0$, the number of retained indices with $h_i>u$
+equals the rank deficit after the indices with $h_i\le u$, namely
+$\dim W_{\{i:h_i>u\}}$. Integrating these counts and using
+subadditivity of entropy on the retained basis gives
+\[
+        H(X)\le \sum_{i\text{ retained}} h_i
+              \le \frac1L\sum_i h_i.
+\]
+If the sum on the left of the lemma is $Z>0$, use the probability
+law proportional to $\prod_i w_{a_i}$. Then
+\[
+    \log Z=H(X)+\sum_i\Ex\log w_{X_i}
+      \le \frac1L\sum_i\big(h_i+\Ex\log w_{X_i}^L\big)
+      \le \frac bL\log\sum_t w_t^L.
+\]
+The last step is Jensen's inequality applied to $w_{X_i}^L$
+divided by the probability of the sampled value. Values of zero
+probability may be omitted.
+\end{proof}
+
+\begin{lemma}\label{le:sum}
+Assume $p\ge10^{12}$, $W\subseteq\F_p^b$ contains $\iota$ and
+$L\dim W_I\le |I|$ for all $I$. Uniformly for the alphabets $B$ above,
+\[
+ \sum_{a\in W/\langle\iota\rangle}|A_B(a)|
+       \le \exp\left(\frac{s^2}{Lp}+2p^{-3}\right).
+\]
+\end{lemma}
+\begin{proof}
+Choose one representative with a most frequent symbol zero per class.
+We need only upper bounds, so any sum after imposing nonnegative
+product weights on these representatives may be enlarged to all
+of $W$.
+
+First consider representatives with $f_t\le\sqrt p$ for every $t\ne0$.
+In Lemma~\ref{le:coeff} drop the leading exponential and use
+$w_0=1$, $w_t=\max\{p^{-1/4},u_t\}^\eta$ for $t\ne0$.
+Lemma~\ref{le:entropy} and \eqref{eq:u} bound this part by
+\[
+    \left(1+p^{-4}+\sum_{t\ne0} u_t^{20}\right)^{b/L}
+    \le \exp(D_0),\qquad
+    D_0=\frac{p}{L}\left(p^{-4}+(s/p)^{19}\right).
+\]
+
+For each $m>\sqrt p$ group the remaining representatives by the
+list of pairs $(t,f_t)$ with $t\ne0$ and $f_t>\sqrt p$.
+There are at most $p^{3m/\sqrt p}$ lists, by padding to length
+$\lfloor m/\sqrt p\rfloor$. For a fixed list use the preceding weights
+except on listed symbols, where
+$w_t=\max\{p^{-1/4},u_t,\sqrt{f_t/p}\}^\eta$.
+The increase in $\sum_t w_t^L$ is at most
+$\sum_{\rm listed}(f_t/p)^{10}\le m/p$. Retaining $e^{-\eta m}$,
+the total contribution for this $m$ is at most
+\[
+       \exp\left(D_0-\eta m+\frac{m}{L}
+                            +\frac{3m\log p}{\sqrt p}\right)
+                 \le \exp(D_0-\eta m/2)
+\]
+because $\sqrt p>32000\log p$ for $p\ge10^{12}$, by monotonicity of
+$(\log p)/\sqrt p$. The sum of the relative errors is at most
+$p\,e^{-\sqrt p/8000}\le p^{-3}$. Now use $1+p^{-3}\le e^{p^{-3}}$
+and $D_0\le s^2/(Lp)+p^{-3}/L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:perm}]
+Let $W$ be the orthogonal complement in $\F_p^p$ of the direction
+space of the given affine subspace. Thus $\dim W=d+1$ and
+$\iota\in W$. Membership requires one prescribed scalar
+product with each vector of $W$. Choose $T\subseteq[p]$ maximizing
+\[
+                         L\dim W_T-|T|.
+\]
+Write $s=|T|$ and $j=\dim W_T$. By comparison with the empty set
+$s\le Lj\le L(d+1)\le 2Ld\le p/10$, and hence
+$\iota\notin W_T$ and $j\le d$.
+On the $b=p-s$ remaining coordinates let $W'$ be the restriction
+of $W$. It has dimension $d+1-j$, contains $\iota$ and satisfies
+$L\dim W'_I\le|I|$ for every $I$ in the complement of $T$, because
+$\dim W'_I=\dim W_{T\cup I}-j$ and $T$ maximizes the displayed quantity.
+
+First expose the images under $\pi$ of the $s$ positions in $T$.
+The probability of meeting the $j$ independent constraints from $W_T$
+is at most $(p-s)^{-j}$. Indeed after exposing $s-j$ nonpivot values
+there is at most one possible tuple at the pivots, out of
+$(p-s+j)_j$ ordered choices. Conditional on the exposed values the
+remaining permutation is a uniform bijection to the unused alphabet
+$B$. To spell out the remaining constraints, take a fixed point $x_0$
+in the given affine subspace. For the exposed values $y$ on $T$,
+the prescribed scalar product with $a\in W'$ is
+$\langle w,x_0\rangle-\langle w|_T,y\rangle$, where $w\in W$ lifts $a$.
+This is well defined and linear in $a$, since two lifts differ by an
+element of $W_T$ whose constraint has already been met.
+By character orthogonality the conditional probability of meeting
+the remaining constraints is at most
+\[
+   \frac{\sum_{a\in W'} |A_B(a)|}{p^{d+1-j}}
+       \le p^{-(d-j)}\exp\left(\frac{s^2}{Lp}+2p^{-3}\right)
+\]
+using Lemma~\ref{le:sum} and the $p$ representatives per class.
+Multiply the two bounds and use $-\log(1-s/p)\le2s/p$ and $s\le Ld$.
+The loss in the exponent is at most $3Ld^2/p+2p^{-3}$, as claimed.
+\end{proof}
+
+\section{The transition near the maximum dimension}
+
+\begin{proof}[Proof of Theorem~\ref{th:high}]
+Let $1\le h=p-1-n$ and $n\ge3$. First take the $p-1$ distinct points
+\[
+           0,e_n,2e_n,\ldots,h e_n,\quad e_1,\ldots,e_{n-1}.
+\]
+Adjoin the negative of their sum, a new point since it has
+$n-1\ge2$ nonzero coordinates among the first $n-1$.
+Normalize a good form by $\ell(e_n)=1$. Its values on the first
+$h+1$ points are now fixed. Assign to $e_1,\ldots,e_{n-1}$ any
+distinct values among the remaining $n$ field elements. The final
+point automatically gives the missing value, since the field
+elements sum to zero. This proves the lower bound $n!$.
+
+For an arbitrary affinely spanning $p$-point set $S$, the vectors of values
+on $S$ of all affine functions form an $(n+1)$-dimensional subspace
+$U$ of $\F_p^p$. Evaluation is injective on the space of these
+functions. Each good linear form gives exactly $p$ permutation
+vectors by adding constants. Thus
+\begin{equation}\label{eq:reduction}
+       \frac{|\cG(S)|}{p-1}=(p-2)!\,\Prob(\pi\in U).
+\end{equation}
+For $h=1$ the probability equals one precisely if $U=\mathcal H$,
+since differences of permutations span $\mathcal H$ by swaps of
+two entries. This condition says exactly that the points of $S$
+sum to zero. For general $h$, $U\cap\mathcal H$ has codimension
+$h-1$ or $h$ in $\mathcal H$. Theorem~\ref{th:perm} (or the trivial
+bound at codimension zero) gives
+\[
+       M(p,n)\le (p-2)!\,p^{1-h}\exp(400000h^2/p)
+               \le n!\exp(400000h^2/p).
+\]
+
+Finally,
+\[
+      \log\frac{n!}{Q(p,n)}
+        =\log(p-1)-n\log(1+h/n).
+\]
+Since $h-h^2/(2n)\le n\log(1+h/n)
+\le h-h^2/(2(n+h))$ by integration, this proves the asymptotic
+formula. For $2\le h\le\log p$ the right side is strictly positive,
+using $\log(p/(p-1))\le1/(p-1)$. For $h=1$ it is positive for
+$p\ge5$ since $(1+1/n)^n<e<p-1$. In the reverse direction
+\[
+       \log\frac{M(p,n)}{Q(p,n)}
+            \le\log p-h+400001h^2/p.
+\]
+For $h\le 2\log p$ this is negative once
+$h\ge\log p+10^7(\log p)^2/p$. For $2\log p<h\le10^{-7}p$
+the last term is less than $h/2$, as desired.
+\end{proof}
+
+For $n=p-1$ itself an affinely spanning $p$-point set is an affine frame and equality
+in \eqref{eq:sharp} holds. Thus the violation does not extend to
+the very last dimension.
+
+\section{Scope of the checks}
+The accompanying Python program checks the secant variance, moment
+identities, digit carries, ranks of powers and the flag inequality
+using exact arithmetic.
+It enumerates the $p$-point sets containing the standard affine frame
+$0,e_1,\ldots,e_n$ for $p=5,7$ and $3\le n\le p-1$. This normalization
+meets every spanning affine orbit and can count an orbit repeatedly.
+For $p=5$ the maxima in order of increasing dimension are $6,6$.
+For $p=7$ they are $8,24,120,120$. These small primes are outside
+the main uniform estimates. The example in dimension $p-2$ emerged
+from these counts.
+
+For an example inside the range of Theorem~\ref{th:high}, take
+$p=10^{12}+39$. The lower construction violates \eqref{eq:sharp}
+for $1\le h\le27$. The upper bound gives strict inequality for
+$28\le h\le100000$. Indeed
+\[
+           e^{27}<p-1<\exp(28-400001\cdot28^2/p).
+\]
+For the upper comparison here use $\log(p-1)$ in place of
+$\log p$ in the proof, and note that $h-400001h^2/p$ is increasing
+throughout this interval. The program checks primality by trial division
+and the displayed inequalities by rational bounds for the exponential
+series. This calculation uses the theorem and does not enumerate
+the large-field sets.
+
+The general proofs are independent of computation. No human peer
+review or formal verification is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{Erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey
+of problems in combinatorial number theory},
+\emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+See p.~99, (10) and the following paragraph.
+
+\bibitem{Bloom}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problems,
+no.~1192}, online catalogue.
+
+\bibitem{Ruzsa}
+I. Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151,
+Theorem~2.
+
+\bibitem{Ibanez}
+C. Ib\'a\~nez S\'anchez,
+\href{https://zenodo.org/records/25484960}{Square-mean additive bases:
+a simultaneous residue obstruction}, December 2026.
+See also the \href{https://erdosproblemaday.com/submission/j9lsjo}{online submission}.
+
+\bibitem{BGS}
+S. Ball, A. G\'acs and P. Sziklai,
+\href{https://doi.org/10.1016/j.jcta.2007.08.001}{On the number of
+directions determined by a pair of functions over a prime field},
+\emph{J. Combin. Theory Ser. A} \textbf{115} (2008), 505--516.
+
+\bibitem{Lev}
+V. F. Lev,
+\href{https://arxiv.org/abs/1903.01518}{Point distribution and perfect
+directions in $\F_p^2$}, arXiv:1903.01518 (2019).
+
+\bibitem{Chen}
+S. Chen,
+\href{https://hexagonmath.org/2612.04926v1}{Dimension-uniform inverse
+theorems and pencil decompositions for equidistributed linear projections
+over prime fields}, Hexagon 2612.04926v1, December 2026. See
+Theorems A--C, Proposition 2.1, Lemmas 3.1, 4.1 and 7.1, and Section 7.2.
+
+\bibitem{EMM}
+S. Eberhard, F. Manners and R. Mrazovi\'c,
+\href{https://arxiv.org/abs/1510.05987}{Additive triples of bijections,
+or the toroidal semiqueens problem}, arXiv:1510.05987v3, 2016.
+See especially Theorem~4.1 and its proof.
+
+\bibitem{Weil}
+A. Weil,
+\href{https://doi.org/10.1073/pnas.34.5.204}{On some exponential sums},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), 204--207.
+
+\bibitem{LN}
+R. Lidl and H. Niederreiter, \emph{Finite Fields}, 2nd edition,
+Cambridge University Press, 1997, Theorem~5.41.
+\end{thebibliography}
+\end{document}

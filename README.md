@@ -4,7 +4,27 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Run the finite checks](check.py) · [Expected output](checks.json)
 
-Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The other notes treat hyperplane sections and an order-three construction in dimension twelve, rational recovery of summands in all orders, and products of truncated units in all orders.
+Erdős asks whether, for every order $r \ge 2$, there exists an asymptotic additive basis whose ordered representation counts satisfy $\sum_{n\le x}f_r(n)^2=O_r(x)$. The unrestricted question remains open. The original paper and supplement concern cubic curves in order three. The other notes treat uniform projections and energy, hyperplane sections and an order-three construction in dimension twelve, rational recovery of summands in all orders, and products of truncated units in all orders.
+
+## Uniform projections and additive energy
+
+[Read the note](projections.pdf) · [LaTeX source](projections.tex) · [Finite checks](check_projections.py) · [Expected output](projections-checks.json)
+
+For a nonempty set $S\subseteq\mathbb F_p^n$ and a uniformly random linear form, including zero, let $\delta$ be the probability that every field element occurs equally often on $S$. For every prime $p$ and all $n,r\ge3$,
+
+$$
+E_r(S)\ge 10^{-9}\delta^3 p^4 |S|^{r-3}.
+$$
+
+Here $E_r$ counts pairs of ordered $r$-tuples with equal sum. Hence at energy at most $Cp^r$ the Fourier transform of the indicator vanishes on at most a $1000(C/p)^{1/3}$ fraction of the frequencies. **For problem 1192**, this applies to every nonempty subset of the base-$p$ digit vectors of $A\cap[0,p^r)$, even with a separate invertible affine map on each subset. An exactly constant convolution of their nonempty indicators requires at least a constant times $p^{1/3}$ factors for fixed $A,r$. This is a necessary condition on one route to constructing a basis. Positivity on its own does not force that convolution to be constant.
+
+The proof bounds the number of transverse pairs on space curves with a given direction. For $p$ points spanning affine dimension at least three, $\delta\ge1000p^{-1/3}$ forces a cover by at most $9/\delta$ lines through one point of the set.
+
+The note also studies the growing-dimension question raised in [Chen, Theorem C and the paragraph following it](https://hexagonmath.org/2612.04926v1). For $p$ points affinely spanning $\mathbb F_p^n$, let $M(p,n)$ be the largest possible number of bijective linear forms up to scaling, and put $Q(p,n)=n!(p-1)^{n-1}/n^n$.
+
+* For $3\le n\le\sqrt{\log p}/5$, the bound $M\le Q$ and Chen's equality characterization hold uniformly.
+* For $n=p-2$ and $p\ge5$, the exact maximum is $(p-2)!$, which exceeds $Q$. The extremizers are precisely the affinely spanning sets with zero sum.
+* For primes $p\ge10^{12}$ and $1\le h=p-1-n\le10^{-7}p$, one has $n!\le M\le n!\exp(400000h^2/p)$. The logarithm of $M/Q$ is $\log p-h+O(h^2/p)$. This uses the probability of a random permutation satisfying a system of linear equations. Theorem 4 specifies where the sign is determined. The intermediate range of dimensions remains open.
 
 ## Hyperplane sections and two columns in one direction
 
@@ -191,6 +211,20 @@ At $q=5$ a separate method computes all column sums directly, including repetiti
 
 The charts in the JSON file use five entries $[a,b,d,l,c]$. At direction parameter $z$, the label is $(t,bt^d+lt)$ with $t=az$ for null $c$ and $t=a/(z-c)$ otherwise, omitting the pole.
 
+### Checks for projections
+
+Run the following command to reproduce [projections-checks.json](projections-checks.json).
+
+```sh
+python check_projections.py
+```
+
+The program counts all $p$-point sets containing the standard affine frame for $p=5,7$ and $3\le n\le p-1$. There are 9,321,823 normalized sets, with possible repetition of affine equivalence classes. It checks the first two factorial moments of each histogram by independent counting. The maxima in ascending dimension are 6 and 6 for $p=5$, then 8, 24, 120 and 120 for $p=7$. The permutation identity is also tested over 30,480 permutations counted across eight examples.
+
+The geometric checks examine 13,380 ordered pairs, of which 12,786 are transverse. There are 72 first and second moment checks, 4,761 monomial sums on pencils, 181 full-rank tests and 123,818 modular character relations. The digit and carry checks cover 3,300 samples with primes 2, 3 and 5, including all 255 nonempty subsets for $p=2$ and all 2,925 triples of distinct points up to ordering for $p=3$. The numerical flag comparison covers 90,827 prefixes of 16,488 lists with positive integer weights of total at most 13, in at least two layers.
+
+These small examples test individual steps. A separate exact calculation uses the large-dimension theorem at $p=10^{12}+39$. Trial division verifies primality and rational bounds on the exponential series locate the crossing. In the range from $h=1$ through $100000$, the last violation is at $27$ and the first strict upper bound at $28$. The program does not enumerate sets in this field.
+
 Compile the manuscripts with Tectonic.
 
 ```sh
@@ -199,8 +233,9 @@ tectonic -X compile supplement.tex
 tectonic -X compile recovery.tex
 tectonic -X compile units.tex
 tectonic -X compile sections.tex
+tectonic -X compile projections.tex
 ```
 
 ## Provenance
 
-OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the three further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
+OpenAI Codex (GPT-6) developed the mathematical argument, prepared the manuscripts and the code, and ran the checks. Separate GPT-6 agents reviewed each argument adversarially in at least two rounds with fresh contexts. The [original submission version](https://github.com/llopez-s/erdos-1192-weighted-moment-curves/tree/2992b1c6752fec452d409e2536590e1c87fd0e74) is preserved. The supplement and the four further notes are later additions for external review. No human peer review, formal proof verification or certification of priority is claimed.
