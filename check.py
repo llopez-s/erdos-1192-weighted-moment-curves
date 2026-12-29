@@ -211,8 +211,12 @@ def check_errors():
     return True
 
 
+def _supported_prime(p):
+    return p > 101 and prime(p)
+
+
 def verify_prime(p, exhaustive):
-    require(p > 101 and prime(p), "expected a prime greater than 101", p)
+    require(_supported_prime(p), "expected a prime greater than 101", p)
     report = {"p": p, **check_signs(p)}
     half, third = div(1, 2, p), div(1, 3, p)
     selected = {1, 2, 3, 5, p-1, third, half, -half % p, 3*half % p, div(1, 4, p)}
@@ -269,13 +273,21 @@ def verify_prime(p, exhaustive):
     return report
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--primes", type=int, nargs="+", default=[103, 107, 109, 113])
     parser.add_argument("--exhaustive", action="store_true",
                         help="Use every normalized weight in the three reduced families.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    # Reject the entire request before any of the finite checks are run.
+    for p in args.primes:
+        if not _supported_prime(p):
+            parser.error(f"--primes: expected a prime greater than 101, got {p}")
     result = {"exhaustive": args.exhaustive, "error_bounds": check_errors(),
               **check_permutations(),
               "fields": [verify_prime(p, args.exhaustive) for p in args.primes]}
     print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    cli()

@@ -320,8 +320,12 @@ def group_and_errors():
     return {"worst_parity_derangement_fractions": parity, "error_bounds": True}
 
 
+def _supported_prime(p):
+    return p > 101 and all(p % n for n in range(2, isqrt(p)+1))
+
+
 def verify_prime(p, all_shears):
-    require(p > 101 and all(p % n for n in range(2, isqrt(p)+1)), "prime", p)
+    require(_supported_prime(p), "prime", p)
     result = {"p": p, "contact_identities": contacts(p),
               "exceptional": exceptional(p, all_shears),
               "pair_quotients": pair_quotients(p),
@@ -334,12 +338,20 @@ def verify_prime(p, all_shears):
     return result
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--primes", type=int, nargs="+", default=[103, 107, 109, 113])
     parser.add_argument("--all-shears", action="store_true",
                         help="Use every e in the exceptional cubic tests.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    # Keep the field requirements of verify_prime, but validate every argument first.
+    for p in args.primes:
+        if not _supported_prime(p):
+            parser.error(f"--primes: expected a prime greater than 101, got {p}")
     print(json.dumps({"all_shears": args.all_shears, **group_and_errors(),
                       "fields": [verify_prime(p, args.all_shears) for p in args.primes]},
                      indent=2))
+
+
+if __name__ == "__main__":
+    cli()

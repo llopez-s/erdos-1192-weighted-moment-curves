@@ -22,7 +22,7 @@ For precise hypotheses, results, open cases, related work, proof pointers, and f
 
 ## Reproduce the checks
 
-Python 3.10+ with no third-party packages. Run from the repository root:
+Python 3.10+ with no third-party packages. From the repository root, `python -B -m unittest -v test_cli` checks CLI plumbing only (no finite enumeration). To reproduce the finite checks:
 
 ```sh
 python check.py
