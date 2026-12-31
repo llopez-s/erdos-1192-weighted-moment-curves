@@ -68,8 +68,12 @@ def kernel(plane, p):
     return canonical(h, p)
 
 
+def _supported_prime(p):
+    return p > 3 and all(p % i for i in range(2, int(p**.5)+1))
+
+
 def build(p):
-    assert p > 3 and all(p % i for i in range(2, int(p**.5)+1))
+    assert _supported_prime(p)
     D = next(i for i in range(2, p) if pow(i, (p-1)//2, p) != 1)
     index = {x:i for i, x in enumerate(projective(4, p))}
     lines = list(line_masks(p, index))
@@ -414,7 +418,7 @@ def orbit_counts(p):
     # to J separately. A scalar of prescribed norm takes the unit circle
     # to any other nonzero radius. Within that circle, each nonzero norm
     # class of sums is an orbit under multiplication by the norm-one group.
-    assert p>3 and all(p%i for i in range(2,int(p**.5)+1))
+    assert _supported_prime(p)
     D = next(i for i in range(2,p) if pow(i,(p-1)//2,p)!=1)
     reps = {}
     C = []
@@ -517,14 +521,25 @@ def main(p):
                 tests=results)
 
 
-if __name__ == '__main__':
+def cli(argv=None):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     parser = argparse.ArgumentParser()
     parser.add_argument('--primes',default='5,7,11,13')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    try:
+        fields = [int(value) for value in args.primes.split(',')]
+    except ValueError:
+        parser.error("--primes: expected a comma-separated list of integers")
+    for p in fields:
+        if not _supported_prime(p):
+            parser.error(f"--primes: expected a prime greater than 3, got {p}")
     sizes = (17,19,31,61,97,101,251,257,503,601,1009,1013,2017,2027)
     print(json.dumps({"sieve": sieve_checks(),
                       "larger_orbits": [orbit_counts(p) for p in sizes],
-                      "fields":[main(p) for p in map(int,args.primes.split(','))]},
+                      "fields":[main(p) for p in fields]},
                      indent=2,sort_keys=True))
+
+
+if __name__ == '__main__':
+    cli()
